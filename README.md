@@ -11,6 +11,7 @@
 | `PRODUCT_BRIEF.md` | 产品简报：平台、范围、分级与版权边界 |
 | `analysis/SOURCE_BIBLE.md` | 拆书：第 1–52 章带出处的事实底稿 |
 | `analysis/_coverage.md` | 拆书覆盖记录 |
+| `analysis/CONTENT_INDEX.md` | 可直接取用的原著素材索引：系统文案、台词、题目、规则、器物、金句与拆解前待拍板项 |
 | `concepts/CONCEPT.md` | 概念选型、头号风险与一票否决筛查 |
 | `design/GAME_DESIGN.md` | 游戏设计：循环、规则、数值、小游戏与结算 |
 | `design/STORY.md` | 剧情规划：四章 31 个故事日的节拍、抉择与结局判词 |
