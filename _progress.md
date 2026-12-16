@@ -7,16 +7,16 @@
 
 ## 当前阶段
 
-第一部规划完成，等待用户批准后进入第一章灰盒构建。
+镜头已定为 2.5D 舞台式；第一章灰盒已落地在 `build/app/`，可玩第一日（开学日）开头流程，止于日末辅导手册。
 
 | 步骤 | 产物 | 状态 |
 | --- | --- | --- |
-| 1 需求确认 | `PRODUCT_BRIEF.md` | 已完成（范围已扩至第 1–52 章） |
+| 1 需求确认 | `PRODUCT_BRIEF.md` | 已完成（范围已扩至第 1–52 章；镜头已拍板） |
 | 2 拆书 | `analysis/SOURCE_BIBLE.md` | 已完成（第 1–52 章） |
 | 3 概念 | `concepts/CONCEPT.md` | 已完成（方向由用户指定） |
-| 4 设计 | `design/GAME_DESIGN.md`、`design/STORY.md`、`design/CHARACTERS.md`、`design/LOCATIONS.md` | 已完成，待批准 |
-| 4 风格 | `design/ART_DIRECTION.md` | 已完成文字规范；参考图待生成 |
-| 5 灰盒 | `build/app/` | 未开始 |
+| 4 设计 | `design/GAME_DESIGN.md`、`design/STORY.md`、`design/CHARACTERS.md`、`design/LOCATIONS.md` | 已完成 |
+| 4 风格 | `design/ART_DIRECTION.md` | 已完成文字规范；参考图待生成（温书瑶一张作废待重做） |
+| 5 灰盒 | `build/app/` | 进行中：第一日已可玩；第二至十日与月考考场未接入 |
 | 7 完整构建 | — | 未开始 |
 | 8 验收 | `qa/verification.json` | 未开始，状态 `NOT_RUN` |
 

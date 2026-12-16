@@ -1,7 +1,8 @@
 # 依赖与构建产物
 node_modules/
 dist/
-build/app/
+
+# 注意：build/app/ 是第一章灰盒的源码（单页静态前端，无构建步骤），不忽略
 
 # 日志与临时文件
 *.log
