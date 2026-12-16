@@ -9,3 +9,11 @@ build/app/
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 令牌与凭据：永远不要提交
+token.json
+*.token
+.env
+.env.*
+*credential*
+*secret*
