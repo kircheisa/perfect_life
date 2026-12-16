@@ -16,6 +16,7 @@
 | 3 概念 | `concepts/CONCEPT.md` | 已完成（方向由用户指定） |
 | 4 设计 | `design/GAME_DESIGN.md`、`design/STORY.md`、`design/CHARACTERS.md`、`design/LOCATIONS.md` | 已完成，待批准 |
 | 4 风格 | `design/ART_DIRECTION.md` | 已完成文字规范；参考图待生成 |
+| 4 需求分析 | `analysis/REQUIREMENTS.md` | 已完成：功能需求 60 条、非功能 15 条、范围边界、13 个待确认问题、15 处已知不一致 |
 | 5 灰盒 | `build/app/` | 未开始 |
 | 7 完整构建 | — | 未开始 |
 | 8 验收 | `qa/verification.json` | 未开始，状态 `NOT_RUN` |
