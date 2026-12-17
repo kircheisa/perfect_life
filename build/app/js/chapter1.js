@@ -354,12 +354,21 @@ var Chapter1 = (function () {
       { inner: '……统子哥，真抠。' }
     ]);
 
-    /* 楚涵雅盯简便算法 */
+    /* 楚涵雅盯简便算法：口气回收第一日的破书选择 */
     await Stage.walkTo('chuhanya', 470, 430, 800);
-    await UI.script([
-      { who: '楚涵雅', text: '你这道题，为什么不列竖式？' },
-      { nar: '她的笔停在你的草稿纸上，那个「820」被她圈了一下。' }
-    ]);
+    var bookPick = State.get('破书');
+    var shortcutLines = [
+      { who: '楚涵雅', text: '你这道题，为什么不列竖式？' }
+    ];
+    if (bookPick === '我要了') {
+      shortcutLines.push({ who: '楚涵雅', text: '……破书都用得这么顺手。' });
+    } else if (bookPick === '楚涵雅自留') {
+      shortcutLines.push({ nar: '她瞥了一眼自己抽屉里那本缺角的书，没说什么。' });
+    } else if (bookPick === '留在讲台') {
+      shortcutLines.push({ who: '楚涵雅', text: '连书都不要，题倒写得快。' });
+    }
+    shortcutLines.push({ nar: '她的笔停在你的草稿纸上，那个「820」被她圈了一下。' });
+    await UI.script(shortcutLines);
 
     var teach = await UI.choose('她盯着你的简便算法，像在验一道题。', [
       { text: '「看一眼就会。」', note: '原著' },
@@ -404,13 +413,25 @@ var Chapter1 = (function () {
     Stage.loadScene('palace', { variant: 'day', spawn: { x: 300, y: 470 } });
     Stage.add({ id: 'wenshuyao', kind: 'npc', char: 'wenshuyao', label: '温书瑶', x: 470, y: 420, look: '她提着一只装毛笔的小布袋，脚边放着字帖。' });
 
-    await UI.script([
+    var sawChart = !!State.get('看过课程表');
+    var sawCicada = !!State.get('看过蝉壳');
+    var palaceLines = [
       { nar: '课间，中庭的紫藤底下坐满了人。' },
       { nar: '一个提毛笔袋的女生在你旁边坐下，把字帖摊在膝盖上。' },
       { who: '温书瑶', text: '你是新来的那个……方洛？' },
-      { who: '温书瑶', text: '我叫温书瑶。语文课代表。' },
-      { inner: '课程表上见过这个名字。' }
-    ]);
+      { who: '温书瑶', text: '我叫温书瑶。语文课代表。' }
+    ];
+    if (sawChart) {
+      palaceLines.push({ who: '方洛', text: '温书瑶？课程表上见过这个名字。' });
+      palaceLines.push({ who: '温书瑶', text: '……你连课程表都看过了呀。' });
+    } else {
+      palaceLines.push({ inner: '课程表上见过这个名字。' });
+    }
+    if (sawCicada) {
+      palaceLines.push({ who: '方洛', text: '今天蝉不叫了。' });
+      palaceLines.push({ who: '温书瑶', text: '嗯，夏天要过去了。' });
+    }
+    await UI.script(palaceLines);
 
     var praise = await UI.choose('她的字帖摊开着，最后一页写满了「永」字。', [
       { text: '「你的字真好看。」', note: '演出' },
@@ -609,13 +630,22 @@ var Chapter1 = (function () {
     if (bet === 0) {
       State.flag('月考赌约', '成立');
       State.log('月考赌约成立');
-      await UI.script([
+      var betBook = State.get('破书');
+      var betLines = [
         { who: '方洛', text: '月考我第一。' },
-        { who: '楚涵雅', text: '……你说什么？' },
-        { who: '方洛', text: '我第一，你就把记名本上我的名字划掉。' },
-        { nar: '全班安静了一秒。楚涵雅把笔帽扣上，扣了两次才扣严。' },
-        { who: '楚涵雅', text: '好。' }
-      ]);
+        { who: '楚涵雅', text: '……你说什么？' }
+      ];
+      if (betBook === '我要了') {
+        betLines.push({ who: '楚涵雅', text: '你那本破书，倒是没白要。' });
+      } else if (betBook === '楚涵雅自留') {
+        betLines.push({ nar: '她瞥了一眼抽屉里那本缺角的书，笔尖慢了一拍。' });
+      } else if (betBook === '留在讲台') {
+        betLines.push({ who: '楚涵雅', text: '先把讲台上那本书说清楚。' });
+      }
+      betLines.push({ who: '方洛', text: '我第一，你就把记名本上我的名字划掉。' });
+      betLines.push({ nar: '全班安静了一秒。楚涵雅把笔帽扣上，扣了两次才扣严。' });
+      betLines.push({ who: '楚涵雅', text: '好。' });
+      await UI.script(betLines);
     } else if (bet === 1) {
       State.flag('月考赌约', '不成立');
       State.rel('chu', 1, 1);
@@ -1206,6 +1236,7 @@ var Chapter1 = (function () {
     ]);
 
     if (nextSat === 0) {
+      State.flag('下周六', '看心情');
       await UI.script([
         { who: '方洛', text: '看心情。' },
         { who: '楚涵雅', text: '……哦。' },
@@ -1446,6 +1477,13 @@ var Chapter1 = (function () {
       { who: '张伟', text: '洛哥，这次监考是谁啊？' }
     ]);
 
+    if (State.get('绝交') === '持续') {
+      await UI.script([
+        { nar: '苏小晴从你桌边走过去，把书包放在离你最远的位子上，没看你。' },
+        { inner: '那天大课间那句「不理她」，她还记着。' }
+      ]);
+    }
+
     var intelOpts = [
       { text: '问侯建监考是谁', note: '情报' }
     ];
@@ -1468,13 +1506,16 @@ var Chapter1 = (function () {
       await UI.script([{ nar: '你把课本翻到最后一页，自己看自己的。' }]);
     }
 
+    var stillBroken = State.get('绝交') === '持续';
     await UI.script([
       { nar: '考场表贴出来了：07、08、09 连号。' },
       { who: '张伟', text: '洛哥，咱仨连号！' },
-      { who: '苏小晴', text: '照顾照顾呗。' }
+      stillBroken
+        ? { nar: '苏小晴站在张伟另一边，嘴唇动了一下，没开口。' }
+        : { who: '苏小晴', text: '照顾照顾呗。' }
     ]);
 
-    var borrow = await UI.choose('两个人一左一右看着你。', [
+    var borrow = await UI.choose(stillBroken ? '张伟凑过来，苏小晴站在旁边没说话。' : '两个人一左一右看着你。', [
       { text: '只借数学', note: '原著' },
       { text: '全借' },
       { text: '拒绝' },
@@ -1751,6 +1792,7 @@ var Chapter1 = (function () {
     Stage.add({ id: 'suxiaoqing', kind: 'npc', char: 'suxiaoqing', label: '苏小晴', x: 220, y: 460 });
     Stage.add({ id: 'zhangwei', kind: 'npc', char: 'zhangwei', label: '张伟', x: 720, y: 460 });
     Stage.add({ id: 'wenshuyao', kind: 'npc', char: 'wenshuyao', label: '温书瑶', x: 800, y: 452 });
+    Stage.add({ id: 'xiangwenjie', kind: 'npc', char: 'classmate', label: '向文杰', x: 820, y: 400 });
 
     var e = State.s.exam;
     var rank = e.rank || '落后';
@@ -1807,6 +1849,18 @@ var Chapter1 = (function () {
         { inner: '……这一世第一次全校出名，是这么出的。' }
       ]);
       await UI.fail('月考零分：全校通报');
+    }
+
+    /* 公布日：向文杰喊不喊你，取决于第四日的电玩室之约 */
+    if (State.get('电玩室') === '是') {
+      await UI.script([
+        { who: '向文杰', text: '方洛！国庆后电玩室，说好了啊！' },
+        { nar: '他隔着两排喊，全班都听见了。楚涵雅抬头看了你一眼。' }
+      ]);
+    } else {
+      await UI.script([
+        { nar: '向文杰从你桌边走过去，没提电玩室。' }
+      ]);
     }
 
     /* 系统结算 */
@@ -1869,6 +1923,12 @@ var Chapter1 = (function () {
     await UI.script([
       { nar: '老王开始念新座位表。你的名字在第二排中间靠窗，旁边是温书瑶。' }
     ]);
+    if (State.get('下周六') === '答应') {
+      await UI.script([
+        { who: '楚涵雅', text: '下周六，图书馆。你答应过的。' },
+        { nar: '她说完，把座位表往你这边推了推。' }
+      ]);
+    }
     State.flag('座位', '第二排中间靠窗；同桌温书瑶');
     var chuStage = State.stage('chu');
     if (chuStage >= 2) {

@@ -178,6 +178,7 @@ var Day = (function () {
     ]);
 
     if (book === 0) {
+      State.flag('破书', '我要了');
       State.rel('chu', 1, 1);
       State.log(State.relLog('chu'));
       await UI.script([
@@ -194,6 +195,7 @@ var Day = (function () {
         { inner: '正道的光。' }
       ]);
     } else {
+      State.flag('破书', '留在讲台');
       State.rel('chu', -1);
       State.log(State.relLog('chu'));
       await UI.script([
