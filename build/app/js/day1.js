@@ -178,7 +178,7 @@ var Day = (function () {
     ]);
 
     if (book === 0) {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 1);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '楚涵雅', text: '……嗯。' },
@@ -292,7 +292,7 @@ var Day = (function () {
         { inner: '我全科都行，只是懒得写。' }
       ]);
     } else if (math === 1) {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 1);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '820。25 乘 32 是 800，剩下 0.8 乘 25 是 20。' },
@@ -614,7 +614,7 @@ var Day = (function () {
 
         if (gaveCandy) {
           State.item('棒棒糖', -1);
-          State.rel('qing', 1);
+          State.rel('qing', 1, 1);
           State.log('棒棒糖 −1；' + State.relLog('qing'));
           await UI.script([
             { who: '苏小晴', text: '够意思！本女侠记住了。' },
@@ -636,7 +636,7 @@ var Day = (function () {
         ]);
 
         if (ask === 0) {
-          State.rel('qing', 1);
+          State.rel('qing', 1, 1);
           State.log(State.relLog('qing'));
           await UI.script([
             { who: '方洛', text: '街角那家两角一根。' },

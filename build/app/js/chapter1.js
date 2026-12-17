@@ -2,13 +2,14 @@
 
 /* 第一章灰盒 · 第二日至第十日
    节拍与抉择取自 design/STORY.md 第 2 节，规则与数值取自 design/GAME_DESIGN.md 第 2、3 节，
-   验收要素取自 analysis/REQUIREMENTS.md 2.3。新增场景一律复用现有三张底图，只换道具与 NPC。
+   验收要素取自 analysis/REQUIREMENTS.md 2.3。场景优先使用 ART_DIRECTION 16.10–16.12 的四层底图，缺图时回退程序化底图。
 
-   暂定口径（PRODUCT_BRIEF 关键决策记录，标「暂定，待用户复核」）：
-   T-01 称呼：在意度分值 + ±1 = ±5 分，阈值 15/30/45/60，第一章阶段上限 2；
-   T-02 存档：每日日初快照 + meta 两层；
-   T-03 技术栈：原生 HTML/CSS/JS，零构建；
-   T-04a～d 数值冲突按 REQUIREMENTS 5.1 建议口径落地（见 exam()、monthEnd()）。 */
+   已拍板口径（P0-1 A／P0-2 A／P0-3 ①／P0-4 A）：
+   P0-1 称呼：阶段整数 0–3 为唯一状态，±1 为一档，升档按事件目标档位封顶，第一章上限 2；
+        在意度只读映射 CHARACTERS 阈值，不再按 ±5 分单轨累计；
+   P0-2 存档：每日日初快照 + meta 两层；
+   P0-4 技术栈：原生 HTML/CSS/JS，零构建；
+   P0-3 数值冲突按最小改动口径落地（见 exam()、monthEnd()）。 */
 
 var Chapter1 = (function () {
 
@@ -25,6 +26,7 @@ var Chapter1 = (function () {
   }
 
   function relLine(name) {
+    if (name === 'zhang') return State.relText(name);
     return State.relText(name) + '（' + State.score(name) + '）';
   }
 
@@ -279,7 +281,7 @@ var Chapter1 = (function () {
         { inner: '行，安静。' }
       ]);
     } else {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 1);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '明天补上。' },
@@ -305,9 +307,9 @@ var Chapter1 = (function () {
 
     if (contract === 0) {
       State.flag('契约', '双人');
-      State.rel('zhang', 1);
-      State.rel('qing', 1);
-      State.s.rel.zhang = Math.max(State.s.rel.zhang, 30);
+      /* P0-1：张伟不记分，契约成立直接到「洛哥」 */
+      State.s.rel.zhang = 2;
+      State.rel('qing', 1, 2);
       State.log('契约成立（双人）；' + State.relLog('qing') + '；' + State.relLog('zhang'));
       await UI.script([
         { who: '张伟', text: '洛哥！你是我亲哥！', mood: 'smile' },
@@ -316,7 +318,7 @@ var Chapter1 = (function () {
       ]);
     } else if (contract === 1) {
       State.flag('契约', '只苏');
-      State.rel('qing', 1);
+      State.rel('qing', 1, 2);
       State.log('契约成立（只苏）；' + State.relLog('qing'));
       await UI.script([
         { who: '方洛', text: '苏小晴的我教。张伟，你自己写。' },
@@ -371,7 +373,7 @@ var Chapter1 = (function () {
         { nar: '她把笔收回去，耳尖有点红。' }
       ]);
     } else {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 1);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '25 乘 32 先算 800，再把 0.8 乘 25 加上。' },
@@ -445,7 +447,7 @@ var Chapter1 = (function () {
       ]);
       await UI.moment('完美人生时刻 · 一', '少年宫的中庭，一首没弹完的老歌', 1400);
       State.moment('moment1', '时刻一 · 少年宫的琴声');
-      State.rel('wen', 1);
+      State.rel('wen', 1, 2);
       State.coin(1);
       State.s.exp += 10;
       State.item('榛子巧克力', 1);
@@ -535,7 +537,7 @@ var Chapter1 = (function () {
           '「巧克力很好吃。」'
         ][target];
         State.item('塑料放大镜', -1);
-        State.rel(key, 1);
+        State.rel(key, 1, [1, 1, 2][target]);
         State.flag('放大镜对象', who);
         State.log('放大镜：' + who + '；' + State.relLog(key));
         UI.success();
@@ -616,7 +618,7 @@ var Chapter1 = (function () {
       ]);
     } else if (bet === 1) {
       State.flag('月考赌约', '不成立');
-      State.rel('chu', 1);
+      State.rel('chu', 1, 1);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '我错了，下次认真。' },
@@ -692,7 +694,7 @@ var Chapter1 = (function () {
         { nar: '她抹了一把脸，又把练习册翻开。' }
       ]);
     } else if (comfort === 1) {
-      State.rel('qing', 1);
+      State.rel('qing', 1, 2);
       State.log(State.relLog('qing'));
       await UI.script([
         { nar: '你倒了杯水放在她手边，没说话。' },
@@ -724,7 +726,7 @@ var Chapter1 = (function () {
       var dinner = await UI.choose('妈妈已经多盛了一碗饭。', dinnerOpts);
 
       if (dinner === 0 && dinnerOpts.length === 3) {
-        State.rel('qing', 1);
+        State.rel('qing', 1, 2);
         State.log(State.relLog('qing'));
         await UI.script([
           { who: '方洛', text: '这是劳动报酬。' },
@@ -748,6 +750,7 @@ var Chapter1 = (function () {
     }
 
     if (!wentHome) {
+      State.flag('留饭', '是');
       await UI.script([
         { nar: '八点半，她收拾书包。你看见她把剩下的半个馒头塞进了兜里。' },
         { who: '方洛', text: '你真吃饱了吗？' }
@@ -760,7 +763,7 @@ var Chapter1 = (function () {
       ]);
 
       if (heart === 0 || heart === 1) {
-        State.rel('qing', 1);
+        State.rel('qing', 1, 2);
         State.flag('心事', '是');
         State.log(State.relLog('qing') + '；心事 = 是');
         await UI.script([
@@ -772,7 +775,8 @@ var Chapter1 = (function () {
           { who: '苏小晴', text: '方洛，你以后别对我这么好。' },
           { inner: '这句话，前世也有人说过。' }
         ]);
-        if (State.stage('qing') >= 2) {
+        /* P0-1 连带口径：第一章阶段 3 不可达，这句改由「三题都引导 + 发生过留饭 + 说心事」触发 */
+        if (guided >= 3 && State.get('留饭')) {
           await UI.script([{ who: '苏小晴', text: '……当一辈子的好朋友，行不行？' }]);
         }
       } else {
@@ -864,7 +868,7 @@ var Chapter1 = (function () {
 
     if (hit) {
       State.flag('篮球', '好球');
-      State.rel('qing', 1);
+      State.rel('qing', 1, 2);
       State.log('投篮命中；' + State.relLog('qing'));
       await UI.script([
         { nar: '球在篮筐上转了一圈，掉进去。' },
@@ -947,7 +951,7 @@ var Chapter1 = (function () {
 
     var breakup = false;
     if (side === 0) {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 2);
       State.rel('qing', -1);
       State.flag('站队', '读课文');
       State.flag('绝交', '苏');
@@ -963,7 +967,7 @@ var Chapter1 = (function () {
       breakup = true;
     } else if (side === 1) {
       State.rel('chu', -1);
-      State.rel('qing', 1);
+      State.rel('qing', 1, 2);
       State.rel('zhang', 1);
       State.flag('站队', '打弹珠');
       State.flag('弹珠', '是');
@@ -1024,7 +1028,7 @@ var Chapter1 = (function () {
 
       if (pickText.indexOf('棒棒糖') >= 0) {
         State.change(-5);
-        State.rel('qing', 1);
+        State.rel('qing', 1, 2);
         State.flag('绝交', '解除');
         State.log('钢镚 −5；' + State.relLog('qing'));
         await UI.script([
@@ -1032,7 +1036,7 @@ var Chapter1 = (function () {
           { who: '苏小晴', text: '……这次算你识相。' }
         ]);
       } else if (pickText.indexOf('弹珠') >= 0) {
-        State.rel('qing', 1);
+        State.rel('qing', 1, 2);
         State.flag('绝交', '解除');
         State.log(State.relLog('qing'));
         var sureWin = hasItem('神枪手弹珠');
@@ -1164,14 +1168,14 @@ var Chapter1 = (function () {
     ]);
 
     if (chicken === 0) {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 2);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '假设全是鸡，脚就是 70 只，少了 24 只。每换一只兔多两只脚，所以兔 12 只，鸡 23 只。' },
         { who: '楚涵雅', text: '……你讲得比老师快。' }
       ]);
     } else if (chicken === 1) {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 2);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '先假设全是鸡。脚会多出来还是少？' },
@@ -1523,7 +1527,7 @@ var Chapter1 = (function () {
     ]);
 
     if (help === 0) {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 2);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '楚涵雅', text: '……放讲台上就行。' },
@@ -1594,7 +1598,7 @@ var Chapter1 = (function () {
     ]);
 
     if (gossip === 0) {
-      State.rel('chu', 1);
+      State.rel('chu', 1, 2);
       State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '真的。' },
@@ -1621,7 +1625,7 @@ var Chapter1 = (function () {
         { text: '劝她自己回去', note: '晴 −1', rel: true }
       ]);
       if (carry === 0) {
-        State.rel('qing', 1);
+        State.rel('qing', 1, 2);
         State.flag('背她', '是');
         State.log(State.relLog('qing') + '；背她去诊所');
         await UI.script([
@@ -1671,7 +1675,7 @@ var Chapter1 = (function () {
 
     if (walkPick.indexOf('巧克力') >= 0) {
       State.item('榛子巧克力', -1);
-      State.rel('qing', 1);
+      State.rel('qing', 1, 2);
       State.flag('巧克力', '给了苏小晴');
       State.log('巧克力 −1；' + State.relLog('qing'));
       await UI.script([
@@ -1768,7 +1772,7 @@ var Chapter1 = (function () {
         { nar: '她把记名本翻开，在你名字那一行停住，最后没有划。' }
       ]);
       if (State.get('月考赌约') === '成立') {
-        State.rel('chu', 1);
+        State.rel('chu', 1, 2);
         State.log('赌约生效；' + State.relLog('chu'));
       }
     } else if (rank === '并列第一') {
@@ -1905,7 +1909,7 @@ var Chapter1 = (function () {
       ]);
       if (spend === 0) {
         State.change(-50);
-        State.rel('qing', 1);
+        State.rel('qing', 1, 2);
         State.rel('zhang', 1);
         State.log('钢镚 −50 角；分糖给全班；' + State.relLog('qing') + '；' + State.relLog('zhang'));
         await UI.script([

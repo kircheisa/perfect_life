@@ -68,8 +68,8 @@ var SCENES = {
     ]
   },
 
-  /* 第一章其余场景：底图复用现有三张（LOCATIONS 的 9 张独立底图尚未补齐），
-     只换道具、NPC 与场景名。art 指向复用底图，artVariant 指定时段。 */
+  /* 第一章其余场景：优先用 ART_DIRECTION 16.10–16.12 的四层底图（js/sceneassets.js）；
+     考场没有独立底图，art 回退到程序化教室。artVariant 指定时段着色。 */
   exam: {
     name: '二班教室 · 考场',
     art: 'classroom', artVariant: 'day',
@@ -205,10 +205,15 @@ SCENES.palace.exits = [{ x: 40, y: 470, label: '回廊' }];
 SCENES.clinic.exits = [{ x: 40, y: 470, label: '街道' }];
 SCENES.shop.exits = [{ x: 40, y: 470, label: '街道' }];
 
-/* 称呼阶段（暂定口径 T-01，待用户复核）：STORY 的 ±1 = 在意度 ±5 分，
-   阶段由阈值 15/30/45/60 推导；第一章阶段上限 2，第三章起开放 3。 */
-var REL_STEP = 5;
-var REL_THRESH = [15, 30, 45, 60];
+/* 称呼阶段（P0-1 A，2026-12-17 已拍板）：阶段整数 0–3 是唯一状态；
+   ±1 表示升/降一档，升档单次不越过事件目标档位，第一章封顶 2。
+   在意度只读：按 CHARACTERS 的阈值映射，不再独立累计。 */
+var REL_START = { chu: 0, qing: 0, wen: 1, zhang: 0 };
+var REL_THRESH = {
+  chu: [15, 30, 45, 60],
+  qing: [10, 25, 40, 60],
+  wen: [10, 20, 40, 55]
+};
 var REL_META = {
   chu:   { name: '楚涵雅', stages: ['略感嫌弃', '同桌而已', '认可', '在意'] },
   qing:  { name: '苏小晴', stages: ['新来的', '糖友', '同盟', '一辈子的好朋友'] },
@@ -237,7 +242,7 @@ function makeState() {
     date: '9 月 1 日',
     weekday: '三',
     flags: {},
-    rel: { chu: 0, qing: 0, zhang: 0, wen: 0 },
+    rel: { chu: 0, qing: 0, zhang: 0, wen: 1 },
     wallet: { coin: 0, change: 5 },
     items: {},
     changes: [],
@@ -270,6 +275,19 @@ var State = {
 
   restore: function (snap) {
     this.s = JSON.parse(JSON.stringify(snap));
+    /* 旧存档（v2 早期）的 rel 存的是分值；>3 时按阈值折回阶段整数。 */
+    var rel = this.s.rel || {};
+    Object.keys(rel).forEach(function (k) {
+      if (rel[k] > 3 && REL_THRESH[k]) {
+        var st = 0;
+        for (var i = 0; i < REL_THRESH[k].length; i++) {
+          if (rel[k] >= REL_THRESH[k][i]) st = i + 1;
+        }
+        rel[k] = Math.min(st, 2);
+      } else {
+        rel[k] = Math.max(0, Math.min(3, rel[k] || 0));
+      }
+    });
     this.sync();
   },
 
@@ -281,23 +299,32 @@ var State = {
     return this.s.flags[k];
   },
 
-  /* d 以 STORY 的「±1」计，内部折算成 ±5 在意度分 */
-  rel: function (name, d) {
-    this.s.rel[name] = (this.s.rel[name] || 0) + d * REL_STEP;
-    return this.s.rel[name];
+  /* d 为 STORY 的「±1」；target 是该事件标注的目标档位（可省略）。
+     升档：min(当前+1, max(当前, target), 章内上限)；降档：max(当前−1, 0)。 */
+  rel: function (name, d, target) {
+    var cur = Math.max(0, Math.min(3, this.s.rel[name] || 0));
+    if (d > 0) {
+      var goal = (target === undefined || target === null) ? cur + 1 : Math.max(cur, target);
+      var cap = (this.s.chapter || 1) >= 3 ? 3 : 2;
+      /* 张伟在契约成立前不越过阶段 1，契约成立时直接到「洛哥」阶段 2。 */
+      if (name === 'zhang' && !this.get('契约')) cap = Math.min(cap, 1);
+      cur = Math.min(cur + 1, goal, cap);
+    } else if (d < 0) {
+      cur = Math.max(cur - 1, 0);
+    }
+    this.s.rel[name] = cur;
+    return cur;
   },
 
+  /* 在意度只读：阶段 → CHARACTERS 的阈值。张伟不显示数值。 */
   score: function (name) {
-    return this.s.rel[name] || 0;
+    var t = REL_THRESH[name];
+    if (!t) return null;
+    return t[this.stage(name)];
   },
 
   stage: function (name) {
-    var v = this.score(name);
-    var st = 0;
-    for (var i = 0; i < REL_THRESH.length; i++) {
-      if (v >= REL_THRESH[i]) st = i + 1;
-    }
-    /* 第一章阶段上限 2，第三章起开放 3（T-01 暂定口径） */
+    var st = Math.max(0, Math.min(3, this.s.rel[name] || 0));
     return Math.min(st, (this.s.chapter || 1) >= 3 ? 3 : 2);
   },
 
@@ -309,6 +336,7 @@ var State = {
   relLog: function (name) {
     var m = REL_META[name];
     if (!m) return '';
+    if (name === 'zhang') return m.name + '：' + this.relText(name);
     return m.name + '：在意度 ' + this.score(name) + '（' + this.relText(name) + '）';
   },
 
