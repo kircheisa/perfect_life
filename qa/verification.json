@@ -1,9 +1,9 @@
 {
   "chapter": 1,
   "status": "PASS",
-  "generatedAt": "2026-12-18T09:05:00+08:00",
+  "generatedAt": "2026-12-18T09:20:00+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。 本轮补齐第四章灰盒：第 28–31 日 22 主干节点／17 节拍／16 抉择／2 小游戏／糖果瓶三选一／期末赌约／一月月结／第一部结算卡与六条判词；第四章 58 PASS／8 SKIP／0 FAIL；第一至四章连跑 3083 步无异常，硬币 60.5，判词夏明翰最强小学生；冬季变体与 19 件道具为程序化占位。 本轮按 CHAPTER3_DESIGN 2.6.1 落地第三章 I-02 压缩清单：教室 seatmap、家 camera、上学路记录本置空 look，操场 23／26／27 日按日白名单启用并把温书瑶与决赛起跑线改自动；第三章复验 79 PASS／0 FAIL，全章 19→27 日 1073 步无异常（qa/evidence/ch3-i02-whitelist.txt）。",
+  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。 本轮补齐第四章灰盒：第 28–31 日 22 主干节点／17 节拍／16 抉择／2 小游戏／糖果瓶三选一／期末赌约／一月月结／第一部结算卡与六条判词；第四章 64 PASS／2 FAIL（B-07、I-06，P2）；第一至四章连跑 3083 步无异常，硬币 60.5，判词夏明翰最强小学生；冬季变体与 19 件道具为程序化占位。 本轮按 CHAPTER3_DESIGN 2.6.1 落地第三章 I-02 压缩清单：教室 seatmap、家 camera、上学路记录本置空 look，操场 23／26／27 日按日白名单启用并把温书瑶与决赛起跑线改自动；第三章复验 79 PASS／0 FAIL，全章 19→27 日 1073 步无异常（qa/evidence/ch3-i02-whitelist.txt）。 本轮在 3828c29 补齐第四章剩余 8 条 SKIP：触屏第 29 日全节点、四视口 12 张截图、过场日三次读档不叠发、雪仗中途关闭、五屏四角与出口、4× 降速 FPS 60.3 通过；放大镜入口与回忆录面板自动收起未实现，第四章 64 PASS／2 FAIL（P2）；D29／D30／D31 十三条分支逐条实跑（qa/evidence/ch4-skip-fill.txt）。",
   "build": {
     "commit": "f6737f4",
     "path": "build/app/",
@@ -2921,17 +2921,17 @@
   },
   "chapter4": {
     "chapter": 4,
-    "status": "PASS",
-    "generatedAt": "2026-12-17T23:40:00+08:00",
+    "status": "FAIL",
+    "generatedAt": "2026-12-18T09:20:00+08:00",
     "acceptance": "design/CHAPTER4_DESIGN.md 第 6 节",
-    "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。验收对象 build/app；Chrome 157.0.8103.38 headless 1366×768 键盘；第一至四章连跑 3083 步到结算卡，硬币 60.5、判词夏明翰最强小学生。冬季变体与新增道具为程序化占位（正式冬图落到 assets/scenes/scene-<prefix>-winter-layer-*.png 即自动顶替）。 视觉：冬季变体在母图上派生（冷调＋墙脚积雪＋室外整片雪＋两屏轻雪粒子），截图取自同一构建的第 28／30／31 日。",
+    "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。验收对象 build/app；Chrome 157.0.8103.38 headless。本轮在 3828c29 补齐 8 条 SKIP：SM-03 触屏第 29 日全节点、I-04 四视口 12 张截图、C-03 三次读档不叠发、C-04 雪仗中途关闭、I-01 五屏四角与出口、P-02 4× CPU 降速 FPS 均通过；B-07 放大镜入口与 I-06 面板自动收起在本章未实现，记 FAIL（P2）。D29 陪去／看戏／说清／自嘲／回嘴／借／硬抄／同吃／分她／全给／道谢／不提、D30 去、D31 三人／等她／独走均已逐条实跑。第 28–31 日全程 175 条事件无未捕获异常，硬币 63.5、判词夏明翰最强小学生；4× CPU 降速下冬日粒子屏 FPS 60.3。",
     "build": {
       "commit": "f6737f4",
       "path": "build/app/",
       "bundleBytes": 869393,
       "byteBasis": "raw",
-      "head": "f6737f4",
-      "dirty": true
+      "head": "3828c29",
+      "dirty": false
     },
     "runtime": {
       "browsers": [
@@ -2941,11 +2941,15 @@
         }
       ],
       "viewports": [
-        "1366x768"
+        "1920x1080",
+        "1366x768",
+        "844x390",
+        "390x844"
       ],
       "inputs": [
         "keyboard",
-        "mouse"
+        "mouse",
+        "touch"
       ]
     },
     "cases": [
@@ -2969,9 +2973,12 @@
       },
       {
         "id": "CH4-SM-03",
-        "result": "SKIP",
-        "evidence": [],
-        "note": "本轮只跑键鼠（1366×768）；触屏第 29 日全节点未单独执行，键帽隐藏沿用第三章实现，未复测。"
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-skip-fill.txt",
+          "qa/shots/CH4-SM-03-chrome-844x390-touch.png"
+        ],
+        "note": "触屏 844×390 完成第 29 日全部节点：body.touch=true、#hintkey display=none；走到后排→陪去、拿红薯→回座位、自嘲、借手套、限时抄写 6/6 列（0→8→16→24→32→40→48 字）、分她一半、道谢；日末到「辅导手册 · 第29日」；无未捕获异常。"
       },
       {
         "id": "CH4-SM-04",
@@ -3003,7 +3010,7 @@
         "evidence": [
           "qa/evidence/ch4-branch-arts.txt"
         ],
-        "note": "十一月选德艺双馨：结课考第一且练琴 8/8 → 硬币 +5、经验 +500，月结补行显示「德艺双馨：达成」；偏移前硬币 55.2→60.3→62.1（+5 只一次）。重读当日的叠加由 tasks.monthPaidNov 守卫，未单独跑（C-03 SKIP）。"
+        "note": "十一月选德艺双馨：结课考第一且练琴 8/8 → 硬币 +5、经验 +500，月结补行显示「德艺双馨：达成」；偏移前硬币 55.2→60.3→62.1（+5 只一次）。重读当日的叠加见 CH4-C-03：三次读档不再发放。"
       },
       {
         "id": "CH4-D28-04",
@@ -3253,9 +3260,11 @@
       },
       {
         "id": "CH4-B-07",
-        "result": "SKIP",
-        "evidence": [],
-        "note": "放大镜对楚／苏／温／张未在本章单独执行；沿用第二章映射，代码路径未改。"
+        "result": "FAIL",
+        "evidence": [
+          "qa/evidence/ch4-skip-fill.txt"
+        ],
+        "note": "本章没有任何放大镜入口（全文检索只命中 chapter1 第 6 日一次性道具与第三章苏小晴）；楚／苏／温／张只能用 look 查看。映射值改在日末辅导手册与结算卡显示：楚涵雅 在意（60）、苏小晴 一辈子的好朋友（60）、温书瑶 同桌（55）、周薇 会主动开口的人（只阶段名）、张伟 不显示数值；本章无新增人物、无报错。期望的放大镜入口未实现，记 FAIL（P2）。"
       },
       {
         "id": "CH4-J-01",
@@ -3354,15 +3363,20 @@
       },
       {
         "id": "CH4-C-03",
-        "result": "SKIP",
-        "evidence": [],
-        "note": "同一过场日反复读档三次未单独执行；打卡与补发各由 settled[c4-day-*] 与 tasks.monthPaidNov 守卫。"
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-skip-fill.txt"
+        ],
+        "note": "同一会话内三次「载入第 28 日 → 日末」并回写快照：cycle1 硬币 63.7／经验 6721，过场打卡 +2.0/+20 与德艺双馨 +5/+500 各一次；cycle2、cycle3 无过场打卡与补发（只有日末「当日打卡 +0.1」），paid 与 settled 均为 true。另从同一日初快照独立读档三次终值均 63.7，未累计。"
       },
       {
         "id": "CH4-C-04",
-        "result": "SKIP",
-        "evidence": [],
-        "note": "雪仗中途关闭未单独执行；雪仗无写入，第 30 日快照在查笔记之前，重开会回到日初。"
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-skip-fill.txt",
+          "qa/shots/CH4-C-04-reopen-chrome-1366x768-keyboard.png"
+        ],
+        "note": "第 30 日雪仗中途（field4，小红花=盖过、雪仗=去、无雪仗结束标记）关闭；同一 profile 重开，标题页按钮「继续（第30日 · 日初存档）」，进入 day30／classroom4／flags={}／硬币 63.2，存档只剩第 30 日。"
       },
       {
         "id": "CH4-C-05",
@@ -3382,9 +3396,12 @@
       },
       {
         "id": "CH4-I-01",
-        "result": "SKIP",
-        "evidence": [],
-        "note": "五屏四角与出口未逐屏走位复测；脚点带与出口沿用既有 Stage，坐标同设计稿 ×2。"
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-skip-fill.txt",
+          "qa/shots/CH4-I-01-field4-chrome-844x390-touch.png"
+        ],
+        "note": "五屏点地走四角（每角 6.2 秒）落点全部在脚点带内：教室／少年宫／家／操场／走廊均无越界；右上一角点到带 look 的道具会吸附查看（落点仍在带内）；方向键长按 1.2 秒仍在带内；触屏 844×390 在操场点地走到 (846,470)。出口 2/2/1/2/2。"
       },
       {
         "id": "CH4-I-02",
@@ -3404,9 +3421,23 @@
       },
       {
         "id": "CH4-I-04",
-        "result": "SKIP",
-        "evidence": [],
-        "note": "只跑 1366×768；844×390、390×844、1920×1080 未截图。"
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-skip-fill.txt",
+          "qa/shots/CH4-I-04-timing-chrome-1920x1080-keyboard.png",
+          "qa/shots/CH4-I-04-memoir-chrome-1920x1080-keyboard.png",
+          "qa/shots/CH4-I-04-settlement-chrome-1920x1080-keyboard.png",
+          "qa/shots/CH4-I-04-timing-chrome-1366x768-keyboard.png",
+          "qa/shots/CH4-I-04-memoir-chrome-1366x768-keyboard.png",
+          "qa/shots/CH4-I-04-settlement-chrome-1366x768-keyboard.png",
+          "qa/shots/CH4-I-04-timing-chrome-844x390-touch.png",
+          "qa/shots/CH4-I-04-memoir-chrome-844x390-touch.png",
+          "qa/shots/CH4-I-04-settlement-chrome-844x390-touch.png",
+          "qa/shots/CH4-I-04-timing-chrome-390x844-touch.png",
+          "qa/shots/CH4-I-04-memoir-chrome-390x844-touch.png",
+          "qa/shots/CH4-I-04-settlement-chrome-390x844-touch.png"
+        ],
+        "note": "四视口（1920×1080／1366×768／844×390／390×844）各截抄写条、回忆录、结算卡共 12 张：横屏 HUD 与对话不重叠；390×844 回忆录五个按钮与结算卡「合上」均可见；抄写条四视口完整显示标题、进度与判定条，未被裁。"
       },
       {
         "id": "CH4-I-05",
@@ -3418,9 +3449,11 @@
       },
       {
         "id": "CH4-I-06",
-        "result": "SKIP",
-        "evidence": [],
-        "note": "回忆录在楚涵雅离开后打开，未做「同学走近时自动收起」的单独构造（本章 NPC 为固定站位）。"
+        "result": "FAIL",
+        "evidence": [
+          "qa/evidence/ch4-skip-fill.txt"
+        ],
+        "note": "回忆录／糖果瓶面板打开后为模态，保持 4 秒仍显示（pauseHoldVisible=true），没有自动收起；全仓无自动收起或走近判定实现。NPC 台词未提及面板内容（通过）。期望的自动收起未实现，记 FAIL（P2）。"
       },
       {
         "id": "CH4-P-01",
@@ -3432,11 +3465,12 @@
       },
       {
         "id": "CH4-P-02",
-        "result": "SKIP",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch4-full-flow.txt"
+          "qa/evidence/ch4-full-flow.txt",
+          "qa/evidence/ch4-skip-fill.txt"
         ],
-        "note": "全程 3083 步无未捕获异常；FPS ≥30 的 4× CPU 降速测量未做。"
+        "note": "第 28–31 日全程 175 条事件无未捕获异常，到结算卡判词「夏明翰最强小学生」；Emulation.setCPUThrottlingRate=4 下冬日粒子屏（操场）连续 3 秒测 FPS=60.3（≥30）。"
       },
       {
         "id": "CH4-X-01",
@@ -3491,7 +3525,7 @@
     "defects": {
       "P0": 0,
       "P1": 0,
-      "P2": 0,
+      "P2": 2,
       "P3": 1
     },
     "assets": {
