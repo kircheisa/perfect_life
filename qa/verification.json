@@ -2061,15 +2061,16 @@
   },
   "chapter3": {
     "chapter": 3,
-    "status": "PASS",
-    "generatedAt": "2026-12-17T20:10:54+08:00",
+    "status": "FAIL",
+    "generatedAt": "2026-12-17T20:31:00+08:00",
     "acceptance": "design/CHAPTER3_DESIGN.md",
-    "note": "第三章第 19–27 日：61 个主干节点、36 条增补节拍、16 处关键抉择、两处 immutable 完美时刻、四个小游戏与十一月月结全部接入。正式资产已接入 build/app：医务室四层底图（上午／傍晚）、8 套行走、5 人 × 4 表情胸像、19 格道具，脚点带／走位／存档格式未变。T-CH3-01～10 已定稿并落地；五轮自动跑通（原著 55.2 硬币／62 公里／时刻 4/4／班级总分 −3；逆向 37.2／34／2-4；第三支拔河负；知书达理跑到月结；无契约轮）＋存档回退三例＋七屏走位＋四视口＋性能。本轮 11 条 BLOCKED 复跑清零：第三章 73 PASS／6 SKIP／0 BLOCKED／0 FAIL。",
+    "note": "本轮补齐 6 项 SKIP：5 PASS（SM-03 触屏、D27-06 追平三反应、B-04 三人不显示数值、C-02 回退改选、I-05 四游戏故意失败），1 FAIL（I-02 操场 14～15 个交互点超出 3–6，P2）。B-04 按清单允许的「不显示在意度」分支通过，但实现上仅苏小晴有放大镜入口。测试在 a8f6215 工作区执行，build/app 未改动（第三章构建提交 3b296b9）；第 19 日日初快照按第二章接口构造后逐日复跑。证据见 qa/evidence/ch3-skip-fill.txt 与 qa/shots/CH3-*-chrome-1366x768-keyboard.png。",
     "build": {
       "commit": "3b296b9",
       "path": "build/app/",
       "bundleBytes": 811016,
-      "byteBasis": "raw（gzip 361052）"
+      "byteBasis": "raw（gzip 361052）",
+      "head": "a8f6215"
     },
     "runtime": {
       "browsers": [
@@ -2110,11 +2111,12 @@
       },
       {
         "id": "CH3-SM-03",
-        "result": "SKIP",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch3-main-flow.txt"
+          "qa/evidence/ch3-skip-fill.txt",
+          "qa/shots/CH3-SM-03-chrome-1366x768-keyboard.png"
         ],
-        "note": "仅键盘实测；触屏完成第 23 日未跑（headless 未注入触控）。I-06／I-07 类留待真机触屏。"
+        "note": "844×390 触屏完成第二十三日：body.touch、键帽隐藏；触屏点地移动、点两处可选交互（踢过石子/看过弯盘）；5 个抉择与百米测试（14.3 秒 A-）全部完成；送医、清创写入；无未捕获异常。"
       },
       {
         "id": "CH3-SM-04",
@@ -2538,12 +2540,12 @@
       },
       {
         "id": "CH3-D27-06",
-        "result": "SKIP",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch3-main-flow.txt",
-          "qa/evidence/ch3-third-flow.txt"
+          "qa/evidence/ch3-skip-fill.txt",
+          "qa/shots/CH3-D27-06-chrome-1366x768-keyboard.png"
         ],
-        "note": "实测挡（楚 +1、肘上擦伤、苏小晴「当肉盾的大笨蛋」定调）与不管（楚 −1）；「喊一声小心」未跑（逆向轮未追平，该段不触发）。无招式、无血。"
+        "note": "接力「命中 4/4 · A-」追平后触发三种反应：挡开（楚已在上限，在意度 60）、喊她小心（45）、不管（45）；演出无招式无血，最重为肘/膝擦伤；三者均继续到月结，无卡死。"
       },
       {
         "id": "CH3-D27-07",
@@ -2622,12 +2624,12 @@
       },
       {
         "id": "CH3-B-04",
-        "result": "SKIP",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch3-third-flow.txt",
-          "qa/evidence/ch3-main-flow.txt"
+          "qa/evidence/ch3-skip-fill.txt",
+          "qa/shots/CH3-B-04-chrome-1366x768-keyboard.png"
         ],
-        "note": "放大镜只接了苏小晴一条（显示 运动 S／在意度 60／阶段）；周薇、刘怀瑾、赵飞扬的放大镜未接验证。"
+        "note": "第二十六日周薇、刘怀瑾、赵飞扬同场：全流程没有放大镜入口，未显示任何 0–60 在意度；周薇在月结只显示阶段名「会主动开口的人」，刘/赵不进面板；无未捕获异常。按清单允许的「不显示在意度」分支通过；实现上仅苏小晴有放大镜（第二十三日）。"
       },
       {
         "id": "CH3-B-05",
@@ -2666,11 +2668,12 @@
       },
       {
         "id": "CH3-C-02",
-        "result": "SKIP",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch3-alt-flow.txt"
+          "qa/evidence/ch3-skip-fill.txt",
+          "qa/shots/CH3-C-02-chrome-1366x768-keyboard.png"
         ],
-        "note": "「不递纸巾」路径由逆向轮从第 19 日整轮跑出（月结 2/4、无替代奖励），但未从第 27 日回退到第 22 日重玩该段，回退改选未单独跑。"
+        "note": "回到第二十二日改选「什么也不做」，重玩到第二十七日：时刻三缺失，时刻集合 3/4，月结显示「完美时刻 3 / 4」；硬币 54.6，比原著路线 56.6 只少时刻三的 +2，未补发替代奖励；后续流程与月结正常。"
       },
       {
         "id": "CH3-C-03",
@@ -2719,11 +2722,12 @@
       },
       {
         "id": "CH3-I-02",
-        "result": "SKIP",
+        "result": "FAIL",
         "evidence": [
-          "qa/evidence/ch3-scenes.txt"
+          "qa/evidence/ch3-skip-fill.txt",
+          "qa/shots/CH3-V-field3-chrome-1366x768-keyboard.png"
         ],
-        "note": "常驻 UI 4 块（日期、钱包、目标、增补开关）；操场按设计稿 5.2 自列 8 个交互点（记分牌／主席台／沙坑／检录口／起跑线／大本营／拔河区／接力区），超出 3–6 的通用口径，待设计确认。"
+        "note": "常驻 UI 4 块（日期/钱包/目标/增补开关）达标；但交互点超出 3–6：操场 8 props + 6～7 人 = 14～15，教室 9、走廊 7、医务室 7～8、家 7～9、上学路 6～8，仅河堤 4 在范围内。按「每屏 3–6」判 FAIL，记 P2。"
       },
       {
         "id": "CH3-I-03",
@@ -2746,12 +2750,12 @@
       },
       {
         "id": "CH3-I-05",
-        "result": "SKIP",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch3-third-flow.txt",
-          "qa/evidence/ch3-main-flow.txt"
+          "qa/evidence/ch3-skip-fill.txt",
+          "qa/shots/CH3-I-05-chrome-1366x768-keyboard.png"
         ],
-        "note": "只对拔河做了故意失败（第三支未命中两次→负、分差 −10，可继续）；百米／接力／推理未做「故意失败」专项，失败路径存在（推理摆错已跑到）。"
+        "note": "四个小游戏各故意失败一次：百米测试全部漏拍 14.5 秒（仍记第一，只 +0.2 秒，记 P3 手感差异）、拔河负、决赛 14 秒 2 非第一（任务未达成）、接力未追平、推理两次摆错；均有开始/判定/结算，结束后可继续到月结，无卡死。"
       },
       {
         "id": "CH3-P-01",
@@ -2819,7 +2823,7 @@
     "defects": {
       "P0": 0,
       "P1": 0,
-      "P2": 0,
+      "P2": 1,
       "P3": 1
     },
     "assets": {
