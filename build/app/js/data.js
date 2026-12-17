@@ -288,6 +288,7 @@ var State = {
         rel[k] = Math.max(0, Math.min(3, rel[k] || 0));
       }
     });
+    if ((rel.wen || 0) === 0) rel.wen = 1;
     this.sync();
   },
 
