@@ -31,6 +31,8 @@ var Stage = (function () {
     pendingId: null,
     awaitId: null,
     awaitResolve: null,
+    awaitOptional: false,
+    skipOptional: false,
     locked: true,
     keys: Object.create(null),
     time: 0,
@@ -44,10 +46,17 @@ var Stage = (function () {
   var lastTs = 0;
   var hintCache = '';
   var beamPhase = 0;
+  var flash = null;          /* 成功反馈：交互物外环 0.15 秒（AD-87） */
 
-  var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1 };
+  /* 渲染档位（AD-15.4.3）：0 全开 → 5 最低；桌面从 0 起，触屏从 1 起，掉帧自动降 */
+  var quality = 0;
+  var fpsAccum = 0;
+  var fpsFrames = 0;
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1, chart: 1, backdoor: 1 };
   /* 道具标签离脚点的高度（按各自轮廓高度给，避免压住物件本身） */
-  var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100 };
+  var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90 };
 
   /* ---------------- 布局：整数倍缩放 + 高清叠层 ---------------- */
 
@@ -155,12 +164,27 @@ var Stage = (function () {
 
   /* ---------------- 后处理 ---------------- */
 
+  /* 光尘：24 个 1px 点、6 秒循环，只给开了 dust 的场景（AD-15.4.1） */
+  var DUST = [];
+  (function initDust() {
+    var s = 12345;
+    for (var i = 0; i < 24; i++) {
+      s = (s * 1103515245 + 12345) & 0x7fffffff;
+      var x = (s >> 8) % 480;
+      s = (s * 1103515245 + 12345) & 0x7fffffff;
+      var y = 30 + ((s >> 8) % 168);
+      s = (s * 1103515245 + 12345) & 0x7fffffff;
+      DUST.push({ x: x, y: y, sp: 6 + ((s >> 8) % 8), ph: (s % 628) / 100 });
+    }
+  })();
+
   function drawBeams() {
-    if (!art.beams) return;
+    if (quality >= 5 || !art.beams) return;
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    var drift = Math.sin(beamPhase) * 4;
-    for (var i = 0; i < art.beams.length; i++) {
+    var drift = reduced ? 0 : Math.sin(beamPhase) * 4;
+    var n = quality >= 2 ? Math.min(2, art.beams.length) : art.beams.length;
+    for (var i = 0; i < n; i++) {
       var b = art.beams[i];
       ctx.fillStyle = 'rgba(255,243,196,' + b.a + ')';
       ctx.beginPath();
@@ -174,38 +198,66 @@ var Stage = (function () {
     ctx.restore();
   }
 
+  function drawDust() {
+    if (!art.dust || quality >= 2 || reduced) return;
+    ctx.fillStyle = 'rgba(255,243,196,.55)';
+    for (var i = 0; i < DUST.length; i++) {
+      var d = DUST[i];
+      var t = (world.time / 6 + d.ph) % 1;
+      var x = d.x + Math.sin(t * Math.PI * 2 + d.ph) * 6;
+      var y = d.y - t * d.sp * 2;
+      if (y < 24) y += 168;
+      ctx.fillRect(x | 0, y | 0, 1, 1);
+    }
+  }
+
   function drawBloom() {
     if (!art.emitSmall) return;
+    var base = art.bloom || 0.30;
+    var breath = reduced ? 0 : Math.sin(world.time * Math.PI / 2) * 0.03;   /* 4 秒 ±0.03 */
+    var src = (quality >= 3 && art.emitSmall3) ? art.emitSmall3 : art.emitSmall;
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    ctx.globalAlpha = art.bloom || 0.25;
-    ctx.drawImage(art.emitSmall, 0, 0, PW, PH);
+    ctx.globalAlpha = Math.max(0, base + breath);
+    ctx.drawImage(src, 0, 0, PW, PH);
     ctx.restore();
   }
 
   function drawGrade() {
     ctx.save();
-    /* 分离色调：暖高光 #FFD9A0 / 冷阴影 #2A3550，强度约 12%（ART_DIRECTION 5.2） */
+    /* 分离色调：暖高光 12% / 冷阴影 9%（AD-15.4.1）；饱和度与对比走 CSS 滤镜 */
     ctx.globalCompositeOperation = 'overlay';
     ctx.fillStyle = 'rgba(255,217,160,.12)';
     ctx.fillRect(0, 0, PW, PH);
     ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = 'rgba(42,53,80,.08)';
+    ctx.fillStyle = 'rgba(42,53,80,.09)';
     ctx.fillRect(0, 0, PW, PH);
     ctx.restore();
 
-    /* 暗角：径向、强度 0.18（ART_DIRECTION 5.2） */
+    if (quality >= 5) return;
+    /* 暗角分时段：上午 0.16 / 傍晚 0.18 / 夜 0.22，四角加 1px dither */
+    var v = art.vignette === undefined ? 0.18 : art.vignette;
     var vig = ctx.createRadialGradient(PW / 2, PH / 2, PH * 0.34, PW / 2, PH / 2, PH * 0.92);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
-    vig.addColorStop(1, 'rgba(12,10,14,.18)');
+    vig.addColorStop(1, 'rgba(12,10,14,' + v + ')');
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, PW, PH);
+
+    ctx.fillStyle = 'rgba(12,10,14,' + Math.min(1, v + 0.06) + ')';
+    var corners = [[0, 0], [PW - 12, 0], [0, PH - 12], [PW - 12, PH - 12]];
+    for (var c = 0; c < corners.length; c++) {
+      for (var yy = 0; yy < 12; yy += 2) {
+        for (var xx = (yy / 2) % 2; xx < 12; xx += 4) {
+          ctx.fillRect(corners[c][0] + xx, corners[c][1] + yy, 1, 1);
+        }
+      }
+    }
   }
 
   function drawGrain() {
-    if (!noisePattern) return;
+    if (!noisePattern || quality >= 1 || world.touch) return;   /* 手机档直接关（降级第 1 档） */
     ctx.save();
-    ctx.globalAlpha = 0.015;
+    ctx.globalAlpha = 0.012;
     ctx.fillStyle = noisePattern;
     var ox = Math.floor(world.time * 6) % 2;
     ctx.translate(-ox, ox);
@@ -302,8 +354,8 @@ var Stage = (function () {
     if (!art) return;
     ctx.clearRect(0, 0, PW, PH);
 
-    ctx.drawImage(art.farBlur, 0, 0);
-    ctx.drawImage(art.mid, 0, 0);
+    ctx.drawImage(quality >= 4 ? art.far : art.farBlur, 0, 0);
+    ctx.drawImage(quality >= 2 ? art.mid : art.midBlur, 0, 0);
     ctx.drawImage(art.floor, 0, 0);
     drawWalkable();
 
@@ -327,8 +379,26 @@ var Stage = (function () {
       }
     }
 
+    /* 成功反馈：交互物外环扩 1px，0.15 秒（AD-87） */
+    if (flash) {
+      if (world.time > flash.until) {
+        flash = null;
+      } else {
+        var fx2 = Math.round(flash.x / 2);
+        var fy2 = Math.round(flash.y / 2);
+        var fw = flash.w || 22;
+        var fh = flash.h || 46;
+        ctx.fillStyle = PIX.C.gold2;
+        ctx.fillRect(fx2 - fw / 2, fy2 - fh, fw, 1);
+        ctx.fillRect(fx2 - fw / 2, fy2 - 2, fw, 1);
+        ctx.fillRect(fx2 - fw / 2, fy2 - fh, 1, fh);
+        ctx.fillRect(fx2 + fw / 2 - 1, fy2 - fh, 1, fh);
+      }
+    }
+
     ctx.drawImage(art.foreBlur, 0, 0);
     drawBeams();
+    drawDust();
     drawBloom();
     drawGrade();
     drawGrain();
@@ -445,6 +515,7 @@ var Stage = (function () {
       var r = world.awaitResolve;
       world.awaitResolve = null;
       world.awaitId = null;
+      world.awaitOptional = false;
       world.moveTarget = null;
       world.pendingId = null;
       r();
@@ -513,7 +584,8 @@ var Stage = (function () {
     if (!world.locked) {
       var t = nearestInteractable();
       if (t && t.id === world.awaitId) {
-        text = t.kind === 'npc' ? ('与 ' + t.label + ' 交谈') : ('查看 ' + t.label);
+        text = (t.kind === 'npc' ? ('与 ' + t.label + ' 交谈') : ('查看 ' + t.label)) +
+          (world.awaitOptional ? ' · Esc 跳过' : '');
       }
     }
     if (text === hintCache) return;
@@ -533,6 +605,18 @@ var Stage = (function () {
     update(dt);
     render();
     updateHint();
+
+    /* 帧率监测：连续 2 秒低于 25fps 降一档（AD-15.4.3） */
+    if (!reduced && dt > 0) {
+      fpsAccum += dt;
+      fpsFrames++;
+      if (fpsAccum >= 2) {
+        var fps = fpsFrames / fpsAccum;
+        if (fps < 25 && quality < 5) quality++;
+        fpsAccum = 0;
+        fpsFrames = 0;
+      }
+    }
     window.requestAnimationFrame(loop);
   }
 
@@ -556,6 +640,8 @@ var Stage = (function () {
     world.pendingId = null;
     world.awaitId = null;
     world.awaitResolve = null;
+    world.awaitOptional = false;
+    flash = null;
     var spawn = opts.spawn || def.spawn;
     world.player.x = spawn.x;
     world.player.y = spawn.y;
@@ -596,10 +682,67 @@ var Stage = (function () {
 
   function awaitTarget(id, objective) {
     world.awaitId = id;
+    world.awaitOptional = false;
     if (objective) setObjective(objective);
     return new Promise(function (resolve) {
       world.awaitResolve = resolve;
     });
+  }
+
+  /* 可选交互窗口：走近点一下即可触发；Esc、超时或「跳过增补」都不留痕迹。
+     返回 true 表示玩家真的点了交互点。 */
+  function optionalTarget(id, objective, ms) {
+    if (world.skipOptional) return Promise.resolve(false);
+    world.awaitId = id;
+    world.awaitOptional = true;
+    if (objective) setObjective('（可选）' + objective);
+    return new Promise(function (resolve) {
+      var done = false;
+      var timer = null;
+
+      function finish(hit) {
+        if (done) return;
+        done = true;
+        if (timer) clearTimeout(timer);
+        window.removeEventListener('keydown', onKey, true);
+        if (world.awaitId === id) {
+          world.awaitId = null;
+          world.awaitResolve = null;
+          world.awaitOptional = false;
+        }
+        resolve(!!hit);
+      }
+
+      function onKey(ev) {
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          finish(false);
+        }
+      }
+
+      world.awaitResolve = function () { finish(true); };
+      timer = setTimeout(function () { finish(false); }, ms || 12000);
+      window.addEventListener('keydown', onKey, true);
+    });
+  }
+
+  function flashTarget(id) {
+    var e = entityById(id);
+    if (!e) return;
+    var w = 22, h = 46;
+    if (e.kind === 'prop') {
+      var a = propArt(e.id);
+      if (a) {
+        w = Math.min(64, Math.round(a.width / 2) + 2);
+        h = Math.min(64, Math.round(a.height / 2) + 2);
+      }
+    }
+    flash = { x: e.x, y: e.y, w: w, h: h, until: world.time + 0.15 };
+    if (window.UI && UI.ding) UI.ding();
+  }
+
+  function setOptionalEnabled(v) {
+    world.skipOptional = !v;
   }
 
   function setObjective(text) {
@@ -620,6 +763,7 @@ var Stage = (function () {
   }
 
   layout();
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) quality = 1;
   noise = PIX.noiseTile(7);
   noisePattern = ctx.createPattern(noise, 'repeat');
   window.requestAnimationFrame(loop);
@@ -630,6 +774,9 @@ var Stage = (function () {
     remove: remove,
     walkTo: walkTo,
     awaitTarget: awaitTarget,
+    optionalTarget: optionalTarget,
+    flashTarget: flashTarget,
+    setOptionalEnabled: setOptionalEnabled,
     setObjective: setObjective,
     setLocked: setLocked,
     playerPos: playerPos

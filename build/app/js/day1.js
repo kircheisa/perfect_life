@@ -19,10 +19,28 @@ var Day = (function () {
     return list[stage] || String(stage);
   }
 
+  /* ---------- 第一日增补节拍（STORY.md 2.1 · D1-A01…A19） ----------
+     全部 0 数值、全部可跳过：关掉「增补」开关或选回避项时，第一日与上一版逐字一致
+     （2.1 硬约束 4）。这里只写演出级标记，不碰 State.rel / coin / change。 */
+
+  function optOn() {
+    return UI.isOptionalOn();
+  }
+
+  async function beat(lines) {
+    if (!optOn()) return;
+    await UI.script(lines);
+  }
+
+  async function micro(prompt, options) {
+    if (!optOn()) return -1;
+    return await UI.choose(prompt, options);
+  }
+
   async function play() {
     UI.sync();
     UI.day('第一日 · 9 月 1 日');
-    await UI.fade('第一日 · 开学日', 700);
+    await UI.fade('第一日 · 开学日', 700, 'bell');
 
     /* ---------- 教室：拉链玩笑 ---------- */
 
@@ -30,6 +48,10 @@ var Day = (function () {
     Stage.add({ id: 'zhangwei', kind: 'npc', char: 'zhangwei', label: '张伟', x: 120, y: 434 });
     Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 706, y: 404, look: '班长袖章系得笔直，记名本摊在桌上。' });
     Stage.add({ id: 'classmate1', kind: 'npc', char: 'classmate', label: '同学', x: 606, y: 452 });
+    /* D1-A02／A06／A09 的交互点：课程表、后排、后门（每屏交互点仍 ≤3 个新点） */
+    Stage.add({ id: 'chart', kind: 'prop', label: '课程表', x: 424, y: 352, look: '课程表：班长 楚涵雅；语文课代表 温书瑶。' });
+    Stage.add({ id: 'backrow', kind: 'npc', char: 'classmate', label: '后排', x: 770, y: 470, look: '李博和侯建在传一块橡皮。' });
+    Stage.add({ id: 'backdoor', kind: 'prop', label: '后门', x: 838, y: 350, look: '门框边一道粉笔灰，大约到你的肩。' });
 
     await UI.script([
       { nar: '靠窗第三排。窗开着，蝉声一直没停。' },
@@ -37,10 +59,26 @@ var Day = (function () {
       { inner: '三年级一班，靠窗第三排。安全，低调，把这学期摸过去。' }
     ]);
 
+    /* D1-A01 窗台的蝉壳（可选） */
+    if (await Stage.optionalTarget('window', '看看窗台（可跳过）', 9000)) {
+      State.flag('看过蝉壳');
+      await UI.script([
+        { nar: '窗台上有一枚蝉壳，还完完整整地攀在窗框上。' },
+        { inner: '二年级的夏天也这么吵。……别碰，被人看见像什么。' },
+        { nar: '你把手收回来，改成把窗推开一点。' }
+      ]);
+    }
+    Stage.setObjective('');
+
     await Stage.walkTo('zhangwei', 352, 436, 900);
     await UI.script([
       { who: '张伟', text: '新来的，你拉链开了。' },
       { who: '张伟', text: '真的，我不骗你。' }
+    ]);
+
+    /* D1-A04 加密：他说到一半停半秒，去抠玩偶的耳朵 */
+    await beat([
+      { nar: '他说到一半停了半秒，手指去抠怀里玩偶的耳朵。' }
     ]);
 
     var zipper = await UI.choose('张伟盯着你的书包，等着看笑话。', [
@@ -65,9 +103,36 @@ var Day = (function () {
         { who: '张伟', text: '洛哥！你狠！', mood: 'smile' },
         { inner: '开学第一天就欠下一声「洛哥」。' }
       ]);
+      /* D1-A04 玩偶掉在讲台边（微选择，无数值） */
+      await beat([{ nar: '他跑开的时候，玩偶掉在讲台边，脸朝下。' }]);
+      var doll = await micro('玩偶躺在讲台边。', [
+        { text: '捡起来还给他', note: '演出' },
+        { text: '不管', note: '跳过' }
+      ]);
+      if (doll === 0) {
+        State.flag('玩偶', '还他');
+        await UI.script([
+          { who: '张伟', text: '洛哥你真好。' },
+          { nar: '他把玩偶抱回怀里，又小声补了一句。' },
+          { who: '张伟', text: '……你别告诉别人我玩这个。' }
+        ]);
+      } else if (doll === 1) {
+        State.flag('玩偶', '在地上');
+        await UI.script([{ nar: '玩偶在讲台边躺了一下午，没人捡。' }]);
+      }
     }
 
     /* ---------- 教室：发书 ---------- */
+
+    /* D1-A02 讲台左侧的课程表（可选） */
+    if (await Stage.optionalTarget('chart', '看看课程表（可跳过）', 9000)) {
+      State.flag('看过课程表');
+      await UI.script([
+        { nar: '课程表上写着「班长：楚涵雅」「语文课代表：温书瑶」。' },
+        { inner: '名字都印在墙上了，比人还早到。' }
+      ]);
+    }
+    Stage.setObjective('');
 
     await UI.script([
       { who: '楚涵雅', text: '都回座位！上课了！', mood: 'angry' },
@@ -76,6 +141,22 @@ var Day = (function () {
       { inner: '第一次移动引导。走到讲台前。' }
     ]);
 
+    /* D1-A03 楚涵雅离座的一瞬，记名本摊在桌上（微选择，无数值） */
+    await beat([
+      { nar: '楚涵雅起身往讲台走。记名本摊在桌上，第一页最后一行写着上学期的名字，笔画压得很深。' }
+    ]);
+    var peek = await micro('记名本离你两张桌子。', [
+      { text: '看一眼', note: '演出' },
+      { text: '不看', note: '跳过' }
+    ]);
+    if (peek === 0) {
+      State.flag('看过记名本');
+      await UI.script([
+        { inner: '一笔一笔，压得很深。' },
+        { nar: '她回来的时候，用尺子把本子压平了。' }
+      ]);
+    }
+
     await Stage.awaitTarget('podium', '上讲台领书');
 
     await UI.script([
@@ -83,6 +164,11 @@ var Day = (function () {
       { who: '黑壮男生', text: '这书是破的！我不要！' },
       { nar: '他把新书抱走了，破书留在讲台上。' },
       { inner: '……全班都在等我伸手。' }
+    ]);
+
+    /* D1-A05 发书的小动作：三个选项之前 */
+    await beat([
+      { nar: '楚涵雅把最上面那本新书往自己那边挪了半寸，又停住；指腹在书角抹了一下，才推回来。' }
     ]);
 
     var book = await UI.choose('破书躺在讲台上。', [
@@ -155,9 +241,31 @@ var Day = (function () {
       ]);
     }
 
+    /* D1-A06 后排（可选） */
+    if (await Stage.optionalTarget('backrow', '去后排看看（可跳过）', 9000)) {
+      var back = await micro('后排两个人在传东西。', [
+        { text: '看那块橡皮', note: '演出' },
+        { text: '看向文杰画的四驱车', note: '演出' },
+        { text: '回座位', note: '跳过' }
+      ]);
+      if (back === 0) {
+        State.flag('后排看过', '橡皮');
+        await UI.script([{ nar: '橡皮在两个人手里来回。侧面刻着一个「李」字，笔画歪着。' }]);
+      } else if (back === 1) {
+        State.flag('后排看过', '画');
+        await UI.script([{ nar: '向文杰在课本封皮上画四驱车，轮子描了两遍。' }]);
+      }
+    }
+    Stage.setObjective('');
+
     /* ---------- 教室：数学课 ---------- */
 
-    await UI.fade('上午第四节 · 数学', 620);
+    await UI.fade('上午第四节 · 数学', 620, 'bell');
+    /* D1-A07 数学课的加密节拍 */
+    await beat([
+      { nar: '刘老师把粉笔头弹进盒里：「三年级了，收收心。」' },
+      { nar: '楚涵雅验算的时候咬了一下笔帽，咬完立刻把笔放下，像怕被看见。' }
+    ]);
     Stage.remove('wang');
     Stage.remove('classmate1');
     await Stage.walkTo('chuhanya', 424, 462, 900);
@@ -205,10 +313,16 @@ var Day = (function () {
 
     /* ---------- 系统上线 ---------- */
 
-    await UI.fade('放学', 620);
+    await UI.fade('放学', 620, 'bell');
     await UI.script([
       { nar: '窗外的影子拉长了。教室里只剩扫地的声音。' },
       { inner: '广告读完了没有。' }
+    ]);
+
+    /* D1-A08 值日生扫地经过（加密） */
+    await beat([
+      { nar: '值日生扫到你脚边，你才把视线从半空收回来，装作在看窗外。' },
+      { inner: '跟空气说话这件事，得练。' }
     ]);
 
     UI.toast('叮');
@@ -236,6 +350,30 @@ var Day = (function () {
       { inner: '硬币能在系统小卖部买东西。不是校门口那个。' }
     ]);
 
+    /* D1-A09 后门的罚站位（可选） */
+    if (await Stage.optionalTarget('backdoor', '看看后门的罚站位（可跳过）', 9000)) {
+      var stand = await micro('门框边有一道粉笔灰。', [
+        { text: '站上去试一下', note: '演出' },
+        { text: '看一眼就走', note: '跳过' }
+      ]);
+      if (stand === 0) {
+        State.flag('试过罚站位');
+        await UI.script([
+          { nar: '你站上去。这个位置能看见全班的后脑勺。' },
+          { inner: '……位置不错。' }
+        ]);
+      }
+    }
+    Stage.setObjective('');
+
+    /* D1-A10 楚涵雅最后走（加密） */
+    if (optOn()) {
+      await UI.script([
+        { nar: '楚涵雅最后一个走。她把每张桌子都对齐，路过你桌子时停了一下，只把椅子往里推了两指宽，没说话。' }
+      ]);
+      State.flag('椅子推过');
+    }
+
     /* ---------- 家：小电驴 ---------- */
 
     await UI.fade('傍晚 · 家', 620);
@@ -247,7 +385,23 @@ var Day = (function () {
       { nar: '楼道里的声控灯亮了一下。爸爸的小电驴停在楼下。' }
     ]);
 
+    /* D1-A11 进门后的挂历（可选） */
+    if (await Stage.optionalTarget('calendar', '看看挂历（可跳过）', 9000)) {
+      State.flag('看过挂历');
+      await UI.script([
+        { nar: '挂历上 9 月 29 日被红笔圈住，边上写着「月考」，是妈妈的字。' },
+        { inner: '她比统子哥还早提醒我。' }
+      ]);
+    }
+    Stage.setObjective('');
+
     await Stage.awaitTarget('baba', '走到爸爸的小电驴旁');
+    /* D1-A12 爸爸先清嗓子（加密） */
+    await beat([
+      { nar: '爸爸先清了一下嗓子，腰上的钥匙串响了一声。' },
+      { inner: '前世他也这样，一开口先清嗓子。' }
+    ]);
+    if (optOn()) State.flag('听过清嗓子');
     await UI.script([{ who: '爸爸', text: '抓紧了。' }]);
 
     var ride = await UI.choose('小电驴发动了，风从耳朵两边过去。', [
@@ -273,6 +427,10 @@ var Day = (function () {
     /* ---------- 家：苦瓜 ---------- */
 
     await Stage.awaitTarget('table', '去饭桌吃晚饭');
+    /* D1-A13 妈妈围裙擦手（加密） */
+    await beat([
+      { nar: '妈妈在围裙上擦了两下手才端盘子，擦完顺手把你面前的碗转正。' }
+    ]);
     await UI.script([
       { who: '妈妈', text: '苦瓜，吃完。' },
       { nar: '盘子里是清炒苦瓜，绿得发亮。' },
@@ -302,6 +460,24 @@ var Day = (function () {
 
     /* ---------- 街道：小卖部 ---------- */
 
+    /* D1-A14 楼道（可选；被罚时改为趴在门口听） */
+    if (State.get('canGoOut')) {
+      var listen = await micro('出门前，楼道里很静。', [
+        { text: '站一会儿', note: '演出' },
+        { text: '直接下楼', note: '跳过' }
+      ]);
+      if (listen === 0) {
+        State.flag('楼道听过');
+        await UI.script([
+          { nar: '二楼的电视开得很响。四楼那家的灯亮着，厨房里没有炒菜声。' },
+          { inner: '……算了。' }
+        ]);
+      }
+    } else {
+      await beat([{ nar: '你趴在门口听了一会儿：二楼电视很响，四楼没有炒菜声。' }]);
+      if (optOn()) State.flag('楼道听过');
+    }
+
     if (State.get('canGoOut')) {
       await UI.fade('傍晚 · 街道', 620);
       Stage.loadScene('street', { variant: 'dusk', spawn: { x: 320, y: 478 } });
@@ -330,6 +506,22 @@ var Day = (function () {
             : { nar: '「这家五角能拿两根，别单买。」高年级学生丢下这句走了。' },
           { inner: '批发价。懂了。' }
         ]);
+      }
+
+      /* D1-A15 桶底的旧价签（可选） */
+      if (State.get('批发价') && optOn()) {
+        var squat = await UI.choose('你蹲下去，桶底压着一张更旧的价签。', [
+          { text: '念出来', note: '演出' },
+          { text: '不说', note: '跳过' }
+        ]);
+        State.flag('看过旧价签');
+        if (squat === 0) {
+          await UI.script([
+            { nar: '五角三根。被圆珠笔划掉了。' },
+            { who: '老大爷', text: '嘿嘿。' },
+            { nar: '他没改价。' }
+          ]);
+        }
       }
 
       var payOpts = [];
@@ -396,11 +588,25 @@ var Day = (function () {
           { inner: '三年级第一天，我赢了。' }
         ]);
 
+        /* D1-A16 球场（可选：仅反击张伟之后、给糖之前） */
+        var watch = await micro('球场那边传来拍球声。', [
+          { text: '走到球场边看一会儿', note: '演出' },
+          { text: '直接过去', note: '跳过' }
+        ]);
+        if (watch === 0) {
+          State.flag('球场看过');
+          await UI.script([
+            { nar: '张伟趴在地上找铅笔。苏小晴一个人投篮，球在指尖转了半圈才出手。' }
+          ]);
+        }
+
         var candyCount = State.s.items['棒棒糖'] || 0;
         var giveOpts = [];
         if (candyCount > 0) giveOpts.push({ text: '给一根', note: '晴 +1', rel: true });
         giveOpts.push({ text: '摊手：「没买。」' });
 
+        /* D1-A17 加密：讨糖前球在指尖转半圈，不新增选项 */
+        await beat([{ nar: '她把球顶在指尖上，转了半圈。' }]);
         var give = await UI.choose('苏小晴摊开手掌：「给我也来一个。」', giveOpts);
         var gaveCandy = candyCount > 0 && give === 0;
 
@@ -418,6 +624,7 @@ var Day = (function () {
             { who: '苏小晴', text: '切。小气。', mood: 'angry' },
             { nar: '她把球在指尖上转了半圈，没再讨。' }
           ]);
+          await beat([{ nar: '球转得更快了。糖纸被她捏成一团塞进兜里，没有扔。' }]);
         }
 
         var ask = await UI.choose('她把糖纸揉成一团，塞进兜里。', [
@@ -476,6 +683,16 @@ var Day = (function () {
     ]);
 
     await Stage.awaitTarget('desk', '回书桌');
+
+    /* D1-A18 妈妈包的书皮（加密：走到书桌即触发） */
+    if (optOn()) {
+      await UI.script([
+        { nar: '田字格本的书皮是妈妈包的，封面上「方洛」两个字是她的笔迹。' },
+        { inner: '翻开第一页，是空的。' }
+      ]);
+      State.flag('看过书皮');
+    }
+
     var routine = await UI.choose('书桌上摊着田字格作业本，铅笔还没削。', [
       { text: '写作业', note: '当日打卡 · 次日不罚站' },
       { text: '背课文', note: '当日打卡 · 次日仍罚站' },
@@ -491,6 +708,7 @@ var Day = (function () {
         { nar: '「叮」——系统打卡。' },
         { inner: '每天写作业换 0.1 枚硬币。统子哥这抠门劲儿。' }
       ]);
+      UI.success('desk');
     } else if (routine === 1) {
       State.flag('作业', '背课文');
       State.flag('背课文', '是');
@@ -501,6 +719,7 @@ var Day = (function () {
         { nar: '「叮」——系统打卡。' },
         { inner: '背了。作业没写。明天大概要挨训。' }
       ]);
+      UI.success('desk');
     } else {
       State.flag('作业', '早点睡');
       State.log('未打卡；次日罚站');
@@ -509,12 +728,19 @@ var Day = (function () {
         { inner: '作业这种东西，前世写了十几年。' },
         { inner: '……明天大概要罚站。' }
       ]);
+      await UI.fail('今日未打卡：次日罚站');
+      /* D1-A19 关灯后隔墙的两句（加密） */
+      await beat([
+        { nar: '隔着一堵墙，爸妈在小声说话。' },
+        { who: '爸爸', text: '新学校，适应吗。' },
+        { who: '妈妈', text: '睡了。明天再说。' }
+      ]);
     }
 
     /* ---------- 日末：辅导手册 ---------- */
 
     Stage.setObjective('');
-    await UI.fade('日末 · 辅导手册', 560);
+    await UI.fade('日末 · 辅导手册', 560, 'chapter');
 
     var changeLines = State.s.changes.length
       ? State.s.changes.map(function (t) { return '<div class="panel-row"><span>' + t + '</span></div>'; }).join('')
@@ -553,8 +779,9 @@ var Day = (function () {
       tag: '灰盒',
       body:
         '<p class="panel-note">第一日（9 月 1 日 开学日）已走完，包含：拉链玩笑、发书、自我介绍、数学课、系统上线、小电驴、苦瓜、小卖部情报与买糖、张伟与苏小晴、书桌例行、日末辅导手册。</p>' +
-        '<p class="panel-note">尚未接入：第二日「罚站与契约」到第十日月考公布、月考考场玩法、月目标三选一、第一章月结面板；第二至四章全部；正式美术与音频。</p>' +
-        '<p class="panel-note">画面已换成 HD2D 像素：480×270 像素层整数倍放大，场景分远景／中景／地面带／前景四层，角色 32×48 行走图与 64×64 胸像，背景带景深、辉光、体积光与暗角后处理（见 design/ART_DIRECTION.md）。</p>',
+        '<p class="panel-note">已接入 STORY 2.1 的 19 处增补节拍（D1-A01～A19）：窗台蝉壳、课程表、记名本、玩偶、后排、咬笔帽、罚站位、推椅子、挂历、清嗓子、擦手、楼道、旧价签、球场、书皮、关灯后的两句等。全部 0 数值，右上「增补」按钮可整体关掉。</p>' +
+        '<p class="panel-note">尚未接入：第二日「罚站与契约」到第十日月考公布、月考考场玩法、月目标三选一、第一章月结面板；第二至四章全部；音频。完美人生时刻与失败反馈的合成层已实现，第一日没有触发点，留给第三日「时刻一」。</p>' +
+        '<p class="panel-note">画面按 ART_DIRECTION 第 15 节重画：32×48 行走图与 64×64 头肩胸像（描边分层、五官栅格、发型三阶），界面 2px 硬边框体与选项四态，后处理补上中景景深、辉光 0.66、光尘与分时段暗角，并按六档降级。</p>',
       actions: [
         { text: '重玩第一日', value: 'replay' },
         { text: '回到标题', value: 'title', ghost: true }

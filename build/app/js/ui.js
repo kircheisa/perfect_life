@@ -1,6 +1,7 @@
 'use strict';
 
-/* 第一章灰盒 · 界面层：对话框、选项、系统面板、钱包、提示、转场、提示音 */
+/* 第一章灰盒 · 界面层：对话框、选项四态、系统面板、钱包、提示、转场、事件特效、提示音
+   规范出处：design/ART_DIRECTION.md 第 15.3 节（AD-71…AD-84）与 15.4.2（AD-85…AD-89）。 */
 
 var UI = (function () {
   var el = function (id) { return document.getElementById(id); };
@@ -17,19 +18,26 @@ var UI = (function () {
   var fadeBox = el('fade');
   var fadeText = el('fade-text');
   var toastBox = el('toast');
+  var failBox = el('fail');
+  var failText = el('fail-text');
+  var momentBox = el('moment');
+  var momentTitle = el('moment-title');
+  var momentSub = el('moment-sub');
+  var optToggle = el('opt-toggle');
 
   var modalCount = 0;
   var typer = null;
   var typing = false;
   var toastTimer = null;
+  var optionalOn = true;
 
   var audioCtx = null;
 
   /* 胸像：说话人 → 像素角色 key，表情按台词 mood 字段（默认平静） */
   var NAME2KEY = {
     '方洛': 'fangluo', '张伟': 'zhangwei', '楚涵雅': 'chuhanya', '苏小晴': 'suxiaoqing',
-    '爸爸': 'baba', '妈妈': 'mama', '王建国': 'wang', '老大爷': 'laodaye',
-    '黑壮男生': 'classmate'
+    '温书瑶': 'wenshuyao', '爸爸': 'baba', '妈妈': 'mama', '王建国': 'wang',
+    '老大爷': 'laodaye', '黑壮男生': 'classmate', '同学': 'classmate'
   };
 
   var faceCv = null;
@@ -37,7 +45,7 @@ var UI = (function () {
 
   function setFace(who, mood) {
     if (!faceCv) {
-      faceCv = document.getElementById('dface');
+      faceCv = el('dface');
       faceCtx = faceCv.getContext('2d');
     }
     var key = NAME2KEY[who];
@@ -65,6 +73,30 @@ var UI = (function () {
       osc.stop(t0 + 0.55);
     } catch (e) {
       /* 灰度阶段没有音频也照常走 */
+    }
+  }
+
+  /* 上课铃：拉铃转场用（AD-83） */
+  function bell() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      var t0 = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(880, t0);
+      osc.frequency.setValueAtTime(660, t0 + 0.18);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.75);
+    } catch (e) {
+      /* 静音也能玩 */
     }
   }
 
@@ -160,7 +192,7 @@ var UI = (function () {
       }
 
       function onDown(ev) {
-        if (ev.target.closest && ev.target.closest('#choices, #panel, #title, #panel-actions')) return;
+        if (ev.target.closest && ev.target.closest('#choices, #panel, #title, #panel-actions, #opt-toggle')) return;
         ev.preventDefault();
         ev.stopPropagation();
         advance();
@@ -185,6 +217,7 @@ var UI = (function () {
     });
   }
 
+  /* 选项：常态 / 悬停 / 按下 / 条件不足 四态（AD-76）；locked 的只作示例，不可点 */
   function choose(prompt, options) {
     return new Promise(function (resolve) {
       pushModal();
@@ -195,11 +228,12 @@ var UI = (function () {
       options.forEach(function (opt, idx) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'choice';
+        btn.className = 'choice' + (opt.locked ? ' lock' : '');
+        btn.disabled = !!opt.locked;
 
         var num = document.createElement('span');
         num.className = 'num';
-        num.textContent = String(idx + 1);
+        num.textContent = opt.locked ? '—' : String(idx + 1);
         btn.appendChild(num);
 
         var label = document.createElement('span');
@@ -213,17 +247,19 @@ var UI = (function () {
           btn.appendChild(note);
         }
 
-        btn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          pick(idx);
-        });
+        if (!opt.locked) {
+          btn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            pick(idx);
+          });
+        }
         choicesBox.appendChild(btn);
       });
 
       function onKey(ev) {
         if (/^[1-9]$/.test(ev.key)) {
           var idx = parseInt(ev.key, 10) - 1;
-          if (idx < options.length) {
+          if (idx < options.length && !options[idx].locked) {
             ev.preventDefault();
             ev.stopPropagation();
             pick(idx);
@@ -296,26 +332,111 @@ var UI = (function () {
     }, ms || 2600);
   }
 
-  function fade(text, ms) {
+  /* 成功反馈：交互物外环扩 1px、0.15 秒 + 一声叮（AD-87） */
+  function success(id) {
+    if (id) Stage.flashTarget(id);
+    else ding();
+  }
+
+  /* 失败反馈：600ms 灰边 + 1.5s 文字，不闪红、不震屏、不缩放（AD-88） */
+  function fail(text, ms) {
+    return new Promise(function (resolve) {
+      failText.textContent = text || '';
+      failBox.classList.remove('hidden');
+      setTimeout(function () {
+        failBox.classList.add('hidden');
+        resolve();
+      }, ms || 1600);
+    });
+  }
+
+  /* 完美人生时刻：1.2 秒定格（点按提前到 0.6 秒）→ 金框 + 辉光脉冲 + 叮（AD-85） */
+  function moment(title, sub, ms) {
+    return new Promise(function (resolve) {
+      momentTitle.textContent = title || '完美人生时刻';
+      momentSub.textContent = sub || '';
+      momentBox.classList.remove('hidden');
+      var done = false;
+      var started = Date.now();
+
+      function finish() {
+        if (done) return;
+        if (Date.now() - started < 600) return;      /* 至少 0.6 秒 */
+        done = true;
+        momentBox.classList.add('hidden');
+        momentBox.removeEventListener('pointerdown', finish);
+        window.removeEventListener('keydown', onKey, true);
+        resolve();
+      }
+
+      function onKey(ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') finish();
+      }
+
+      momentBox.addEventListener('pointerdown', finish);
+      window.addEventListener('keydown', onKey, true);
+      setTimeout(finish, ms || 1200);
+      ding();
+    });
+  }
+
+  /* 转场三种：翻页 / 拉铃 / 章节遮幅（AD-83） */
+  function fade(text, ms, kind) {
     return new Promise(function (resolve) {
       if (toastTimer) clearTimeout(toastTimer);
       toastBox.classList.add('hidden');
+      failBox.classList.add('hidden');
+      var mode = kind || 'page';
       fadeText.textContent = text || '';
-      fadeBox.classList.remove('hidden', 'out');
-      setTimeout(function () {
-        fadeBox.classList.add('out');
+      fadeBox.dataset.kind = mode;
+      fadeBox.classList.remove('hidden', 'out', 'in');
+      fadeBox.style.opacity = '';
+
+      if (mode === 'bell') {
+        bell();
         setTimeout(function () {
-          fadeBox.classList.add('hidden');
-          fadeBox.classList.remove('out');
-          resolve();
-        }, 240);
-      }, ms || 620);
+          fadeBox.classList.add('out');
+          setTimeout(function () {
+            fadeBox.classList.add('hidden');
+            fadeBox.classList.remove('out');
+            resolve();
+          }, 220);
+        }, ms || 620);
+        return;
+      }
+
+      if (mode === 'chapter') {
+        setTimeout(function () {
+          fadeBox.classList.add('out');
+          setTimeout(function () {
+            fadeBox.classList.add('hidden');
+            fadeBox.classList.remove('out');
+            resolve();
+          }, 400);
+        }, ms || 620);
+        return;
+      }
+
+      /* 翻页：整屏 4px 步进横移 + 220ms 淡入 */
+      window.requestAnimationFrame(function () {
+        fadeBox.classList.add('in');
+        setTimeout(function () {
+          fadeBox.classList.remove('in');
+          fadeBox.classList.add('out');
+          setTimeout(function () {
+            fadeBox.classList.add('hidden');
+            fadeBox.classList.remove('out');
+            fadeBox.style.opacity = '';
+            resolve();
+          }, 240);
+        }, ms || 620);
+      });
     });
   }
 
   function sync() {
-    el('wcoin').textContent = '硬币 ' + State.s.wallet.coin.toFixed(1);
-    el('wchange').textContent = '钢镚 ' + State.s.wallet.change + ' 角';
+    el('wcoin').textContent = State.s.wallet.coin.toFixed(1);
+    el('wchange').textContent = State.s.wallet.change + ' 角';
   }
 
   function objective(text) {
@@ -325,6 +446,26 @@ var UI = (function () {
   function day(text) {
     el('daylabel').textContent = text || '';
   }
+
+  /* 「增补」开关：整体关掉第一日的可选节拍（STORY 2.1 硬约束 4） */
+  function setOptional(on) {
+    optionalOn = !!on;
+    Stage.setOptionalEnabled(optionalOn);
+    optToggle.textContent = optionalOn ? '增补 开' : '增补 关';
+    optToggle.setAttribute('aria-pressed', optionalOn ? 'true' : 'false');
+    optToggle.classList.toggle('off', !optionalOn);
+  }
+
+  function isOptionalOn() {
+    return optionalOn;
+  }
+
+  optToggle.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    setOptional(!optionalOn);
+  });
+
+  setOptional(true);
 
   return {
     sync: sync,
@@ -336,6 +477,12 @@ var UI = (function () {
     panel: panel,
     toast: toast,
     fade: fade,
-    ding: ding
+    ding: ding,
+    bell: bell,
+    success: success,
+    fail: fail,
+    moment: moment,
+    setOptional: setOptional,
+    isOptionalOn: isOptionalOn
   };
 })();

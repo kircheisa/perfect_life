@@ -81,7 +81,20 @@ var Game = (function () {
   /* 像素素材：标题图与常驻界面小图标（一次性绘制，不占运行时开销） */
   (function initPixelArt() {
     var t = document.getElementById('title-art');
-    t.getContext('2d').drawImage(PIX.titleArt(), 0, 0);
+    var tg = t.getContext('2d');
+    tg.imageSmoothingEnabled = false;
+    var base = PIX.titleArt();
+    /* 标题动效只两处：旗面 1px 摆动（6 秒循环）、窗口暖光呼吸（CSS，AD-82） */
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function drawTitle() {
+      tg.clearRect(0, 0, 480, 270);
+      tg.drawImage(base, 0, 0);
+      var sway = reduced ? 0 : [0, 1, 1, 0, -1, -1][Math.floor(Date.now() / 1000) % 6];
+      tg.drawImage(PIX.titleFlag(sway), 128, 92);
+      if (!reduced) window.requestAnimationFrame(drawTitle);
+    }
+    drawTitle();
+
     var icons = [['ico-coin', PIX.coinIcon], ['ico-change', PIX.changeIcon], ['ico-task', PIX.taskIcon]];
     icons.forEach(function (it) {
       var cv = document.getElementById(it[0]);

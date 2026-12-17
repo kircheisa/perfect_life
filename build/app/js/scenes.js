@@ -195,11 +195,13 @@ var SceneArt = (function () {
 
     return {
       far: far.cv, mid: mid.cv, floor: floor.cv, fore: fore.cv, emit: emit.cv,
-      /* 体积光：3 层 30° 斜向（水平偏移 = 总落差 × tan30），叠加 8%–12% */
-      beams: [{ x: 40, y: 44, w: 96, h: 96, dx: 130, dy: 130, a: 0.12 },
-              { x: 28, y: 60, w: 62, h: 80, dx: 118, dy: 124, a: 0.09 },
-              { x: 62, y: 40, w: 58, h: 92, dx: 134, dy: 140, a: 0.08 }],
-      bloom: 0.28
+      /* 体积光：3 层 30° 斜向（水平偏移 = 总落差 × tan30），叠加 12%–14%（AD-15.4.1） */
+      beams: [{ x: 40, y: 44, w: 96, h: 96, dx: 130, dy: 130, a: 0.14 },
+              { x: 28, y: 60, w: 62, h: 80, dx: 118, dy: 124, a: 0.13 },
+              { x: 62, y: 40, w: 58, h: 92, dx: 134, dy: 140, a: 0.12 }],
+      dust: true,
+      vignette: evening ? 0.18 : 0.16,
+      bloom: 0.30
     };
   }
 
@@ -366,8 +368,8 @@ var SceneArt = (function () {
     /* 自发光 */
     var eg = emit.g;
     if (night) {
-      rect(eg, 320, 44, 90, 68, C.dusk2);
-      rect(eg, 162, 78, 70, 44, C.glass0);
+      rect(eg, 320, 44, 90, 68, C.sys2);
+      rect(eg, 162, 78, 70, 44, C.ice1);
       dither(eg, 162, 78, 70, 44, C.white2, 8);
       dither(eg, 130, 200, 200, 50, C.gold2, 8);
     } else {
@@ -395,8 +397,10 @@ var SceneArt = (function () {
 
     return {
       far: far.cv, mid: mid.cv, floor: floor.cv, fore: fore.cv, emit: emit.cv,
-      beams: night ? null : [{ x: 320, y: 44, w: 90, h: 68, dx: -126, dy: 150, a: 0.10 }],
-      bloom: night ? 0.22 : 0.26
+      beams: night ? null : [{ x: 320, y: 44, w: 90, h: 68, dx: -126, dy: 150, a: 0.12 }],
+      dust: false,
+      vignette: night ? 0.22 : 0.18,
+      bloom: night ? 0.24 : 0.28
     };
   }
 
@@ -538,21 +542,51 @@ var SceneArt = (function () {
     return {
       far: far.cv, mid: mid.cv, floor: floor.cv, fore: fore.cv, emit: emit.cv,
       beams: null,
-      bloom: 0.28
+      dust: false,
+      vignette: 0.18,
+      bloom: 0.30
     };
   }
 
   var BUILDERS = { classroom: classroom, home: home, street: street };
   var CACHE = {};
 
+  /* 辉光亮度阈值 0.66（AD-15.4.1）：自发光层只留真正发亮的部分 */
+  function thresholdEmit(cv, cut) {
+    var g = cv.getContext('2d');
+    var img;
+    try {
+      img = g.getImageData(0, 0, cv.width, cv.height);
+    } catch (e) {
+      return cv;
+    }
+    var d = img.data;
+    for (var i = 0; i < d.length; i += 4) {
+      if (d[i + 3] === 0) continue;
+      var lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
+      if (lum < cut) {
+        d[i + 3] = 0;
+      } else {
+        /* 阈值以上按超出量压一档，避免整块发光 */
+        var k = Math.min(1, (lum - cut) / (1 - cut) + 0.35);
+        d[i + 3] = Math.round(d[i + 3] * k);
+      }
+    }
+    g.putImageData(img, 0, 0);
+    return cv;
+  }
+
   function build(sceneId, variant) {
     var key = sceneId + '|' + variant;
     if (CACHE[key]) return CACHE[key];
     var builder = BUILDERS[sceneId] || classroom;
     var out = builder(variant);
-    out.farBlur = PIX.blurCopy(out.far, 1.2);
-    out.foreBlur = PIX.blurCopy(out.fore, 1.8);
-    out.emitSmall = PIX.blurCopy(scaleDown(out.emit, 4), 4);
+    out.farBlur = PIX.blurCopy(out.far, 1.4);
+    out.midBlur = PIX.blurCopy(out.mid, 0.6);
+    out.foreBlur = PIX.blurCopy(out.fore, 2.0);
+    var small = scaleDown(thresholdEmit(out.emit, 0.66), 4);
+    out.emitSmall = PIX.blurCopy(small, 5);
+    out.emitSmall3 = PIX.blurCopy(small, 3);
     CACHE[key] = out;
     return out;
   }
