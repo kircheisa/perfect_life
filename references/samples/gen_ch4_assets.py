@@ -439,7 +439,148 @@ def main():
               ps.w * 2, ps.h * 2, scale_rows(ps.rows(), 2))
     print('道具 %d 格 96×48 等格，整张 %d 色'
           % (len(prop_cells()), len(set(c for row in ps.g for c in row if c))))
+    render_small_parts()
+    atlas_manifest()
 
+
+
+
+# ================================================================ 21.7 冬季胸像（5.2 的 20 张）
+BUST_WINTER = {
+    'fangluo': dict(name='方洛', skin='skin1', skin0='skin0', skin2='skin2', hair='fluffy',
+                    top='navy2', top1='navy1', top2='navy2', top3='stone3',
+                    pants='navy0', pants1='navy0', shoe='stone0', tw=14, scarf=True),
+    'chuhanya': dict(name='楚涵雅', skin='skin1', skin0='skin0', skin2='skin2', hair='ponytail',
+                     top='stone1', top1='stone0', top2='stone1', top3='stone3',
+                     pants='navy2', pants1='navy0', shoe='navy0', tw=14, scarf=False),
+    'suqing': dict(name='苏小晴', skin='skin1', skin0='skin0', skin2='skin2', hair='bob',
+                   top='blue2', top1='blue1', top2='blue2', top3='blue3',
+                   pants='navy2', pants1='navy1', shoe='stone0', tw=13, scarf=True),
+    'wenshuyao': dict(name='温书瑶', skin='skin1', skin0='skin0', skin2='skin2', hair='long',
+                      top='ice1', top1='ice0', top2='ice1', top3='white2',
+                      pants='navy1', pants1='navy1', shoe='stone0', tw=13, scarf=True),
+    'zhangwei': dict(name='张伟', skin='skin2', skin0='skin1', skin2='skin2', hair='buzz',
+                     top='green1', top1='green0', top2='green1', top3='green0',
+                     pants='navy1', pants1='navy0', shoe='stone0', tw=15, scarf=False),
+}
+# 围巾改色：`bust_body` 的围巾写死 red1/red2，这里按角色换（楚涵雅无围巾，走 V 领）
+SCARF_COL = {'fangluo': ('stone3', 'stone2'), 'wenshuyao': ('white2', 'white3')}
+
+
+def bust_frame(key, mood):
+    g = B.draw_bust(key, mood)
+    if key in SCARF_COL:
+        a, b = SCARF_COL[key]
+        for y in range(42, g.h):
+            for x in range(g.w):
+                if g.g[y][x] == 'red1':
+                    g.g[y][x] = a
+                elif g.g[y][x] == 'red2':
+                    g.g[y][x] = b
+    return g
+
+
+def bust_sheet():
+    B.CHARS.update(BUST_WINTER)
+    cols, rows = len(BUST_WINTER), len(B.MOODS)
+    sh = Layer(64 * cols, 64 * rows)
+    for i, key in enumerate(BUST_WINTER):
+        for j, mood in enumerate(B.MOODS):
+            f = bust_frame(key, mood)
+            for y in range(64):
+                for x in range(64):
+                    if f.g[y][x]:
+                        sh.p(i * 64 + x, j * 64 + y, f.g[y][x])
+    return sh
+
+
+# ================================================================ 21.8 通用冬季外套叠层（1 套 3 色）
+COATS = (('navy', 'navy2', 'navy1'), ('green', 'green1', 'green0'), ('stone', 'stone1', 'stone0'))
+
+
+def coat_frame(big, small, d, kind, idx):
+    """32×48 透明叠层：只画棉袄（躯干 + 双臂 + 领口 + 下摆），可叠在任一季行走图上。"""
+    g = Layer(32, 48)
+    if kind == 'walk':
+        _, _, bob = C.WALK6[idx]
+        swing = [1, 0, -1, -1, 0, 1][idx]
+    else:
+        bob = C.IDLE4[idx]
+        swing = 0
+    top = 19 + bob
+    tw = 14
+    g.rect(16 - tw // 2, top, tw, 16, big)                 # 躯干（比夏季长 1px 盖住腰）
+    g.vline(16 - tw // 2, top, 16, small)                  # 左缝
+    g.vline(16 + tw // 2 - 1, top, 16, small)              # 右缝
+    g.rect(16 - 3, top, 6, 2, 'white2')                    # 领口
+    g.vline(16, top + 2, 11, small)                        # 门襟
+    for i, ax in enumerate((16 - tw // 2 - 2, 16 + tw // 2)):
+        sw = swing if i == 0 else -swing
+        g.rect(ax, top + 2 + sw, 3, 10, small)             # 袖子到腕
+    g.hline(16 - tw // 2, top + 15, tw, small)             # 下摆
+    if d == 'up':
+        g.g = [[c for c in row] for row in g.g]            # 背面：不画领口与门襟
+        for y in range(top, top + 16):
+            for x in range(13, 19):
+                if g.g[y][x] in ('white2', small) and (x == 16 or 10 <= y - top <= 12):
+                    g.g[y][x] = big
+    if d == 'right':
+        g.g = [[row[i] if i < 12 else (big if row[i] == small else row[i]) for i in range(32)]
+               for row in g.g]
+    if d == 'left':
+        g.g = [row[::-1] for row in g.g]
+    C.outline(g, small)
+    return g
+
+
+def coat_sheet(big, small):
+    sh = Layer(320, 192)
+    for r, d in enumerate(('down', 'up', 'right', 'left')):
+        for i in range(10):
+            kind, idx = ('walk', i) if i < 6 else ('idle', i - 6)
+            f = coat_frame(big, small, d, kind, idx)
+            for y in range(48):
+                for x in range(32):
+                    if f.g[y][x]:
+                        sh.p(i * 32 + x, r * 48 + y, f.g[y][x])
+    return sh
+
+
+def render_small_parts():
+    bs = bust_sheet()
+    write_png(os.path.join(HERE, 'char-ch4-busts-winter-64x64-sheet.png'),
+              bs.w, bs.h, bs.rows())
+    write_png(os.path.join(HERE, 'preview-ch4-busts-x3.png'),
+              bs.w * 3, bs.h * 3, scale_rows(bs.rows(), 3))
+    print('胸像 %d 人 × %d 表情 = %d 格（64×64，列＝表情 平静/笑/生气/哭）'
+          % (len(BUST_WINTER), len(B.MOODS), len(BUST_WINTER) * len(B.MOODS)))
+    total = 0
+    cards = []
+    for name, big, small in COATS:
+        sh = coat_sheet(big, small)
+        p = os.path.join(HERE, 'char-ch4-coat-overlay-%s-320x192.png' % name)
+        write_png(p, sh.w, sh.h, sh.rows())
+        total += os.path.getsize(p)
+        cards.append(sh)
+    grid = Layer(320 * len(cards), 192)
+    for i, sh in enumerate(cards):
+        for y in range(192):
+            for x in range(320):
+                if sh.g[y][x]:
+                    grid.p(i * 320 + x, y, sh.g[y][x])
+    write_png(os.path.join(HERE, 'preview-ch4-coats-x2.png'),
+              grid.w * 2, grid.h * 2, scale_rows(grid.rows(), 2))
+    print('外套叠层 %d 色，合计 %.1f KB' % (len(COATS), total / 1024.0))
+
+
+def atlas_manifest():
+    """逐格点名字，防「以为缺格」——18 件全部在位。"""
+    names = ('彩色铅笔盒', '投稿信封', '糖果瓶·智力', '糖果瓶·体魄', '糖果瓶·外貌',
+             '烤红薯', '报纸', '连指手套', '板书贴件', '小红花印戳', '印泥', '奖状',
+             '寒假作业', '答案页', '泡泡糖', '雪球', '围巾', '袖口')
+    for i, n in enumerate(names):
+        print('  格 %2d（%d 行 %d 列）%s' % (i + 1, i // 5 + 1, i % 5 + 1, n))
+    print('  图集 5×4＝20 格，实填 %d 格，末两格留空' % len(names))
 
 if __name__ == '__main__':
     main()
