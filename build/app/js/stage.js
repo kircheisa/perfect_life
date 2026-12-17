@@ -870,6 +870,12 @@ var Stage = (function () {
       return !!e;
     },
     qaAwaitId: function () { return world.awaitId; },
-    qaScene: function () { return world.sceneId; }
+    qaScene: function () { return world.sceneId; },
+    /* 验收脚本用：当前实体快照（含 look），用于按 2.6.1 统计可交互点 */
+    qaEntities: function () {
+      return world.entities.map(function (e) {
+        return { id: e.id, kind: e.kind, look: e.look || '' };
+      });
+    }
   };
 })();

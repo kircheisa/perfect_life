@@ -302,7 +302,7 @@ var SCENES = {
       { id: 'signup', label: '报名册', x: 128, y: 470, look: '报名册用粉笔在黑板角记过一遍，字迹潦草。' },
       { id: 'notice2', label: '公告栏', x: 800, y: 444, ghost: true, look: '公告栏贴着运动会报名表。' },
       { id: 'backwindow', label: '后窗', x: 856, y: 412, look: '后窗外是操场，跑道被晒得发白。' },
-      { id: 'seatmap', label: '座位表', x: 620, y: 352, ghost: true, look: '座位表是第十八日换座后的那一版。' }
+      { id: 'seatmap', label: '座位表', x: 620, y: 352, ghost: true, look: '' }
     ]
   },
   classroom3e: {
@@ -374,7 +374,7 @@ var SCENES = {
       { id: 'calendar', label: '挂历', x: 400, y: 452, look: '挂历翻到十一月，27 日被红笔圈上，期末那格还空着。' },
       { id: 'tv', label: '电视', x: 552, y: 476, look: '电视上在放天气预报。' },
       { id: 'desk', label: '书桌', x: 660, y: 480, look: '书桌抽屉最里面放着一颗棒棒糖。' },
-      { id: 'camera', label: '相机', x: 420, y: 470, look: '胶卷相机的背带磨白了一段，被线缠过。' }
+      { id: 'camera', label: '相机', x: 420, y: 470, look: '' }
     ]
   },
   river3: {
@@ -397,7 +397,7 @@ var SCENES = {
     spawn: { x: 300, y: 466 },
     props: [
       { id: 'counter', label: '富景花园门禁', x: 176, y: 472, look: '保安室记录本翻开着，笔用绳拴着。' },
-      { id: 'records', label: '记录本', x: 150, y: 470, look: '记录本上记着时间与名字。' },
+      { id: 'records', label: '记录本', x: 150, y: 470, look: '' },
       { id: 'willow', label: '林荫道', x: 432, y: 470, look: '树影落在路面上，一段一段。' },
       { id: 'stall', label: '早点摊', x: 624, y: 476, look: '蒸笼冒着白汽，摊主的眼镜被糊白。' },
       { id: 'backdoor', label: '校门', x: 904, y: 464, ghost: true, look: '校门在路尽头，值日生已经站好了。' }

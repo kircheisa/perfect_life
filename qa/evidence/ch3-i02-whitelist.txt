@@ -1,0 +1,129 @@
+[第19日] 11 月 1 日 · 章 3 · 硬币 36.4 · 里程 24 · 练琴 0 · 目标 body
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=chuhanya（NPC=true）
+  · 抉择 1 「不是你第一怎么办？」 原著 · 赌约成立
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=podium（NPC=false）
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=signup（NPC=false）
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=egg（NPC=true）
+  · 抉择 1 端去走廊吃 原著 · 楚 +1
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第20日] 11 月 2 日 · 章 3 · 硬币 36.5 · 里程 24 · 练琴 0 · 目标 body
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=bao（NPC=true）
+  · 抉择 1 掰半个给她 原著 · 晴 +1
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=suxiaoqing（NPC=true）
+  · 抉择 1 「以后我多带一份。」 原著 · 晴 +1
+  · 抉择 1 围观到底 原著 · 情报
+  · 面板「十一月 · 月目标」→ 百步穿杨与矫健身姿
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=signup（NPC=false）
+  · 抉择 1 一百米 原著
+  · 面板「系统小卖部 · 轮换位」→ 买
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第21日] 11 月 6 日 · 章 3 · 硬币 21.9 · 里程 30 · 练琴 0 · 目标 body
+  · 面板「过场日」→ 知道了
+  · 交互点 river3：props=[willow、slope、railing] await=chuhanya（NPC=true）
+  · 抉择 1 喊她停下 原著
+  · 交互点 river3：props=[willow、slope、railing] await=slope（NPC=false）
+  · 抉择 1 「早晚各一公里。……不如一起走路上学。」 原著 · 楚 +1
+  · 交互点 river3：props=[willow、slope、railing] await=railing（NPC=false）
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第22日] 11 月 8 日 · 章 3 · 硬币 22.0 · 里程 30 · 练琴 0 · 目标 body
+  · 交互点 home3：props=[door、table、calendar、tv、desk] await=baba（NPC=true）
+  · 抉择 1 收下，找她一块五 原著 · 净 +5 角
+  · 交互点 route3：props=[counter、willow、stall、backdoor] await=chuhanya（NPC=true）
+  · 抉择 1 递一张纸巾 原著 · 完美时刻
+  · 交互点 route3：props=[counter、willow、stall、backdoor] await=counter（NPC=false）
+  · 抉择 1 用路线安全说服她 原著
+  · 抉择 1 请吃酱香饼 晴 +1 · 钢镚 −5 角
+  · 交互点 route3：props=[counter、willow、stall、backdoor] await=suxiaoqing（NPC=true）
+  · 抉择 1 接下 晴 +1
+  · 交互点 route3：props=[counter、willow、stall、backdoor] await=backdoor（NPC=false）
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第23日] 11 月 16 日 · 章 3 · 硬币 24.6 · 里程 40 · 练琴 0 · 目标 body
+  · 面板「过场日」→ 知道了
+  · 交互点 field3：props=[scoreboard、bench、gate、startline] await=startline（NPC=false）
+  · 交互点 field3：props=[scoreboard、bench、gate、startline] await=bench（NPC=false）
+  · 抉择 1 用放大镜看看 硬币 −1
+  · 面板「放大镜」→ 知道了
+  · 抉择 1 走过去，蹲下 原著 · 楚 +1
+  · 交互点 infirmary：props=[sickbed、cabinet、tray、backdoor、bench3] await=tray（NPC=false）
+  · 抉择 1 碘伏 原著 · 楚 +1
+  · 抉择 1 「最后一棒还有我。」 原著 · 楚 +1
+  · 抉择 1 背到槐树下 原著 · 晴 +1
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第24日] 11 月 17 日 · 章 3 · 硬币 23.7 · 里程 40 · 练琴 0 · 目标 body
+  · 交互点 gate3：props=[notice2、gate、sign501、gatepost、fenceparent] await=gatepost（NPC=false）
+  · 交互点 gate3：props=[notice2、gate、sign501、gatepost、fenceparent] await=chuhanya（NPC=true）
+  · 抉择 1 低头抄笔记
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第25日] 11 月 26 日 · 章 3 · 硬币 24.4 · 里程 52 · 练琴 0 · 目标 body
+  · 面板「过场日」→ 知道了
+  · 面板「系统小卖部 · 轮换位」→ 买提神糖
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第26日] 11 月 27 日 · 章 3 · 硬币 23.5 · 里程 52 · 练琴 0 · 目标 body
+  · 抉择 1 接过来
+  · 交互点 field3：props=[scoreboard、rostrum、bench、gate、camp] await=camp（NPC=false）
+  · 抉择 1 让座 原著 · 周 +1
+  · 交互点 field3：props=[scoreboard、rostrum、bench、gate、camp] await=scoreboard（NPC=false）
+  · 抉择 1 帮她送去盖章 原著 · 温 +1
+  · 交互点 field3：props=[scoreboard、rostrum、bench、gate、camp] await=suxiaoqing（NPC=true）
+  · 抉择 1 吃 原著 · 晴 +1
+  · 交互点 field3：props=[scoreboard、rostrum、bench、gate、camp] await=gate（NPC=false）
+  · 抉择 2 喊人（四大金刚都到齐了） 原著 · 温 +1
+[第27日] 11 月 27 日 · 章 3 · 硬币 23.5 · 里程 52 · 练琴 0 · 目标 body
+  · 交互点 field3：props=[scoreboard、rostrum、gate、camp、rope、baton] await=rope（NPC=false）
+  · 抉择 1 咬小半块 原著 · 提神
+  · 交互点 field3：props=[scoreboard、rostrum、gate、camp、rope、baton] await=camp（NPC=false）
+  · 抉择 1 递给楚涵雅 原著 · 楚 +1、晴 +1
+  · 交互点 field3：props=[scoreboard、rostrum、gate、camp、rope、baton] await=baton（NPC=false）
+  · 抉择 1 挡开 原著 · 楚 +1
+  · 抉择 1 交接区的位置
+  · 抉择 1 变道的方向
+  · 抉择 1 起步的距离
+  · 抉择 3 交给老师 原著（不追加惩罚）
+  · 交互点 infirmary：props=[sickbed、cabinet、tray、backdoor、bench3] await=bench3（NPC=false）
+  · 抉择 1 「明年，我们再赢二班一次。」 原著 · 完美时刻
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+  · 面板「十一月 · 月结」→ 合上
+  · 面板「第三章 · 少年意气 · 完」→ 回到标题
+[标题页] 结束
+
+=== 逐屏可交互点（CHAPTER3_DESIGN 2.6.1） ===
+19|classroom3：6 → OK（props=podium、signup、notice2、backwindow，await NPC=chuhanya、egg）
+19|home3：5 → OK（props=door、table、calendar、tv、desk）
+20|home3：5 → OK（props=door、table、calendar、tv、desk）
+20|classroom3：6 → OK（props=podium、signup、notice2、backwindow，await NPC=bao、suxiaoqing）
+20|gate3：5 → OK（props=notice2、gate、sign501、gatepost、fenceparent）
+21|home3：5 → OK（props=door、table、calendar、tv、desk）
+21|river3：4 → OK（props=willow、slope、railing，await NPC=chuhanya）
+22|home3：6 → OK（props=door、table、calendar、tv、desk，await NPC=baba）
+22|route3：6 → OK（props=counter、willow、stall、backdoor，await NPC=chuhanya、suxiaoqing）
+23|home3：5 → OK（props=door、table、calendar、tv、desk）
+23|field3：4 → OK（props=scoreboard、bench、gate、startline）
+23|infirmary：5 → OK（props=sickbed、cabinet、tray、backdoor、bench3）
+24|home3：5 → OK（props=door、table、calendar、tv、desk）
+24|gate3：6 → OK（props=notice2、gate、sign501、gatepost、fenceparent，await NPC=chuhanya）
+24|classroom3：4 → OK（props=podium、signup、notice2、backwindow）
+25|home3：5 → OK（props=door、table、calendar、tv、desk）
+26|home3：5 → OK（props=door、table、calendar、tv、desk）
+26|gate3：5 → OK（props=notice2、gate、sign501、gatepost、fenceparent）
+26|field3：6 → OK（props=scoreboard、rostrum、bench、gate、camp，await NPC=suxiaoqing）
+26|classroom3e：4 → OK（props=podium、camp、notice2、backdoor）
+27|classroom3e：4 → OK（props=podium、camp、notice2、backdoor）
+27|field3：6 → OK（props=scoreboard、rostrum、gate、camp、rope、baton）
+27|infirmary：5 → OK（props=sickbed、cabinet、tray、backdoor、bench3）
+27|home3：5 → OK（props=door、table、calendar、tv、desk）
+
+=== 结果 ===
+步骤：1073；访问故事日：19,20,21,22,23,24,25,26,27
+超出 3–6 的屏数：0
+硬币：25.6；里程：52；练琴：0
+任务：{"emerge":"达成","further":"达成","body":"达成"}
+称呼阶段：{"chu":3,"qing":3,"zhang":1,"wen":3,"zhou":2}；十一月目标：body
+浏览器异常：无

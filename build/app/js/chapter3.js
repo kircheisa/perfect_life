@@ -46,6 +46,21 @@ var Chapter3 = (function () {
     }).join('');
   }
 
+  /* CHAPTER3_DESIGN 2.6.1：操场按故事日启用的可交互点白名单。
+     白名单外的 props 只把 look 置空（仍绘制、不可点），换日时按同一张底图重置；
+     原始 look 只取一次，避免逐日调用时把空串写回基准。 */
+  var FIELD3_LOOKS = null;
+  function field3Only(ids) {
+    var props = SCENES.field3.props;
+    if (!FIELD3_LOOKS) {
+      FIELD3_LOOKS = {};
+      props.forEach(function (p) { FIELD3_LOOKS[p.id] = p.look; });
+    }
+    props.forEach(function (p) {
+      p.look = ids.indexOf(p.id) >= 0 ? FIELD3_LOOKS[p.id] : '';
+    });
+  }
+
   function relLine(name) {
     var s = State.score(name);
     return s === null ? State.relText(name) : State.relText(name) + '（' + s + '）';
@@ -844,7 +859,8 @@ var Chapter3 = (function () {
       ]);
     }
 
-    if (optional() && await Stage.optionalTarget('records', '看一眼保安室的记录本（可跳过）', 9000)) {
+    /* 上学路屏白名单（2.6.1）：记录本不设交互，增补改为自动演出 */
+    if (optional()) {
       await UI.script([
         { nar: '记录本翻开着，笔用一根绳拴在桌角。' },
         { nar: '上面记着时间与名字，一页一页，字都很小。' }
@@ -1000,6 +1016,7 @@ var Chapter3 = (function () {
   /* ---------------- 第二十三日 · 体育课（11 月 16 日 周二） ---------------- */
 
   async function day23() {
+    field3Only(['startline', 'bench', 'scoreboard', 'gate']);
     Stage.loadScene('field3', { variant: 'day', spawn: { x: 300, y: 478 } });
     Stage.add({ id: 'tiyu', kind: 'npc', char: 'tiyu', label: '体育老师', x: 260, y: 470 });
     Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 520, y: 490 });
@@ -1318,7 +1335,8 @@ var Chapter3 = (function () {
       { who: '爸爸', text: '你才挡光。' }
     ]);
     State.flag('相机', '备好');
-    if (optional() && await Stage.optionalTarget('camera', '看一眼相机背带（可跳过）', 9000)) {
+    /* 家屏白名单（2.6.1）：相机不设交互，增补改为自动演出 */
+    if (optional()) {
       await UI.script([
         { nar: '背带磨白的一段，被妈妈用线缠过。' },
         { inner: '缠得不太整齐。' }
@@ -1363,7 +1381,8 @@ var Chapter3 = (function () {
       await UI.script([{ nar: '你把面板关掉了。灰格消失得比货架慢一拍。' }]);
     }
 
-    if (optional() && await Stage.optionalTarget('number', '把号码牌别上（可跳过）', 9000)) {
+    /* 家屏白名单（2.6.1）：号码牌不设交互，增补改为自动演出 */
+    if (optional()) {
       await UI.script([
         { nar: '别针穿过校服布，留下两个小孔。' },
         { nar: '别好以后，你把领口扯正了一下。' }
@@ -1410,6 +1429,7 @@ var Chapter3 = (function () {
     }
 
     await UI.fade('上午 · 操场', 620);
+    field3Only(['scoreboard', 'rostrum', 'camp', 'gate', 'bench']);
     Stage.loadScene('field3', { variant: 'day', spawn: { x: 300, y: 478 } });
     Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 500, y: 490 });
     Stage.add({ id: 'suxiaoqing', kind: 'npc', char: 'suxiaoqing', label: '苏小晴', x: 400, y: 496 });
@@ -1458,8 +1478,10 @@ var Chapter3 = (function () {
       State.flag('看过记分牌', '是');
     }
 
-    /* D26-04 加油稿 */
-    await Stage.awaitTarget('wenshuyao', '走到温书瑶旁边');
+    /* D26-04 加油稿（第 26 日白名单：温书瑶改为自动演出，不占可交互点） */
+    await UI.script([
+      { nar: '温书瑶抱着方格纸走过来，在你旁边站下。' }
+    ]);
     await UI.script([
       { nar: '温书瑶在方格纸上写加油稿，写完把纸角对齐。' },
       { who: '温书瑶', text: '要送去盖章才算数。' }
@@ -1593,6 +1615,7 @@ var Chapter3 = (function () {
   /* ---------------- 第二十七日 · 运动会·下午与长廊（同日） ---------------- */
 
   async function day27() {
+    field3Only(['scoreboard', 'rostrum', 'rope', 'baton', 'camp', 'gate']);
     Stage.loadScene('field3', { variant: 'afternoon', spawn: { x: 300, y: 478 } });
     Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 500, y: 490 });
     Stage.add({ id: 'suxiaoqing', kind: 'npc', char: 'suxiaoqing', label: '苏小晴', x: 420, y: 496 });
@@ -1638,8 +1661,8 @@ var Chapter3 = (function () {
       ]);
     }
 
-    /* D27-03 决赛 */
-    await Stage.awaitTarget('startline', '走到起跑线');
+    /* D27-03 决赛（第 27 日白名单：起跑线不设交互，自动走到起跑线） */
+    await UI.script([{ nar: '你走到起跑线前站定。' }]);
     await UI.script([
       { nar: '决赛的对手是赵飞扬。' },
       { who: '体育老师', text: '各就位。' }
