@@ -1,0 +1,59 @@
+# P2-1 长面板动作按钮热区（修复后实测）
+
+构建：96f0e26（`build/app/styles.css`：`.panel-box` 改为 flex 纵向、`overflow:hidden`；
+`#panel-body` 单独滚动；`#panel-actions` 留在滚动区外）。
+环境：Chrome 157.0.8103.38 headless；视口 1366×768、390×844、1920×1080、844×390；
+探针 `/tmp/panelhit.js`（CDP）：用真实日末「辅导手册」面板（14 行 + 今日变化）测量
+`elementFromPoint(按钮中心)`，再用 `Input.dispatchMouseEvent` 点中心；另加 40 行超长面板与单行短面板回归。
+
+## 一、日末辅导手册（1366×768 / 390×844 为本轮门槛）
+
+```
+=== 1366×768 ===
+面板可见：true；box 156.56–611.44（高 454.88）
+正文区 199.56–564.55（scrollHeight 365 / clientHeight 365，可滚动：false）
+动作区高 30.89；按钮「合上」rect w=48 h=30.89，中心 (1045,583.99)
+elementFromPoint：BUTTON；命中按钮：true；点按钮中心后关闭：true
+
+=== 390×844 ===
+面板可见：true；box 308.34–535.64（高 227.3）
+正文区 329.84–512.2（scrollHeight 182 / clientHeight 182，可滚动：false）
+动作区高 15.44；按钮「合上」rect w=24 h=15.44，中心 (363.19,521.92)
+elementFromPoint：BUTTON；命中按钮：true；点按钮中心后关闭：true
+```
+
+对照修复前（qa/evidence/release-runtime.txt）：1366×768 按钮中心 y=640.70 落在 `#panel` 上、
+390×844 中心 y=550.17 落在 `#panel` 上，点中心无效。现在两档都命中 BUTTON 并可关闭。
+
+## 二、其余两视口（同一面板）
+
+```
+=== 1920×1080 === box 高 950.3；按钮 96.02×61.8，中心 (1683.99,960.24)；命中 BUTTON；关闭 true
+=== 844×390  === box 高 247.55；按钮 24×15.44，中心 (603,305.05)；命中 BUTTON；关闭 true
+```
+
+## 三、超长与短面板回归
+
+```
+=== 超长面板（40 行，1366×768） === 正文可滚动 true（scrollHeight 811 / clientHeight 418）；按钮中心 (1045,610.35)；命中 BUTTON；关闭 true
+=== 超长面板（40 行，390×844） === 正文可滚动 true（scrollHeight 405 / clientHeight 209）；按钮中心 (363.19,535.17)；命中 BUTTON；关闭 true
+=== 短面板（1366×768） === box 高 110.16；按钮中心命中按钮 true
+```
+
+正文超长时只滚 `#panel-body`，动作区固定可见；短面板布局不变。
+
+## 四、触屏点按（390×844）
+
+`Emulation.setTouchEmulationEnabled` + `Input.dispatchTouchEvent` 点按钮中心：
+
+```
+按钮 24.0×15.4，中心 (363.2,521.9)
+点按后面板关闭：true
+body.touch：true
+```
+
+## 五、结论
+
+P2-1 关闭：`#panel-actions` 已移出滚动区，1366×768 与 390×844 下按钮中心可点，
+超长面板正文滚动、动作区不裁切；短面板与触屏不受影响。
+截图：qa/shots/RELEASE-panel-1366x768.png、qa/shots/RELEASE-panel-390x844.png。

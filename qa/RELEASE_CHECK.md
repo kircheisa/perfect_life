@@ -1,7 +1,7 @@
-# 第一部发布前检查（1c91b20）
+# 第一部发布前检查（1c91b20；修复后 96f0e26 复验）
 
-- 结论：**PASS_WITH_ISSUES**。主线四章、存档、输入、音频、性能、体积、合规均通过；无 P0／P1。1 项 P2（长面板底部动作按钮的点击热区被裁）与 3 项 P3（README 两处硬性滞后、四张章节结束卡「未做」文案滞后、390×844 竖屏字号偏小）。
-- 验收对象：`origin/main` **1c91b20** 的 `build/app/`（本轮未改 `build/app`；本提交只含 `qa/` 文档、证据与截图）。
+- 结论：**PASS**（96f0e26 复验）。原检查在 1c91b20 上为 PASS_WITH_ISSUES；P2-1（长面板动作按钮热区）与 P3-1／P3-2（README、四张结束卡「未做」）已修复，P3-3（390×844 竖屏 1× 字号偏小）作为已知限制接受。修复与复跑见第 11 节。
+- 验收对象：原检查为 `origin/main` **1c91b20** 的 `build/app/`；复验为 **96f0e26** 的 `build/app/`（首包 970,265 B raw）。
 - 运行环境：Chrome **157.0.8103.38** headless；`python3 -m http.server 8080 --directory build/app`；视口 1920×1080／1366×768／844×390／390×844；键盘、鼠标、触屏三态；4× CPU 降速。
 - 方法：从标题页「开始新游戏」起跑；驱动器只发送真实 `keydown`／`pointerdown`／`mousePressed/Released`／`Input.dispatchTouchEvent`，不注入存档、不跳日；关键分支用逐日快照复跑。
 
@@ -129,6 +129,8 @@ README 主体已同步到四章；两处硬性滞后：
 
 没有 P0／P1；主线可发布为 `playable-prototype`／内部试玩。对外公开发布前建议先修 P2-1，并顺手清 P3 文案。
 
+> 后续：P2-1、P3-1、P3-2 已在 **96f0e26** 修复并复验通过，P3-3 作为已知限制接受；复验结果见第 11 节。
+
 ## 10. 证据索引
 
 - 流程：[release-full-flow.txt](evidence/release-full-flow.txt)
@@ -140,3 +142,18 @@ README 主体已同步到四章；两处硬性滞后：
 - 合规：[release-compliance.txt](evidence/release-compliance.txt)
 - README／结束卡文案：[release-readme.txt](evidence/release-readme.txt)
 - 截图：`qa/shots/RELEASE-*.png`（17 张，覆盖四视口结算卡、失败路线、触屏选项／面板、鼠标／键盘结算卡、旧档提示、独走分支）
+
+## 11. 修复与复验（96f0e26）
+
+| 项 | 修复 | 复验 |
+| --- | --- | --- |
+| P2-1 长面板按钮热区 | `.panel-box` 改 flex 纵向 + `overflow:hidden`；`#panel-body` 单独滚动；`#panel-actions` 留在滚动区外 | 1366×768 按钮中心 (1045,583.99)、390×844 中心 (363.19,521.92)，`elementFromPoint` 均命中 BUTTON 并可关闭；1920×1080／844×390 同样通过；40 行超长面板正文滚动而动作区固定；短面板与 390×844 触屏点按正常 |
+| P3-1 README | 第 3／18／20／28／32／34 行改为四章、9 底图 + 4 变体、PNG 图集、24 角色 key、第 20／21／22 节、独立四层底图；新增已知限制行 | `grep` 旧表述 0 命中 |
+| P3-2 结束卡「未做」 | 四张卡统一为「系统小卖部轮换商品、第二部、触屏竖屏字号」并按章标注已接入范围 | 连跑实读四张卡文案，与「已接入」段落不再矛盾 |
+| 新发现：第二章结束卡连弹 | `chapter2.js` day18 末尾不再调用 `chapterEnd()`，统一由 `main.js` 调用一次 | 四章连跑结束卡序列各一张，0 异常 |
+| P3-3 390×844 字号 | 不修，作为已知限制接受（横屏为主口径） | 不裁切、中心可点 |
+
+复跑：四章快速连跑 3870 步、127 抉择、95 面板、494 限时、83 交互点、16 次时刻演出，0 未捕获异常、0 console.error；
+四张结束卡各一次，`latest=31`、31 份日快照、结束卡快照存在。
+证据：[release-runtime-fix.txt](evidence/release-runtime-fix.txt)、[release-readme-fix.txt](evidence/release-readme-fix.txt)、[release-rerun-flow.txt](evidence/release-rerun-flow.txt)；
+截图：`qa/shots/RELEASE-panel-1366x768.png`、`qa/shots/RELEASE-panel-390x844.png`、`qa/shots/RELEASE-rerun-settlement-chrome-1366x768-keyboard.png`、`qa/shots/RELEASE-rerun-ch2-endcard-chrome-1366x768-keyboard.png`。
