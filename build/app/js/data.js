@@ -203,6 +203,10 @@ var SCENES = {
     props: [
       { id: 'door', label: '门', x: 40, y: 464, look: '楼道里的声控灯亮了一下。' },
       { id: 'table', label: '饭桌', x: 260, y: 472, look: '茶几上摊着家访记录本和成绩单。' },
+      { id: 'report', label: '成绩单', x: 306, y: 480, look: '英语那栏被红笔圈了一下。' },
+      { id: 'notebook', label: '家访记录本', x: 246, y: 480, look: '记录本摊开着，钢笔搁在页边。' },
+      { id: 'mug', label: '搪瓷缸', x: 338, y: 470, look: '搪瓷缸沿上磕掉了一小块瓷。' },
+      { id: 'helmet', label: '头盔', x: 130, y: 470, look: '苏父的头盔，带子还扣着。' },
       { id: 'calendar', label: '挂历', x: 400, y: 452, look: '挂历翻到十月，八号那一格还空着。' },
       { id: 'tv', label: '电视', x: 700, y: 476, look: '电视上还在放国庆的节目。' }
     ]
@@ -215,6 +219,9 @@ var SCENES = {
     spawn: { x: 300, y: 476 },
     props: [
       { id: 'hoop', label: '篮架', x: 760, y: 488, look: '篮架下垫着一张当天的报纸。' },
+      { id: 'newspaper', label: '报纸', x: 742, y: 494, look: '报纸被瓜汁洇出一小块深色。' },
+      { id: 'watermelon', label: '冰西瓜', x: 128, y: 484, look: '切开的瓜扣在报纸上，还冒着凉气。' },
+      { id: 'melon', label: '西瓜', x: 176, y: 486, look: '一整只瓜，瓜皮上凝着水珠。' },
       { id: 'bench', label: '看台', x: 96, y: 464, look: '看台边放着半瓶汽水。' },
       { id: 'centerline', label: '中线', x: 480, y: 496, look: '中线被鞋底磨得发白。' }
     ]
@@ -226,10 +233,11 @@ var SCENES = {
     floor: { x0: 40, x1: 920, y0: 372, y1: 496 },
     spawn: { x: 300, y: 470 },
     props: [
-      { id: 'notice2', label: '宣传栏', x: 576, y: 340, look: '宣传栏右下角贴着一张名单，纸角被风掀起。' },
+      { id: 'notice2', label: '宣传栏', x: 576, y: 340, ghost: true, look: '宣传栏右下角贴着一张名单，纸角被风掀起。' },
+      { id: 'note', label: '纸条', x: 470, y: 470, look: '一张对折的纸条，边角有撕过的毛口。' },
       { id: 'window', label: '窗', x: 240, y: 440, look: '窗光落在墙裙上，浮尘一粒一粒地移。' },
       { id: 'gate', label: '传达室窗口', x: 742, y: 476, look: '传达室的窗口开着一半。' },
-      { id: 'sign501', label: '校牌', x: 756, y: 408, look: '校牌上的字被雨洗得发白。' }
+      { id: 'sign501', label: '校牌', x: 756, y: 408, ghost: true, look: '校牌上的字被雨洗得发白。' }
     ]
   },
   contest2: {
@@ -241,19 +249,23 @@ var SCENES = {
     props: [
       { id: 'chart', label: '台下校牌', x: 120, y: 488, look: '台下一排校牌，字都很小。' },
       { id: 'table', label: '评委席', x: 480, y: 480, look: '评委席上摆着两支话筒。' },
-      { id: 'counter', label: '话筒', x: 660, y: 488, look: '话筒的线拖到台边。' }
+      { id: 'counter', label: '话筒', x: 660, y: 488, look: '话筒的线拖到台边。' },
+      { id: 'number', label: '号码牌', x: 300, y: 486, look: '号码牌别在胸前，边角被手汗磨软了。' },
+      { id: 'camera', label: '相机', x: 720, y: 492, look: '一台老式相机，背带缠了两圈。' }
     ]
   },
   classroom2: {
     name: '三年级一班教室',
-    art: 'classroom',
+    art: 'classroom2',
     artVariant: 'autumn',
     floor: { x0: 96, x1: 866, y0: 366, y1: 496 },
     spawn: { x: 300, y: 470 },
     props: [
-      { id: 'podium', label: '讲台', x: 486, y: 358, look: '讲台上摊着成绩单。' },
-      { id: 'board', label: '黑板', x: 486, y: 300, look: '黑板角写着：期中 距 2 天。' },
-      { id: 'notice2', label: '公告栏', x: 816, y: 352, look: '公告栏贴着座位表和初选名单。' },
+      { id: 'podium', label: '讲台', x: 104, y: 464, ghost: true, look: '讲台上摊着成绩单。' },
+      { id: 'report', label: '成绩单', x: 116, y: 470, look: '名次栏用红笔填了第一。' },
+      { id: 'board', label: '黑板', x: 486, y: 300, ghost: true, look: '黑板角写着：期中 距 2 天。' },
+      { id: 'notice2', label: '公告栏', x: 800, y: 444, ghost: true, look: '公告栏贴着座位表和初选名单。' },
+      { id: 'redlist', label: '红纸名单', x: 808, y: 368, drawY: 280, look: '初选名单上的四个名字，纸角被风掀起。' },
       { id: 'duty', label: '值日表', x: 700, y: 350, look: '值日表上乐天阳的名字被擦过又写回。' },
       { id: 'trash', label: '垃圾桶', x: 850, y: 470, look: '垃圾桶靠在后门边，桶沿有一圈灰。' },
       { id: 'seatmap', label: '座位表', x: 620, y: 352, look: '座位表还停在九月底的那一版。' }
@@ -261,15 +273,17 @@ var SCENES = {
   },
   room501: {
     name: '集训室 501',
-    art: 'classroom',
+    art: 'room501',
     artVariant: 'training',
     floor: { x0: 40, x1: 900, y0: 368, y1: 516 },
     spawn: { x: 300, y: 470 },
     props: [
-      { id: 'sign501', label: '门牌', x: 60, y: 330, look: '门牌掉了一角漆，数字 5 缺一笔。' },
-      { id: 'podium', label: '讲台', x: 464, y: 400, look: '讲台上压着一叠题纸。' },
-      { id: 'notice2', label: '公告栏', x: 624, y: 310, look: '公告栏贴着一张 16 进 2 的名单。' },
-      { id: 'desk', label: '课桌', x: 400, y: 488, look: '三人桌拼在一起，过道留得很宽。' }
+      { id: 'sign501', label: '门牌', x: 904, y: 428, ghost: true, look: '门牌掉了一角漆，数字 5 缺一笔。' },
+      { id: 'podium', label: '讲台', x: 104, y: 464, ghost: true, look: '讲台上压着一叠题纸。' },
+      { id: 'papers', label: '题纸', x: 116, y: 470, look: '一叠油印题纸，最上面那张写着「16 进 2」。' },
+      { id: 'notice2', label: '公告栏', x: 600, y: 456, ghost: true, look: '公告栏贴着一张 16 进 2 的名单。' },
+      { id: 'redlist', label: '红纸名单', x: 600, y: 368, drawY: 280, look: '红纸上的名字按笔画排，方洛在第三个。' },
+      { id: 'desk', label: '课桌', x: 400, y: 488, ghost: true, look: '三人桌拼在一起，过道留得很宽。' }
     ]
   }
 };

@@ -279,7 +279,8 @@ var Game = (function () {
   }
 
   /* 像素素材：标题图与常驻界面小图标（一次性绘制，不占运行时开销） */
-  (function initPixelArt() {
+  (async function initPixelArt() {
+    if (window.SceneAssets) await SceneAssets.whenReady();
     var t = document.getElementById('title-art');
     var tg = t.getContext('2d');
     tg.imageSmoothingEnabled = false;

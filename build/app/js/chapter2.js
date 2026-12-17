@@ -4,7 +4,8 @@
    节点、抉择、数值与验收口径取自 design/CHAPTER2_DESIGN.md；
    台词按 design/CHARACTERS.md 的口吻与红线写，规则只认 design/GAME_DESIGN.md。
    场景沿用第一章引擎：2.5D 舞台、四向走位、脚点 y 排序、HD2D 四层底图与每日日初快照。
-   新增角色与道具均为程序化占位（pixel.js SPECS / prop），资产替换点保留。 */
+   501／深秋教室底图、6 套行走、20 张胸像、15 件道具已接入 assets/ch2；
+   缺图时回退到 pixel.js SPECS / prop 的程序化占位。 */
 
 var Chapter2 = (function () {
 

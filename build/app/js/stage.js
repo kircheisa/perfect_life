@@ -55,10 +55,12 @@ var Stage = (function () {
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1, chart: 1, backdoor: 1, hoop: 1, bench: 1, shelf: 1, bed: 1,
-    tv: 1, centerline: 1, watermelon: 1, duty: 1, trash: 1, seatmap: 1, notice2: 1, sign501: 1, gate: 1 };
+    tv: 1, centerline: 1, watermelon: 1, duty: 1, trash: 1, seatmap: 1, notice2: 1, sign501: 1, gate: 1,
+    report: 1, notebook: 1, mug: 1, helmet: 1, melon: 1, newspaper: 1, note: 1, redlist: 1, papers: 1, number: 1, camera: 1 };
   /* 道具标签离脚点的高度（按各自轮廓高度给，避免压住物件本身） */
   var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90, hoop: 86, bench: 34, shelf: 92, bed: 40,
-    tv: 56, centerline: 22, watermelon: 26, duty: 42, trash: 40, seatmap: 30, notice2: 50, sign501: 30, gate: 72 };
+    tv: 56, centerline: 22, watermelon: 26, duty: 42, trash: 40, seatmap: 30, notice2: 50, sign501: 30, gate: 72,
+    report: 30, notebook: 28, mug: 22, helmet: 26, melon: 28, newspaper: 22, note: 20, redlist: 38, papers: 30, number: 22, camera: 26 };
 
   /* ---------------- 布局：整数倍缩放 + 高清叠层 ---------------- */
 
@@ -125,10 +127,11 @@ var Stage = (function () {
   }
 
   function drawPropSprite(e) {
+    if (e.ghost) return;
     var a = propArt(e.id);
     if (!a) return;
     var px = Math.round(e.x / 2);
-    var py = Math.round(e.y / 2);
+    var py = Math.round((e.drawY || e.y) / 2);
     var ax = Math.round(a.width / 2);
     var ay = a.height - 4;
     drawShade(px, py, Math.min(a.width - 24, 46));
@@ -136,8 +139,8 @@ var Stage = (function () {
   }
 
   function spriteFrame(e, moving) {
-    if (moving) return Math.floor(e.walk) % 4;
-    return (Math.floor(world.time * 1.6) % 2) ? 5 : 4;
+    if (moving) return Math.floor(e.walk) % 6;
+    return 6 + (Math.floor(world.time / 0.6) % 4);
   }
 
   function drawCharSprite(x, y, key, dir, frame) {
@@ -235,6 +238,18 @@ var Stage = (function () {
     ctx.fillStyle = 'rgba(42,53,80,.09)';
     ctx.fillRect(0, 0, PW, PH);
     ctx.restore();
+
+    /* AD-126：窗侧逆光场景把主光挪到右上，左缘压冷、右缘留暖，不新增光源精灵 */
+    if (art.mainLight === 'right') {
+      var lg = ctx.createLinearGradient(0, 0, PW, 0);
+      lg.addColorStop(0, 'rgba(20,28,48,.10)');
+      lg.addColorStop(0.55, 'rgba(20,28,48,0)');
+      lg.addColorStop(1, 'rgba(255,232,180,.10)');
+      ctx.save();
+      ctx.fillStyle = lg;
+      ctx.fillRect(0, 0, PW, PH);
+      ctx.restore();
+    }
 
     if (quality >= 5) return;
     /* 暗角分时段：上午 0.16 / 傍晚 0.18 / 夜 0.22，四角加 1px dither */
@@ -481,7 +496,7 @@ var Stage = (function () {
     var c = clampFloor(p.x, p.y);
     p.x = c.x;
     p.y = c.y;
-    p.walk = p.moving ? p.walk + dt * 8 : 0;
+    p.walk = p.moving ? p.walk + dt * 12 : 0;
 
     for (var i = 0; i < world.entities.length; i++) {
       var e = world.entities[i];
@@ -492,7 +507,7 @@ var Stage = (function () {
       e.x = tw.x0 + (tw.x1 - tw.x0) * k;
       e.y = tw.y0 + (tw.y1 - tw.y0) * k;
       e.dir = tw.x1 >= tw.x0 ? 'right' : 'left';
-      e.walk += dt * 8;
+      e.walk += dt * 12;
       if (k >= 1) {
         e.tween = null;
         e.walk = 0;
@@ -659,7 +674,7 @@ var Stage = (function () {
     world.entities = def.props.map(function (p) {
       return {
         id: p.id, kind: 'prop', label: p.label, look: p.look,
-        x: p.x, y: p.y, walk: 0
+        ghost: !!p.ghost, drawY: p.drawY, x: p.x, y: p.y, walk: 0
       };
     });
     world.moveTarget = null;

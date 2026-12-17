@@ -53,8 +53,8 @@ canvas { display: block; }
   touch-action: none;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  /* 色彩分级：饱和 +4%、对比 +6%（AD-15.4.1），场景像素层之外不再调色 */
-  filter: saturate(1.04) contrast(1.06);
+  /* 色彩分级（AD-126）：整体饱和 −6%、对比 +10%，光源处由辉光与右缘暖边补回 */
+  filter: saturate(0.94) contrast(1.10);
 }
 
 #fx {

@@ -444,7 +444,7 @@ var PIX = (function () {
     }
   }
 
-  function face32(g, s, x0, hw, d) {
+  function face32(g, s, x0, hw, d, blink) {
     var sk = s.skin;
     var widths = [6, 8, 10, 11, 11, 11, 11, 11, 10, 8, 5];
     var cx = x0 + Math.floor(hw / 2);
@@ -466,8 +466,13 @@ var PIX = (function () {
       var eyesD = [cx - 5, cx + 3];
       for (var i = 0; i < eyesD.length; i++) {
         var ex = eyesD[i];
-        g.rect(ex, 10, 2, 2, 'hair0');
-        g.px(ex, 10, 'white3');
+        if (blink) {
+          g.hline(ex, 10, 2, sk.base);
+          g.hline(ex, 11, 2, sk.shade);
+        } else {
+          g.rect(ex, 10, 2, 2, 'hair0');
+          g.px(ex, 10, 'white3');
+        }
         g.hline(ex - 1, 8, 3, 'hair1');
       }
       g.px(cx - 6, 12, sk.shade); g.px(cx + 5, 12, sk.shade);
@@ -477,8 +482,13 @@ var PIX = (function () {
       }
     } else {
       var exS = cx + 2;
-      g.rect(exS, 10, 2, 2, 'hair0');
-      g.px(exS, 10, 'white3');
+      if (blink) {
+        g.hline(exS, 10, 2, sk.base);
+        g.hline(exS, 11, 2, sk.shade);
+      } else {
+        g.rect(exS, 10, 2, 2, 'hair0');
+        g.px(exS, 10, 'white3');
+      }
       g.hline(exS - 1, 8, 3, 'hair1');
       g.px(cx + 5, 11, sk.shade);
       g.hline(cx + 2, 13, 2, 'mouth1');
@@ -489,19 +499,20 @@ var PIX = (function () {
     var s = SPECS[key] || SPECS.classmate;
     var g = new Grid(32, 48);
     var cx = 16;
-    var walking = frame < 4;
+    /* AD-120／121：0–5 行走，6–9 待机（呼吸起／落／眨眼／回正） */
+    var walking = frame < 6;
     var f = walking ? frame : 0;
     var side = d === 'left' || d === 'right';
-    var bob = walking ? [0, 1, 0, 0][f] : (frame === 5 ? 1 : 0);
+    var bob = walking ? [0, 1, 0, 0, 1, 0][f] : (frame === 7 ? 1 : 0);
 
     var tw = s.tw - (side ? 3 : 0);
     var tx = cx - Math.floor(tw / 2);
     var sk = s.skin;
 
     /* ---- 腿与鞋（44–47 是接触带，不画图案） */
-    var lift = walking ? [[0, 0], [1, 0], [0, 0], [0, 1]][f] : [0, 0];
+    var lift = walking ? [[0, 0], [0, 0], [1, 0], [0, 1], [0, 0], [0, 0]][f] : [0, 0];
     if (side) {
-      var swingSide = walking ? [[1, -1], [2, 1], [1, 0], [0, 2]][f] : [0, 0];
+      var swingSide = walking ? [[1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1]][f] : [0, 0];
       var legs = [
         { lx: cx - 3, sw: swingSide[0], col: s.pants1, shd: s.shoe0 },
         { lx: cx - 1, sw: swingSide[1], col: s.pants, shd: s.shoe }
@@ -573,7 +584,7 @@ var PIX = (function () {
     }
 
     /* ---- 手臂：袖比躯干暗一阶 + 内侧 1px 最深阶（L1 分离线） */
-    var swing = walking ? [0, 1, 0, -1][f] : 0;
+    var swing = walking ? [1, -1, 0, -1, 1, 0][f] : 0;
     if (side) {
       var axS = tx + tw - 1;
       g.rect(axS, tTop + 2 + swing, 3, 10, s.top1);
@@ -621,7 +632,7 @@ var PIX = (function () {
     /* ---- 头 */
     var hw = s.headW;
     var x0 = cx - Math.floor(hw / 2);
-    face32(g, s, x0, hw, d);
+    face32(g, s, x0, hw, d, frame === 8);
     if (d === 'up') {
       var HC = hairColors(s);
       var back = [hw - 6, hw - 4, hw - 2, hw - 1, hw, hw, hw, hw, hw - 1, hw - 2, hw - 4, hw - 6];
@@ -653,10 +664,230 @@ var PIX = (function () {
     return cv;
   }
 
+  var CH2_ROWS = { xiaolin: 0, zhouwei: 1, letianyang: 2, chenziang: 3, sufu: 4, jizhe: 5 };
+  var CH2_PAL = {};
+
+  function assetSheet(key) {
+    return window.SceneAssets && SceneAssets.sheet ? SceneAssets.sheet(key) : null;
+  }
+
+  function cellCanvas(img, sx, sy) {
+    var cv = newCanvas(32, 48);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, sx, sy, 32, 48, 0, 0, 32, 48);
+    return cv;
+  }
+
+  /* AD-123：按整行统计颜色，取最常见的 10 色，其余就近合并，保证单人 ≤10 色 */
+  function rowPalette(img, row) {
+    if (CH2_PAL[row]) return CH2_PAL[row];
+    var cv = newCanvas(384, 48);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, 0, row * 48, 384, 48, 0, 0, 384, 48);
+    var data = g.getImageData(0, 0, 384, 48).data;
+    var count = {}, order = [];
+    for (var i = 0; i < data.length; i += 4) {
+      if (!data[i + 3]) continue;
+      var k = data[i] + ',' + data[i + 1] + ',' + data[i + 2];
+      if (!count[k]) { count[k] = 0; order.push(k); }
+      count[k]++;
+    }
+    order.sort(function (a, b) { return count[b] - count[a]; });
+    var pal = order.slice(0, 10).map(function (k) {
+      var p = k.split(',');
+      return [parseInt(p[0], 10), parseInt(p[1], 10), parseInt(p[2], 10)];
+    });
+    CH2_PAL[row] = pal;
+    return pal;
+  }
+
+  function quantize(cv, pal) {
+    var g = cv.getContext('2d');
+    var img = g.getImageData(0, 0, 32, 48);
+    var d = img.data;
+    for (var i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      var best = null, bd = 1 << 30;
+      for (var j = 0; j < pal.length; j++) {
+        var dr = d[i] - pal[j][0], dg = d[i + 1] - pal[j][1], db = d[i + 2] - pal[j][2];
+        var dd = dr * dr + dg * dg + db * db;
+        if (dd < bd) { bd = dd; best = pal[j]; }
+      }
+      if (best) { d[i] = best[0]; d[i + 1] = best[1]; d[i + 2] = best[2]; }
+    }
+    g.putImageData(img, 0, 0);
+    return cv;
+  }
+
+  function topPalette(cvs, n) {
+    var count = {}, order = [];
+    for (var c = 0; c < cvs.length; c++) {
+      var im = cvs[c].getContext('2d').getImageData(0, 0, 32, 48).data;
+      for (var i = 0; i < im.length; i += 4) {
+        if (!im[i + 3]) continue;
+        var k = im[i] + ',' + im[i + 1] + ',' + im[i + 2];
+        if (!count[k]) { count[k] = 0; order.push(k); }
+        count[k]++;
+      }
+    }
+    order.sort(function (a, b) { return count[b] - count[a]; });
+    return order.slice(0, n).map(function (k) {
+      var p = k.split(',');
+      return [parseInt(p[0], 10), parseInt(p[1], 10), parseInt(p[2], 10)];
+    });
+  }
+
+  var KEY_PAL = {};
+  function keyPalette(key) {
+    if (KEY_PAL[key]) return KEY_PAL[key];
+    var cvs = ['down', 'up', 'right'].map(function (d) { return innerLight(drawWalk(key, d, 0)); });
+    KEY_PAL[key] = topPalette(cvs, 10);
+    return KEY_PAL[key];
+  }
+
+  /* AD-120：3 帧源图扩成 6 帧；后 3 帧只镜像腿脚区，形成另一条腿在前的半周期 */
+  function mirrorLegs(src) {
+    var cv = newCanvas(32, 48);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(src, 0, 0);
+    g.save();
+    g.translate(32, 0);
+    g.scale(-1, 1);
+    g.drawImage(src, 0, 31, 32, 17, 0, 31, 32, 17);
+    g.restore();
+    return cv;
+  }
+
+  function breathDown(src) {
+    var cv = newCanvas(32, 48);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(src, 0, 0, 32, 44, 0, 1, 32, 44);
+    g.drawImage(src, 0, 44, 32, 4, 0, 44, 32, 4);
+    return cv;
+  }
+
+  /* AD-121：只盖眼部 2×2，不动身体；下向两只眼，侧向单眼，背向不处理 */
+  function blink(src, dir) {
+    var cv = newCanvas(32, 48);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(src, 0, 0);
+    var base = g.getImageData(16, 14, 1, 1).data;
+    var lid = 'rgb(' + Math.round(base[0] * 0.86) + ',' + Math.round(base[1] * 0.86) + ',' + Math.round(base[2] * 0.86) + ')';
+    g.fillStyle = 'rgb(' + base[0] + ',' + base[1] + ',' + base[2] + ')';
+    g.fillRect(dir === 'down' ? 12 : 18, 8, 2, 1);
+    if (dir === 'down') g.fillRect(18, 8, 2, 1);
+    g.fillStyle = lid;
+    g.fillRect(dir === 'down' ? 12 : 18, 9, 2, 1);
+    if (dir === 'down') g.fillRect(18, 9, 2, 1);
+    return cv;
+  }
+
+  function ch2Sprite(key, dir, frame) {
+    var img = assetSheet('walk');
+    if (!img) return null;
+    var row = CH2_ROWS[key];
+    if (row === undefined) return null;
+    var dd = dir === 'up' ? 1 : (dir === 'right' ? 2 : 0);
+    var idx = frame % 3;
+    var cv;
+    if (frame < 6) {
+      cv = cellCanvas(img, (dd * 3 + idx) * 32, row * 48);
+      if (frame >= 3) cv = mirrorLegs(cv);
+    } else {
+      cv = cellCanvas(img, dd * 3 * 32, row * 48);
+      if (frame === 7) cv = breathDown(cv);
+      else if (frame === 8) cv = blink(cv, dir);
+    }
+    return quantize(cv, rowPalette(img, row));
+  }
+
+  /* 方洛样张：10 列 = 6 走 + 4 待机，4 行 = 下／上／右／左 */
+  var FANG_PAL = null;
+  function fangluoPalette(img) {
+    if (FANG_PAL) return FANG_PAL;
+    var cvs = [0, 1, 2, 3].map(function (row) { return cellCanvas(img, 0, row * 48); });
+    FANG_PAL = topPalette(cvs, 10);
+    return FANG_PAL;
+  }
+
+  function fangluoSprite(dir, frame) {
+    var img = assetSheet('fangluo');
+    if (!img) return null;
+    var row = dir === 'up' ? 1 : (dir === 'right' ? 2 : 0);
+    return quantize(cellCanvas(img, frame * 32, row * 48), fangluoPalette(img));
+  }
+
+  var PALETTE = null;
+  function paletteList() {
+    if (PALETTE) return PALETTE;
+    PALETTE = Object.keys(C).map(function (k) { return { v: rgb(k), k: k }; });
+    return PALETTE;
+  }
+
+  /* AD-122：外描边保留，在头肩与外侧手臂的内侧加 1px 亮边（同板 3 阶，不新增颜色） */
+  function innerLight(cv) {
+    var g = cv.getContext('2d');
+    var img = g.getImageData(0, 0, 32, 48);
+    var d = img.data;
+    var pal = paletteList();
+
+    function lighter(x, y) {
+      var i = (y * 32 + x) * 4;
+      if (!d[i + 3]) return;
+      var tr = d[i] * 0.78 + 255 * 0.22;
+      var tg = d[i + 1] * 0.78 + 255 * 0.22;
+      var tb = d[i + 2] * 0.78 + 255 * 0.22;
+      var best = null, bd = 1 << 30;
+      for (var j = 0; j < pal.length; j++) {
+        var v = pal[j].v;
+        var dd = (tr - v[0]) * (tr - v[0]) + (tg - v[1]) * (tg - v[1]) + (tb - v[2]) * (tb - v[2]);
+        if (dd < bd) { bd = dd; best = v; }
+      }
+      if (!best) return;
+      if (best[0] + best[1] + best[2] < d[i] + d[i + 1] + d[i + 2] + 18) return;
+      d[i] = best[0]; d[i + 1] = best[1]; d[i + 2] = best[2];
+    }
+
+    var x, y;
+    for (x = 0; x < 32; x++) {
+      for (y = 0; y < 20; y++) {
+        if (d[(y * 32 + x) * 4 + 3]) {
+          if (y + 1 < 20) lighter(x, y + 1);
+          break;
+        }
+      }
+    }
+    for (y = 18; y < 31; y++) {
+      var minx = -1, maxx = -1;
+      for (x = 0; x < 32; x++) {
+        if (d[(y * 32 + x) * 4 + 3]) { if (minx < 0) minx = x; maxx = x; }
+      }
+      if (minx >= 0) { lighter(minx + 1, y); lighter(maxx - 1, y); }
+    }
+    g.putImageData(img, 0, 0);
+    return cv;
+  }
+
   function sprite(key, dir, frame) {
     var id = key + '|' + dir + '|' + frame;
     if (SPRITE[id]) return SPRITE[id];
-    var cv = dir === 'left' ? flipH(sprite(key, 'right', frame)) : drawWalk(key, dir, frame);
+    var cv = null;
+    if (key === 'fangluo') {
+      cv = fangluoSprite(dir === 'left' ? 'right' : dir, frame);
+      if (cv && dir === 'left') cv = flipH(cv);
+    } else if (CH2_ROWS[key] !== undefined) {
+      cv = ch2Sprite(key, dir === 'left' ? 'right' : dir, frame);
+      if (cv && dir === 'left') cv = flipH(cv);
+    }
+    if (!cv) {
+      cv = dir === 'left' ? flipH(sprite(key, 'right', frame))
+        : quantize(innerLight(drawWalk(key, dir, frame)), keyPalette(key));
+    }
     SPRITE[id] = cv;
     return cv;
   }
@@ -954,16 +1185,53 @@ var PIX = (function () {
   }
 
   var BUSTS = {};
+  var BUST_ROWS = { xiaolin: 0, zhouwei: 1, letianyang: 2, chenziang: 3, sufu: 4 };
+  var BUST_MOODS = { calm: 0, smile: 1, angry: 2, cry: 3 };
+
+  function bustSprite(key, mood) {
+    var img = assetSheet('bust');
+    if (!img) return null;
+    var row = BUST_ROWS[key];
+    if (row === undefined) return null;
+    var col = BUST_MOODS[mood] === undefined ? 0 : BUST_MOODS[mood];
+    var cv = newCanvas(64, 64);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, col * 64, row * 64, 64, 64, 0, 0, 64, 64);
+    return cv;
+  }
 
   function bust(key, mood) {
     var id = key + '|' + (mood || 'calm');
-    if (!BUSTS[id]) BUSTS[id] = drawBust(key, mood || 'calm');
+    if (!BUSTS[id]) BUSTS[id] = bustSprite(key, mood || 'calm') || drawBust(key, mood || 'calm');
     return BUSTS[id];
   }
 
   /* ---------------- 道具（脚点为锚，底部中心对齐） ---------------- */
 
+  /* 17.5：15 件 48×48 等格；按用途缩到 16–34px 再入包 */
+  var PROP_SHEET = {
+    report: [0, 26, 20], notebook: [1, 24, 18], mug: [2, 14, 12], helmet: [3, 20, 16],
+    melon: [4, 24, 18], watermelon: [5, 26, 16], newspaper: [6, 26, 14], note: [7, 16, 12],
+    redlist: [8, 34, 24], papers: [9, 24, 18], number: [10, 16, 12], trash: [11, 18, 26],
+    duty: [12, 26, 20], seatmap: [13, 20, 14], camera: [14, 18, 14]
+  };
+
+  function propSprite(id) {
+    var spec = PROP_SHEET[id];
+    var img = assetSheet('prop');
+    if (!spec || !img) return null;
+    var idx = spec[0], w = spec[1], h = spec[2];
+    var cv = newCanvas(w + 8, h + 8);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, (idx % 4) * 48, Math.floor(idx / 4) * 48, 48, 48, 4, 4, w, h);
+    return cv;
+  }
+
   function prop(id, variant) {
+    var assetProp = propSprite(id);
+    if (assetProp) return assetProp;
     var W = { podium: 80, table: 84, desk: 76, counter: 140, lamp: 40, chart: 40, backdoor: 60, hoop: 76, bench: 76, shelf: 96, bed: 88,
       tv: 36, centerline: 24, watermelon: 26, duty: 26, trash: 18, seatmap: 20, notice2: 38, sign501: 18, gate: 60 }[id] || 64;
     var H = { podium: 46, table: 40, desk: 40, counter: 96, lamp: 100, chart: 46, backdoor: 84, hoop: 96, bench: 24, shelf: 104, bed: 36,
@@ -1341,8 +1609,8 @@ var PIX = (function () {
     dither(g, 0, 250, 480, 20, 'rgba(20,20,20,.35)', 2);
 
     /* 两个孩子（直接用角色行走图，与正片同一套像素） */
-    var kidA = sprite('fangluo', 'right', 4);
-    var kidB = sprite('chuhanya', 'right', 4);
+    var kidA = sprite('fangluo', 'right', 6);
+    var kidB = sprite('chuhanya', 'right', 6);
     g.drawImage(kidA, 198, 200);
     g.drawImage(kidB, 232, 200);
     rect(g, 197, 246, 34, 3, 'rgba(20,18,16,.28)');

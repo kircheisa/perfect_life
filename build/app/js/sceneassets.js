@@ -17,10 +17,26 @@ var SceneAssets = (function () {
     shop: 'shop',
     river: 'river',
     schoolroute: 'schoolroute',
-    contest: 'contest'
+    contest: 'contest',
+    room501: 'room501',
+    classroom2: 'classroom-autumn'
+  };
+  /* AD-126：默认左上主光；窗侧逆光的场景在这里登记，后处理据此压暗角、加右侧暖边 */
+  var MAIN_LIGHT = {
+    room501: 'right',
+    classroom2: 'right',
+    corridor: 'right'
+  };
+  var VIGNETTE = { room501: 0.22, classroom2: 0.20, corridor: 0.26 };
+  var SHEET = {
+    walk: 'assets/ch2/char-ch2-walk-sheet.png',
+    bust: 'assets/ch2/char-ch2-bust-sheet.png',
+    prop: 'assets/ch2/prop-ch2-sheet.png',
+    fangluo: 'assets/ch2/char-fangluo-walk6-idle4.png'
   };
   var LAYERS = ['far', 'mid', 'floor', 'fore'];
   var imgs = {};
+  var sheets = {};
   var pending = 0;
   var resolveReady = null;
   var readyPromise = new Promise(function (resolve) { resolveReady = resolve; });
@@ -47,6 +63,20 @@ var SceneAssets = (function () {
         };
         img.src = file(prefix, layer);
       });
+    });
+    Object.keys(SHEET).forEach(function (key) {
+      var img = new Image();
+      pending++;
+      img.onload = function () {
+        sheets[key] = img;
+        pending--;
+        if (pending === 0) resolveReady();
+      };
+      img.onerror = function () {
+        pending--;
+        if (pending === 0) resolveReady();
+      };
+      img.src = SHEET[key];
     });
     if (pending === 0) resolveReady();
   }
@@ -84,6 +114,51 @@ var SceneAssets = (function () {
     return cv;
   }
 
+  /* AD-124：远景叠 1/4 棋盘雾点（sys2 #B8C9D4），只落在远景已有像素上；
+     远景本身已比中景亮 10–15，不再整体提亮，避免把窗洞洗白。
+     远景若几乎铺满画面（如家·客厅的墙面），说明它不是天空/窗外层，跳过雾点。 */
+  function fogFar(cv) {
+    var g = cv.getContext('2d');
+    var probe = g.getImageData(0, 0, 480, 270).data;
+    var opaque = 0, total = 0;
+    for (var i = 3; i < probe.length; i += 16) {
+      total++;
+      if (probe[i]) opaque++;
+    }
+    if (opaque / total > 0.85) return cv;
+    g.save();
+    g.globalCompositeOperation = 'source-atop';
+    g.globalAlpha = 0.22;
+    g.fillStyle = '#B8C9D4';
+    for (var y = 0; y < 270; y += 2) {
+      for (var x = (y / 2) % 2; x < 480; x += 2) g.fillRect(x, y, 1, 1);
+    }
+    g.restore();
+    return cv;
+  }
+
+  /* 深秋教室的窗光斑在原图里是 50% 金格，缩到 2× 后像棋盘；
+     这里只把该区域的亮金像素向地面灰拉近一半，保留光斑轮廓，不铺矩形 */
+  function softenAutumnLight(cv) {
+    var g = cv.getContext('2d');
+    var img;
+    try { img = g.getImageData(0, 0, 480, 270); } catch (e) { return cv; }
+    var d = img.data;
+    for (var y = 180; y < 222; y++) {
+      for (var x = 268; x < 406; x++) {
+        var i = (y * 480 + x) * 4;
+        if (!d[i + 3]) continue;
+        if (d[i] > 215 && d[i + 1] > 185 && d[i + 2] > 115 && d[i + 2] < 180) {
+          d[i] = Math.round(d[i] * 0.35 + 148 * 0.65);
+          d[i + 1] = Math.round(d[i + 1] * 0.35 + 140 * 0.65);
+          d[i + 2] = Math.round(d[i + 2] * 0.35 + 126 * 0.65);
+        }
+      }
+    }
+    g.putImageData(img, 0, 0);
+    return cv;
+  }
+
   function build(prefix, variant) {
     if (!prefix) return null;
     var far = layerCanvas(prefix, 'far');
@@ -91,9 +166,10 @@ var SceneAssets = (function () {
     var floor = layerCanvas(prefix, 'floor');
     var fore = layerCanvas(prefix, 'fore');
     if (!far || !mid || !floor || !fore) return null;
-    far = tone(far, variant);
+    far = fogFar(tone(far, variant));
     mid = tone(mid, variant);
     floor = tone(floor, variant);
+    if (prefix === 'classroom-autumn') floor = softenAutumnLight(floor);
     fore = tone(fore, variant);
     var emit = document.createElement('canvas');
     emit.width = 480;
@@ -107,8 +183,9 @@ var SceneAssets = (function () {
       far: far, mid: mid, floor: floor, fore: fore, emit: emit,
       beams: null,
       dust: prefix === 'home' || prefix === 'palace' || prefix === 'library',
-      vignette: 0.17,
-      bloom: 0.30
+      mainLight: MAIN_LIGHT[prefix] || 'left',
+      vignette: VIGNETTE[prefix] === undefined ? 0.18 : VIGNETTE[prefix],
+      bloom: prefix === 'room501' || prefix === 'classroom-autumn' ? 0.36 : 0.30
     };
   }
 
@@ -117,6 +194,7 @@ var SceneAssets = (function () {
   return {
     prefixFor: prefixFor,
     build: build,
+    sheet: function (key) { return sheets[key] || null; },
     whenReady: function () { return readyPromise; }
   };
 })();
