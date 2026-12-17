@@ -24,6 +24,15 @@
         <span class="witem" title="钢镚"><canvas class="ico" id="ico-change" width="8" height="8"></canvas><span id="wchange">5 角</span></span>
       </div>
       <button id="opt-toggle" type="button" aria-pressed="true">增补 开</button>
+      <button id="btn-audio" type="button" aria-pressed="true" title="音频：静音与音量">音</button>
+      <div id="audio-panel" class="hidden">
+        <div class="arow"><span>总音量</span><input id="vol-master" type="range" min="0" max="100" step="1" /></div>
+        <div class="arow"><span>音乐</span><input id="vol-music" type="range" min="0" max="100" step="1" /></div>
+        <div class="arow"><span>环境</span><input id="vol-amb" type="range" min="0" max="100" step="1" /></div>
+        <div class="arow"><span>音效</span><input id="vol-sfx" type="range" min="0" max="100" step="1" /></div>
+        <button id="btn-mute" type="button">静音</button>
+        <p class="anote">程序化音频（WebAudio），无外部音频文件；首次交互后开始。</p>
+      </div>
       <div id="hint" class="hidden"><span id="hintkey">E</span><span id="hinttext"></span></div>
     </div>
 
@@ -102,6 +111,7 @@
   <script src="js/data.js"></script>
   <script src="js/pixel.js"></script>
   <script src="js/sceneassets.js"></script>
+  <script src="js/audio.js"></script>
   <script src="js/scenes.js"></script>
   <script src="js/stage.js"></script>
   <script src="js/ui.js"></script>

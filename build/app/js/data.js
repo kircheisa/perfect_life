@@ -715,11 +715,13 @@ var State = {
 
   coin: function (n) {
     this.s.wallet.coin = Math.round((this.s.wallet.coin + n) * 10) / 10;
+    if (n > 0 && window.GameAudio) GameAudio.sfx('coin');
     this.sync();
   },
 
   change: function (n) {
     this.s.wallet.change += n;
+    if (n > 0 && window.GameAudio) GameAudio.sfx('coin');
     this.sync();
   },
 

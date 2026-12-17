@@ -153,6 +153,67 @@ canvas { display: block; }
 
 #opt-toggle.off { color: #6b6156; background: #efe7d6; border-color: #b8ab8e; }
 
+#btn-audio {
+  position: absolute;
+  right: calc(16 * var(--u));
+  top: calc(48 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(16 * var(--u));
+  padding: 0;
+  font-family: inherit;
+  font-size: calc(6 * var(--u));
+  line-height: 1;
+  color: #22303a;
+  background: var(--system-light);
+  border: calc(1 * var(--u)) solid var(--system-dark);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#btn-audio[aria-pressed="false"] { color: #8c4a3c; background: #efe7d6; }
+
+#audio-panel {
+  position: absolute;
+  right: calc(16 * var(--u));
+  top: calc(66 * var(--u));
+  width: calc(112 * var(--u));
+  padding: calc(5 * var(--u)) calc(6 * var(--u));
+  font-size: calc(6 * var(--u));
+  color: #22303a;
+  background: var(--system-light);
+  border: calc(1 * var(--u)) solid var(--system-dark);
+  box-shadow: calc(2 * var(--u)) calc(2 * var(--u)) 0 rgba(31, 41, 51, .18);
+  pointer-events: auto;
+  z-index: 40;
+}
+
+#audio-panel .arow {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  margin-bottom: calc(3 * var(--u));
+}
+
+#audio-panel .arow span { flex: 0 0 calc(28 * var(--u)); }
+#audio-panel input[type="range"] { flex: 1 1 auto; height: calc(6 * var(--u)); }
+#audio-panel #btn-mute {
+  width: 100%;
+  height: calc(14 * var(--u));
+  margin-top: calc(2 * var(--u));
+  font-family: inherit;
+  font-size: calc(6 * var(--u));
+  color: #22303a;
+  background: #f4ecd8;
+  border: calc(1 * var(--u)) solid var(--system-dark);
+  cursor: pointer;
+}
+#audio-panel .anote {
+  margin: calc(4 * var(--u)) 0 0;
+  font-size: calc(5 * var(--u));
+  line-height: 1.5;
+  color: #6b6156;
+}
+
 #hint {
   position: absolute;
   left: calc(10 * var(--u));

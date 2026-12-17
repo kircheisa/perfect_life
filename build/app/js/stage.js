@@ -539,6 +539,7 @@ var Stage = (function () {
     p.x = c.x;
     p.y = c.y;
     p.walk = p.moving ? p.walk + dt * 12 : 0;
+    if (p.moving && window.GameAudio) GameAudio.step();
 
     for (var i = 0; i < world.entities.length; i++) {
       var e = world.entities[i];
@@ -732,6 +733,7 @@ var Stage = (function () {
     world.player.y = spawn.y;
     world.player.dir = 'down';
     world.player.walk = 0;
+    if (window.GameAudio) GameAudio.scene(sceneId);
   }
 
   function add(spec) {

@@ -125,6 +125,7 @@ var Game = (function () {
     titleEl.classList.remove('hidden');
     window.requestAnimationFrame(function () { titleEl.classList.remove('gone'); });
     refreshContinue();
+    if (window.GameAudio) GameAudio.scene('title');
   }
 
   /* 逐日推进：每日先写日初快照，再播当日流程。
@@ -361,6 +362,7 @@ var Game = (function () {
     });
   })();
 
+  if (window.GameAudio) GameAudio.init();
   UI.sync();
   refreshContinue();
 

@@ -1,0 +1,38 @@
+=== 解锁前 ===
+GameAudio 存在：true
+ready=false；主题=null；静音=false
+
+=== 首次交互后 ===
+ready=true；ctx=running；主题=title；环境=room；总线={"master":0.8999999761581421,"music":0.20000000298023224,"amb":0.3499999940395355,"sfx":0.699999988079071}
+
+=== 场景主题与环境 ===
+classroom3 → 主题 classroom／环境 room
+home3 → 主题 home／环境 room
+gate3 → 主题 street／环境 street
+river3 → 主题 river／环境 water
+field3 → 主题 field／环境 field
+infirmary → 主题 home／环境 room
+home4 → 主题 winter／环境 room
+field4 → 主题 winter／环境 winter
+palace4 → 主题 winter／环境 room
+contest2 → 主题 contest／环境 crowd
+
+=== 音效 ===
+ding：已触发
+page：已触发
+bell：已触发
+step：已触发
+coin：已触发
+success：已触发
+fail：已触发
+select：已触发
+
+=== 静音与音量 ===
+静音后 isMuted=true；按钮=音 ✕
+恢复后 isMuted=false；settings={"muted":false,"master":0.9,"music":0.2,"amb":0.35,"sfx":0.7}
+localStorage={"muted":false,"master":0.9,"music":0.2,"amb":0.35,"sfx":0.7}
+复位后 settings={"muted":false,"master":0.8,"music":0.55,"amb":0.35,"sfx":0.7}；总线={"master":0.800000011920929,"music":0.550000011920929,"amb":0.3499999940395355,"sfx":0.699999988079071}
+
+音频面板可见：true
+
+浏览器异常：无

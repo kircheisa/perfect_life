@@ -85,8 +85,6 @@ var UI = (function () {
     btnSkipRead.classList.toggle('on', skipRead);
   });
 
-  var audioCtx = null;
-
   /* 胸像：说话人 → 像素角色 key，表情按台词 mood 字段（默认平静） */
   var NAME2KEY = {
     '方洛': 'fangluo', '张伟': 'zhangwei', '楚涵雅': 'chuhanya', '苏小晴': 'suxiaoqing',
@@ -119,50 +117,14 @@ var UI = (function () {
     faceCtx.drawImage(PIX.bust(key, mood || 'calm'), 0, 0);
   }
 
+  /* 系统提示音统一交给 GameAudio 的 sfx 总线（程序化合成，无音频文件） */
   function ding() {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      var t0 = audioCtx.currentTime;
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1320, t0);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.11, t0 + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t0);
-      osc.stop(t0 + 0.55);
-    } catch (e) {
-      /* 灰度阶段没有音频也照常走 */
-    }
+    if (window.GameAudio) GameAudio.sfx('ding');
   }
 
   /* 上课铃：拉铃转场用（AD-83） */
   function bell() {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      var t0 = audioCtx.currentTime;
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(880, t0);
-      osc.frequency.setValueAtTime(660, t0 + 0.18);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t0);
-      osc.stop(t0 + 0.75);
-    } catch (e) {
-      /* 静音也能玩 */
-    }
+    if (window.GameAudio) GameAudio.sfx('bell');
   }
 
   function pushModal() {
@@ -246,6 +208,7 @@ var UI = (function () {
 
       function advance() {
         if (settled) return;
+        if (window.GameAudio) GameAudio.sfx('page');
         if (typing) {
           finishTyping();
           return;
@@ -263,7 +226,7 @@ var UI = (function () {
       }
 
       function onDown(ev) {
-        if (ev.target.closest && ev.target.closest('#choices, #panel, #title, #panel-actions, #opt-toggle, #dlg-tools')) return;
+        if (ev.target.closest && ev.target.closest('#choices, #panel, #title, #panel-actions, #opt-toggle, #dlg-tools, #audio-panel, #btn-audio')) return;
         ev.preventDefault();
         ev.stopPropagation();
         advance();
@@ -415,12 +378,13 @@ var UI = (function () {
 
   /* 成功反馈：交互物外环扩 1px、0.15 秒 + 一声叮（AD-87） */
   function success(id) {
+    if (window.GameAudio) GameAudio.sfx('success');
     if (id) Stage.flashTarget(id);
-    else ding();
   }
 
   /* 失败反馈：600ms 灰边 + 1.5s 文字，不闪红、不震屏、不缩放（AD-88） */
   function fail(text, ms) {
+    if (window.GameAudio) GameAudio.sfx('fail');
     return new Promise(function (resolve) {
       failText.textContent = text || '';
       failBox.classList.remove('hidden');
