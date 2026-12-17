@@ -9,6 +9,12 @@
     scene-library-*      L11 县图书馆（上午基准，时段条 午后／傍晚）
     scene-court-*        L7 篮球场（上午基准，时段条 傍晚／夜）
     scene-palace-*       L10 少年宫中庭（上午基准，时段条 午后／傍晚）
+    scene-home-*         L6 家·客厅（上午基准，时段条 傍晚／夜）
+    scene-street-*       L7 街道母图（上午基准，时段条 夕阳／夜）
+    scene-shop-*         小卖部内景（上午基准，时段条 傍晚／夜）
+    scene-river-*        L8 河堤（上午基准，时段条 清晨／上午）
+    scene-schoolroute-*  L9 上学路（上午基准，时段条 清晨／上午）
+    scene-contest-*      L12 市赛赛场（上午基准，时段条 上午／午后）
     preview-ch1-remaining-scenes.png  5 张新底图 + L3 走廊对照，3×2 拼版（×1，只供人眼查看）
 
   scene-corridor-gate-480x270.png        L3 走廊与校门口 四层合成（上午基准）
@@ -186,6 +192,7 @@ LUT_PARAMS = {
     'morning': ('white3', 0.18, 'dusk2', 0.20, 0.97),   # 清晨：亮部微冷，暗部 +6% 防死黑
     'noon': ('white3', 0.10, 'dusk3', 0.08, 1.03),      # 正午：亮部提一阶，影短
     'afternoon': ('sun2', 0.16, 'dusk2', 0.14, 1.00),   # 午后：暖 16%，保留层次
+    'sunset': ('sun2', 0.38, 'brick0', 0.20, 0.95),      # 夕阳：暖 38%，暗部转红棕
     'dusk': ('sun2', 0.30, 'dusk2', 0.26, 0.93),        # 傍晚：暖 30% 并整体压暗
     'night': ('dusk3', 0.40, 'dusk1', 0.55, 0.88),      # 夜：亮部转暮蓝，暗部沉到 navy 档
 }
@@ -1149,6 +1156,639 @@ def l10_fore():
     return g
 
 
+# ================================================================ L6 家·客厅（傍晚／夜走 LUT）
+def l6_far():
+    g = Layer()
+    g.rect(0, 0, 480, 44, 'white2')
+    g.dither(0, 0, 480, 20, 'white3', 8)
+    g.rect(0, 40, 480, 4, 'glass1')
+    # 对面家属楼（左）
+    g.rect(0, 44, 210, 74, 'wallH2')
+    g.rect(0, 44, 210, 2, 'wallH3')
+    for yy in (58, 72, 86, 100):
+        g.hline(0, yy, 210, 'wallH1')
+    for r in range(2):
+        for c in range(4):
+            window(g, 10 + c * 50, 48 + r * 30, 22, 16, 'glass0', 'wallH1', 1)
+    # 楼下梧桐
+    blob(g, 208, 16, 84, 96)
+    g.rect(240, 100, 10, 18, 'wood1')
+    # 右侧家属楼（红砖）
+    g.rect(300, 40, 180, 78, 'brick1')
+    g.rect(300, 40, 180, 2, 'brick3')
+    for yy in (54, 68, 82, 96, 110):
+        g.hline(300, yy, 180, 'brick0')
+    for r in range(3):
+        for c in range(3):
+            window(g, 312 + c * 56, 46 + r * 22, 26, 14, 'glass0', 'brick3', 1)
+    return g
+
+
+def l6_mid():
+    g = Layer()
+    # 墙面：上白、顶角线、墙裙绿
+    g.rect(0, 0, 480, 176, 'wallH3')
+    g.rect(0, 0, 480, 6, 'wallH1')
+    g.rect(0, 4, 480, 2, 'wallH0')
+    g.rect(0, 168, 480, 8, 'board2')
+    # 左门（通楼道）
+    g.rect(0, 64, 40, 112, 'wood2')
+    g.rect(4, 68, 32, 108, 'board1')
+    g.rect(28, 120, 4, 10, 'gold1')
+    # 窗 112×84 @ (44,28)：挖空露出远景
+    g.clear(44, 28, 112, 84)
+    g.rect(40, 24, 120, 4, 'wood3')
+    g.rect(40, 24, 4, 92, 'wood2')
+    g.rect(156, 24, 4, 92, 'wood2')
+    g.rect(40, 112, 120, 4, 'wood3')
+    g.rect(40, 116, 120, 3, 'wood1')
+    g.vline(98, 28, 84, 'wood2')
+    g.hline(44, 70, 112, 'wood2')
+    # 挂历 40×46 @ (180,36)：红头 + 红圈
+    g.rect(180, 36, 40, 46, 'white2')
+    g.rect(180, 36, 40, 8, 'red1')
+    for k in range(4):
+        g.hline(186, 50 + k * 8, 28, 'stone1')
+    g.rect(204, 58, 12, 12, 'red1')
+    g.rect(208, 62, 4, 4, 'white2')
+    # 电视柜 + 黑白电视
+    g.rect(240, 124, 120, 52, 'wood2')
+    g.rect(240, 124, 120, 4, 'wood3')
+    g.rect(244, 148, 48, 20, 'board1')
+    g.rect(300, 148, 48, 20, 'board1')
+    g.rect(258, 86, 52, 38, 'metal1')
+    g.rect(262, 90, 44, 28, 'sys3')
+    g.rect(262, 90, 44, 2, 'sys1')
+    g.rect(266, 94, 36, 20, 'board2')
+    g.rect(276, 80, 2, 8, 'metal2')
+    g.rect(288, 76, 2, 12, 'metal2')
+    # 沙发：坐垫分格 + 木扶手
+    g.rect(372, 120, 108, 56, 'denim2')
+    g.rect(372, 158, 108, 18, 'denim1')
+    g.rect(408, 122, 2, 36, 'denim1')
+    g.rect(444, 122, 2, 36, 'denim1')
+    g.rect(372, 120, 8, 56, 'wood1')
+    g.rect(472, 120, 8, 56, 'wood1')
+    g.rect(372, 118, 108, 3, 'wood3')
+    # 饭桌 140×36 @ (60,140) + 三只凳 + 苦瓜盘
+    g.rect(60, 140, 140, 8, 'wood3')
+    g.rect(60, 148, 140, 4, 'wood2')
+    for lx in (64, 188):
+        g.rect(lx, 152, 6, 24, 'wood1')
+    for sx in (76, 120, 164):
+        g.rect(sx, 124, 20, 6, 'wood2')
+        g.rect(sx + 2, 130, 4, 10, 'wood1')
+    g.rect(110, 132, 28, 6, 'white2')
+    g.rect(114, 128, 20, 4, 'green2')
+    return g
+
+
+def l6_floor():
+    g = Layer()
+    # 水磨石：2 阶 + 铜条分格 48×16 + 收边
+    g.rect(0, 176, 480, 94, 'stone2')
+    g.rect(0, 176, 480, 3, 'stone0')
+    g.dither(0, 179, 480, 3, 'stone1', 2)
+    for yy in range(184, 270, 16):
+        g.hline(0, yy, 480, 'stone1')
+    for xx in range(24, 480, 48):
+        g.vline(xx, 184, 86, 'stone1')
+    # 门口地垫
+    g.rect(0, 192, 40, 14, 'brick1')
+    g.rect(0, 192, 40, 2, 'brick0')
+    # 家具落影
+    for x, w in ((60, 140), (240, 120), (372, 108)):
+        g.rect(x, 176, w, 4, 'stone1')
+    g.rect(0, 176, 40, 3, 'stone1')
+    return g
+
+
+def l6_fore():
+    g = Layer()
+    # 近景沙发靠背（左）：压暗 + 分格 + 木扶手
+    g.rect(0, 198, 72, 72, 'denim2')
+    g.rect(0, 198, 72, 6, 'denim1')
+    g.rect(24, 204, 2, 66, 'denim1')
+    g.rect(48, 204, 2, 66, 'denim1')
+    g.rect(64, 198, 8, 72, 'denim1')
+    g.rect(0, 198, 72, 3, 'wood3')
+    # 右下桌角
+    g.rect(420, 230, 60, 40, 'wood2')
+    g.rect(420, 230, 60, 4, 'wood3')
+    return g
+
+
+# ================================================================ L7 街道母图（夕阳／夜走 LUT）
+def l7_far():
+    g = Layer()
+    g.rect(0, 0, 480, 44, 'white2')
+    g.dither(0, 0, 480, 20, 'white3', 8)
+    g.rect(0, 40, 480, 4, 'glass1')
+    # 对面白瓷砖楼（左）
+    g.rect(0, 44, 212, 74, 'wallH2')
+    g.rect(0, 44, 212, 2, 'wallH3')
+    for yy in (58, 72, 86, 100):
+        g.hline(0, yy, 212, 'wallH1')
+    for r in range(2):
+        for c in range(4):
+            window(g, 12 + c * 50, 48 + r * 30, 22, 16, 'glass0', 'wallH1', 1)
+    # 对面红砖楼（中）
+    g.rect(212, 38, 150, 80, 'brick1')
+    g.rect(212, 38, 150, 2, 'brick3')
+    for yy in (52, 66, 80, 94, 108):
+        g.hline(212, yy, 150, 'brick0')
+    for r in range(3):
+        for c in range(2):
+            window(g, 224 + c * 62, 44 + r * 22, 30, 14, 'glass0', 'brick3', 1)
+    # 梧桐（右）
+    blob(g, 360, 14, 92, 104)
+    g.rect(396, 96, 10, 22, 'wood1')
+    # 电线：阶梯折线
+    for i in range(0, 200, 8):
+        g.p(210 + i, 30 + (i // 8) % 2, 'metal0')
+    g.hline(410, 26, 70, 'metal0')
+    return g
+
+
+def l7_mid():
+    g = Layer()
+    # 左侧小卖部 x=0–200
+    g.rect(0, 36, 200, 140, 'wallS3')
+    g.rect(0, 36, 200, 2, 'wallS2')
+    # 招牌 + 字块
+    g.rect(8, 44, 152, 20, 'red2')
+    g.rect(8, 44, 152, 2, 'red1')
+    g.rect(8, 62, 152, 2, 'red1')
+    g.rect(16, 49, 30, 8, 'white2')
+    g.rect(54, 49, 96, 8, 'white2')
+    # 玻璃窗与窗台
+    g.rect(12, 72, 124, 68, 'metal1')
+    g.rect(16, 76, 116, 60, 'glass0')
+    g.rect(16, 76, 116, 3, 'glass1')
+    g.vline(74, 76, 60, 'metal1')
+    g.rect(8, 140, 132, 4, 'metal2')
+    # 门口塑料桶（棒棒糖）：落在台阶上
+    g.rect(146, 132, 36, 44, 'red1')
+    g.rect(146, 132, 36, 3, 'red2')
+    for k in range(3):
+        for j in range(4):
+            g.rect(150 + j * 8, 138 + k * 12, 4, 6,
+                   ('pink1', 'gold1', 'white2', 'green2')[j])
+    # 门楣大喇叭 24×12（挂在招牌右端）
+    g.rect(150, 34, 20, 10, 'metal2')
+    g.rect(150, 34, 20, 2, 'metal1')
+    g.rect(168, 36, 12, 6, 'metal1')
+    # 店前台阶
+    g.rect(8, 156, 152, 8, 'stone3')
+    g.rect(8, 164, 152, 12, 'stone2')
+    # 中段砖墙与院门 x=200–330
+    g.rect(200, 46, 130, 130, 'brick1')
+    for yy in (60, 74, 88, 102, 116, 130, 144, 158):
+        g.hline(200, yy, 130, 'brick0')
+    g.rect(238, 96, 56, 80, 'metal1')
+    for yy in range(100, 176, 6):
+        g.hline(238, yy, 56, 'metal2')
+    g.rect(230, 88, 72, 8, 'brick0')
+    # 右段卷帘门铺面 x=330–430（上沿到 36，补住树冠阶梯缝）
+    g.rect(330, 36, 100, 140, 'wallS2')
+    g.rect(330, 36, 100, 2, 'wallS3')
+    g.rect(342, 64, 76, 112, 'metal1')
+    for yy in range(68, 176, 6):
+        g.hline(342, yy, 76, 'metal2')
+    g.rect(330, 36, 100, 10, 'red2')
+    g.rect(338, 39, 24, 5, 'white2')
+    # 右砖墙（先画墙，路灯压在其上）
+    g.rect(428, 40, 52, 136, 'brick1')
+    g.rect(428, 40, 52, 2, 'brick3')
+    for yy in (54, 68, 82, 96, 110, 124, 138, 152, 166):
+        g.hline(428, yy, 52, 'brick0')
+    # 路灯
+    g.rect(438, 30, 4, 146, 'metal2')
+    g.rect(426, 26, 16, 4, 'metal1')
+    g.rect(426, 30, 14, 4, 'sun2')
+    return g
+
+
+def l7_floor():
+    g = Layer()
+    # 人行道（近店一侧）
+    g.rect(0, 176, 480, 70, 'stone2')
+    g.rect(0, 176, 480, 3, 'stone0')
+    g.dither(0, 179, 480, 3, 'stone1', 2)
+    for yy in range(184, 246, 16):
+        g.hline(0, yy, 480, 'stone1')
+    for xx in range(0, 480, 48):
+        g.vline(xx, 184, 62, 'stone1')
+    speckle(g, 0, 186, 480, 56, 'stone1', 9)
+    # 台阶落地影
+    g.rect(8, 176, 152, 5, 'stone1')
+    # 路缘 + 柏油路
+    g.rect(0, 246, 480, 3, 'white2')
+    g.rect(0, 249, 480, 21, 'stone1')
+    speckle(g, 0, 252, 480, 16, 'stone0', 5)
+    # 斑马线：阶梯斜条（1px 位移，不画斜线）
+    for i in range(6):
+        for k in range(9):
+            g.rect(30 + i * 40 + k * 2, 252 + k * 2, 10, 2, 'white2')
+    return g
+
+
+def l7_fore():
+    g = Layer()
+    # 左近景电线杆 + 变压器
+    g.rect(0, 198, 12, 72, 'metal1')
+    g.rect(8, 198, 4, 72, 'metal2')
+    g.rect(0, 198, 12, 4, 'metal0')
+    g.rect(6, 208, 18, 10, 'metal0')
+    # 左上树影
+    blob(g, -34, 190, 96, 56, 'green0', 'green0', 'green0')
+    return g
+
+
+# ================================================================ 小卖部内景（傍晚／夜走 LUT）
+def l7s_far():
+    g = Layer()
+    g.rect(0, 0, 480, 44, 'white2')
+    g.dither(0, 0, 480, 20, 'white3', 8)
+    g.rect(0, 40, 480, 4, 'glass1')
+    # 门外街景：对面楼房 + 树
+    g.rect(0, 44, 240, 76, 'wallH2')
+    g.rect(0, 44, 240, 2, 'wallH3')
+    for yy in (58, 72, 86, 100):
+        g.hline(0, yy, 240, 'wallH1')
+    for r in range(2):
+        for c in range(4):
+            window(g, 14 + c * 56, 48 + r * 30, 24, 16, 'glass0', 'wallH1', 1)
+    g.rect(250, 40, 230, 80, 'brick1')
+    for yy in (54, 68, 82, 96, 110):
+        g.hline(250, yy, 230, 'brick0')
+    blob(g, 300, 24, 90, 92)
+    return g
+
+
+def l7s_mid():
+    g = Layer()
+    # 店内墙：上白、下 khaki 墙裙
+    g.rect(0, 0, 480, 176, 'white2')
+    g.rect(0, 0, 480, 6, 'wallH1')
+    g.rect(0, 150, 480, 26, 'khaki2')
+    g.rect(0, 150, 480, 2, 'khaki1')
+    # 左货架 120×144 @ (0,32)：4 层，商品 4px 块
+    goods = ('red1', 'blue2', 'green2', 'gold1', 'white2', 'board2', 'red2', 'blue1')
+    g.rect(0, 32, 120, 144, 'wood2')
+    g.rect(0, 32, 120, 4, 'wood3')
+    g.rect(2, 36, 116, 140, 'board1')
+    for k in range(4):
+        sy = 42 + k * 34
+        x, i = 4, 0
+        while x < 112:
+            w = 8 if i % 2 == 0 else 6
+            g.rect(x, sy, w, 24, goods[(i + k) % len(goods)])
+            g.rect(x, sy, w, 1, 'white2')
+            x += w + 2
+            i += 1
+        g.rect(2, sy + 24, 116, 4, 'wood3')
+    # 玻璃柜台 168×36 @ (140,140)：木柜台身 + 玻璃罩 + 罩内散糖
+    g.rect(140, 140, 168, 36, 'wood3')
+    g.rect(140, 140, 168, 26, 'glass0')
+    g.rect(140, 140, 168, 3, 'glass1')
+    g.rect(140, 164, 168, 12, 'wood2')
+    g.hline(140, 163, 168, 'wood1')
+    for j in range(6):
+        g.rect(150 + j * 26, 148, 10, 10, goods[j])
+    for j in range(5):
+        g.rect(156 + j * 30, 132, 12, 8, goods[(j + 2) % len(goods)])
+    # 柜台上的黑白小电视
+    g.rect(322, 60, 48, 40, 'metal1')
+    g.rect(326, 64, 40, 30, 'sys3')
+    g.rect(330, 68, 32, 22, 'board2')
+    g.rect(352, 50, 2, 10, 'metal2')
+    g.rect(360, 46, 2, 14, 'metal2')
+    g.rect(318, 100, 56, 6, 'wood2')
+    g.rect(326, 100, 4, 8, 'metal1')
+    g.rect(362, 100, 4, 8, 'metal1')
+    # 棒棒糖塑料桶 36×44 @ (378,132)
+    g.rect(378, 132, 36, 44, 'red1')
+    g.rect(378, 132, 36, 3, 'red2')
+    for k in range(3):
+        for j in range(4):
+            g.rect(382 + j * 8, 138 + k * 12, 4, 6,
+                   ('pink1', 'gold1', 'white2', 'green2')[j])
+    # 挂历 36×44 @ (424,40)
+    g.rect(424, 40, 36, 44, 'white2')
+    g.rect(424, 40, 36, 8, 'red1')
+    for k in range(3):
+        g.hline(430, 54 + k * 8, 24, 'khaki1')
+    # 右门：玻璃门
+    g.rect(440, 88, 40, 88, 'wood2')
+    g.rect(444, 92, 32, 80, 'glass0')
+    g.rect(444, 92, 32, 3, 'glass1')
+    g.rect(458, 92, 2, 80, 'wood2')
+    return g
+
+
+def l7s_floor():
+    g = Layer()
+    g.rect(0, 176, 480, 94, 'stone2')
+    g.rect(0, 176, 480, 3, 'stone0')
+    g.dither(0, 179, 480, 3, 'stone1', 2)
+    speckle(g, 0, 182, 480, 60, 'stone1', 7)
+    for yy in range(192, 270, 20):
+        g.hline(0, yy, 480, 'stone1')
+    # 货架与柜台落地影
+    g.rect(0, 176, 120, 6, 'stone1')
+    g.rect(140, 176, 168, 6, 'stone1')
+    return g
+
+
+def l7s_fore():
+    g = Layer()
+    # 近景货架一角（左）
+    g.rect(0, 198, 56, 72, 'wood2')
+    g.rect(0, 198, 56, 4, 'wood3')
+    for k in range(2):
+        for j in range(3):
+            g.rect(6 + j * 16, 208 + k * 30, 10, 20,
+                   ('red1', 'blue2', 'green2')[j])
+    g.rect(0, 250, 56, 20, 'wood1')
+    return g
+
+
+# ================================================================ L8 河堤（清晨／上午走 LUT）
+def l8_far():
+    g = Layer()
+    g.rect(0, 0, 480, 40, 'white2')
+    speckle(g, 0, 0, 480, 18, 'white3', 11)
+    # 河面：2 阶横向分带 + 断续波纹（不画满宽直线）
+    g.rect(0, 40, 480, 26, 'glass1')
+    g.rect(0, 66, 480, 18, 'glass0')
+    for i, yy in enumerate(range(44, 84, 6)):
+        x0 = 4 + (i * 37) % 60
+        while x0 < 470:
+            w = 60 + (x0 * 7) % 90
+            g.hline(x0, yy, w, 'white2')
+            x0 += w + 40
+    # 对岸：树带 + 远处楼
+    g.rect(0, 22, 480, 22, 'green1')
+    g.rect(0, 22, 480, 4, 'green3')
+    speckle(g, 0, 34, 480, 10, 'green0', 7)
+    g.rect(300, 8, 120, 18, 'wallH2')
+    for xx in range(306, 414, 24):
+        g.rect(xx, 12, 14, 10, 'glass0')
+    # 晨雾：一条薄带 + 稀疏白点
+    g.rect(0, 28, 480, 2, 'white2')
+    speckle(g, 0, 30, 480, 14, 'white2', 9)
+    return g
+
+
+def l8_mid():
+    g = Layer()
+    # 堤坡：草 + 石护坡
+    g.rect(0, 84, 480, 92, 'green1')
+    g.rect(0, 84, 480, 4, 'green3')
+    speckle(g, 0, 88, 480, 88, 'green0', 6)
+    for i in range(4):
+        g.rect(0, 92 + i * 22, 480, 2, 'green0')
+    # 石护坡（右段）
+    g.rect(330, 92, 150, 84, 'stone2')
+    for yy in range(96, 176, 12):
+        g.hline(330, yy, 150, 'stone1')
+    for xx in range(342, 480, 24):
+        g.vline(xx, 92, 84, 'stone1')
+    # 老柳树（左）
+    blob(g, -20, 20, 128, 84)
+    g.rect(44, 92, 14, 84, 'wood1')
+    g.rect(48, 92, 6, 84, 'wood2')
+    # 堤顶栏杆
+    g.rect(120, 96, 360, 3, 'metal2')
+    g.rect(120, 120, 360, 2, 'metal1')
+    for xx in range(124, 480, 24):
+        g.rect(xx, 96, 3, 80, 'metal1')
+    # 警示牌
+    g.rect(410, 60, 34, 24, 'white2')
+    g.rect(410, 60, 34, 3, 'red1')
+    g.rect(418, 68, 18, 3, 'red1')
+    g.rect(423, 84, 3, 92, 'metal1')
+    return g
+
+
+def l8_floor():
+    g = Layer()
+    # 堤顶土路 + 两侧草边
+    g.rect(0, 176, 480, 94, 'stone2')
+    g.rect(0, 176, 480, 3, 'stone0')
+    g.dither(0, 179, 480, 3, 'stone1', 2)
+    speckle(g, 0, 184, 480, 80, 'stone1', 6)
+    speckle(g, 0, 184, 480, 80, 'stone0', 11)
+    g.rect(0, 176, 480, 10, 'green1')
+    g.dither(0, 186, 480, 6, 'green0', 6)
+    g.rect(0, 262, 480, 8, 'green1')
+    g.rect(0, 262, 480, 3, 'green0')
+    return g
+
+
+def l8_fore():
+    g = Layer()
+    # 近景柳枝：垂条 + 小叶块
+    g.rect(0, 198, 12, 72, 'wood1')
+    for i, xx in enumerate(range(6, 150, 12)):
+        g.rect(xx, 198, 3, 18 + (i * 7) % 30, 'green2')
+        g.rect(xx - 2, 202 + (i * 5) % 20, 7, 3, 'green3')
+    g.dither(0, 230, 150, 14, 'green0', 6)
+    return g
+
+
+# ================================================================ L9 上学路（清晨／上午走 LUT）
+def l9_far():
+    g = Layer()
+    g.rect(0, 0, 480, 44, 'white2')
+    g.dither(0, 0, 480, 20, 'white3', 8)
+    g.rect(0, 40, 480, 4, 'glass1')
+    # 远处彩色塑钢窗楼房（左，贴到画左，避免露空）
+    g.rect(0, 34, 220, 84, 'wallH2')
+    g.rect(0, 34, 220, 2, 'wallH3')
+    for yy in (48, 62, 76, 90, 104):
+        g.hline(0, yy, 220, 'wallH1')
+    for r in range(3):
+        for c in range(4):
+            x = 12 + c * 44
+            g.rect(x, 40 + r * 24, 24, 14, 'white2')
+            g.rect(x, 40 + r * 24, 24, 2, ('blue2', 'red2', 'green2', 'blue2')[c])
+            g.rect(x + 10, 40 + r * 24, 2, 14, 'wallH1')
+    # 右侧另一栋
+    g.rect(300, 26, 180, 92, 'brick1')
+    for yy in (40, 54, 68, 82, 96, 110):
+        g.hline(300, yy, 180, 'brick0')
+    for r in range(3):
+        for c in range(3):
+            window(g, 312 + c * 56, 32 + r * 24, 26, 16, 'glass0', 'brick3', 1)
+    # 行道树
+    blob(g, 220, 18, 80, 92)
+    g.rect(256, 100, 10, 18, 'brick1')
+    # 楼间远楼：补满 220–300，树冠压在其上
+    g.rect(220, 44, 80, 64, 'wallH2')
+    g.hline(220, 44, 80, 'wallH3')
+    for yy in (60, 76, 92):
+        g.hline(220, yy, 80, 'wallH1')
+    for r in range(2):
+        for c in range(2):
+            window(g, 230 + c * 36, 50 + r * 30, 24, 16, 'glass0', 'wallH1', 1)
+    # 底部绿篱带：填满 108–120，避免层间露空
+    g.rect(0, 108, 480, 12, 'green1')
+    g.rect(0, 108, 480, 2, 'green3')
+    return g
+
+
+def l9_mid():
+    g = Layer()
+    # 绿化带：填满 118–176，摊子与围墙立在其上
+    g.rect(0, 116, 480, 60, 'green1')
+    g.rect(0, 116, 480, 2, 'green0')
+    speckle(g, 0, 120, 480, 50, 'green0', 7)
+    g.rect(0, 170, 480, 6, 'green0')
+    # 富景花园围墙 + 铁栅栏 x=0–230
+    g.rect(0, 110, 230, 66, 'brick1')
+    g.rect(0, 110, 230, 3, 'brick3')
+    for yy in (124, 138, 152, 166):
+        g.hline(0, yy, 230, 'brick0')
+    for xx in range(6, 226, 14):
+        g.rect(xx, 78, 3, 32, 'metal1')
+    g.rect(0, 78, 230, 3, 'metal2')
+    # 门禁亭
+    g.rect(230, 92, 74, 84, 'wallS3')
+    g.rect(230, 92, 74, 3, 'wallS2')
+    g.rect(238, 102, 58, 40, 'glass0')
+    g.rect(238, 102, 58, 3, 'glass1')
+    g.rect(230, 146, 74, 4, 'white2')
+    g.rect(266, 150, 6, 26, 'metal1')
+    # 早点摊：棚 + 蒸汽 + 蒸笼 + 台面
+    g.rect(318, 74, 130, 10, 'red2')
+    g.rect(318, 74, 130, 2, 'red1')
+    for xx in (320, 444):
+        g.rect(xx, 84, 4, 92, 'metal1')
+    g.dither(332, 86, 100, 12, 'white2', 6)
+    g.rect(330, 108, 106, 8, 'wood3')
+    g.rect(330, 116, 106, 32, 'wood2')
+    g.hline(330, 116, 106, 'wood1')
+    for k in range(3):
+        g.rect(336 + k * 34, 100, 18, 8, 'white2')
+        g.rect(336 + k * 34, 100, 18, 1, 'white3')
+    # 校门远端立柱（右）
+    g.rect(452, 60, 20, 116, 'brick2')
+    g.rect(452, 60, 20, 3, 'brick3')
+    return g
+
+
+def l9_floor():
+    g = Layer()
+    # 人行道
+    g.rect(0, 176, 480, 58, 'stone2')
+    g.rect(0, 176, 480, 3, 'stone0')
+    g.dither(0, 179, 480, 3, 'stone1', 2)
+    for yy in range(184, 236, 16):
+        g.hline(0, yy, 480, 'stone1')
+    for xx in range(8, 480, 40):
+        g.vline(xx, 184, 52, 'stone1')
+    # 路缘 + 柏油路
+    g.rect(0, 234, 480, 3, 'white2')
+    g.rect(0, 237, 480, 33, 'stone1')
+    speckle(g, 0, 240, 480, 28, 'stone0', 5)
+    return g
+
+
+def l9_fore():
+    g = Layer()
+    # 近景行道树干 + 树影
+    g.rect(0, 198, 34, 72, 'wood1')
+    g.rect(20, 198, 14, 72, 'wood2')
+    blob(g, -30, 190, 110, 60, 'green0', 'green0', 'green0')
+    g.dither(0, 244, 120, 26, 'green0', 6)
+    return g
+
+
+# ================================================================ L12 市赛赛场（上午／午后走 LUT）
+def l12_far():
+    g = Layer()
+    # 礼堂背景：幕布 + 横幅 + 顶灯
+    g.rect(0, 0, 480, 44, 'board2')
+    g.rect(0, 0, 480, 6, 'board1')
+    g.rect(0, 44, 480, 76, 'board1')
+    g.rect(0, 44, 480, 2, 'board2')
+    for xx in range(0, 480, 24):
+        g.vline(xx, 44, 76, 'board2')
+    # 横幅
+    g.rect(60, 54, 360, 22, 'red2')
+    g.rect(60, 54, 360, 2, 'red1')
+    g.rect(60, 74, 360, 2, 'red1')
+    for i in range(6):
+        g.rect(78 + i * 58, 60, 34, 10, 'white2')
+    # 顶灯
+    for xx in (70, 240, 410):
+        g.rect(xx, 12, 24, 8, 'sun2')
+        g.rect(xx + 4, 8, 16, 4, 'sun3')
+    return g
+
+
+def l12_mid():
+    g = Layer()
+    # 舞台台面与台裙
+    g.rect(0, 120, 480, 56, 'wood2')
+    g.rect(0, 120, 480, 8, 'wood3')
+    g.rect(0, 128, 480, 2, 'wood1')
+    for yy in range(136, 176, 14):
+        g.hline(0, yy, 480, 'wood1')
+    # 台裙与台沿：把台身与台前地板分开
+    g.rect(0, 162, 480, 14, 'wood1')
+    g.hline(0, 162, 480, 'wood0')
+    g.hline(0, 176, 480, 'wood0')
+    # 评委席长桌 300×40 @ (90,140)
+    g.rect(90, 140, 300, 10, 'white2')
+    g.rect(90, 150, 300, 26, 'wood3')
+    g.rect(90, 172, 300, 4, 'wood1')
+    # 话筒 2 支
+    for mx in (150, 330):
+        g.rect(mx, 128, 3, 12, 'metal2')
+        g.rect(mx - 3, 124, 9, 5, 'metal1')
+        g.rect(mx - 8, 174, 20, 3, 'metal0')
+    # 校牌一排（台下）：12×16，红边白底
+    for i in range(8):
+        x = 24 + i * 56
+        g.rect(x, 158, 12, 16, 'red2')
+        g.rect(x + 2, 160, 8, 12, 'white2')
+    # 台前台阶
+    g.rect(150, 176, 180, 0, 'wood1')
+    return g
+
+
+def l12_floor():
+    g = Layer()
+    # 台前木地板
+    g.rect(0, 176, 480, 94, 'wood2')
+    g.rect(0, 176, 480, 3, 'wood0')
+    g.dither(0, 179, 480, 3, 'wood1', 2)
+    for yy in range(190, 270, 14):
+        g.hline(0, yy, 480, 'wood1')
+    k = 0
+    for yy in range(184, 270, 14):
+        for xx in range((k * 40) % 120, 480, 120):
+            g.vline(xx, yy, 14, 'wood1')
+        k += 1
+    # 聚光斑
+    fill_poly(g, [(150, 184), (330, 184), (300, 246), (180, 246)], 'sun3')
+    return g
+
+
+def l12_fore():
+    g = Layer()
+    # 近景观众席椅背（左右各一）
+    for x in (0, 420):
+        g.rect(x, 206, 60, 64, 'red1')
+        g.rect(x, 206, 60, 5, 'red2')
+        g.rect(x + 4, 214, 52, 22, 'board1')
+        g.rect(x + (56 if x == 0 else 0), 206, 4, 64, 'red0')
+    return g
+
+
 SCENES = [
     # 名称, 前缀, 四层函数, 时段列表（首项为基准上午）, 时段条文件名中的两段
     ('L4 操场', 'playground', (l4_far, l4_mid, l4_floor, l4_fore), ('day', 'noon')),
@@ -1158,8 +1798,18 @@ SCENES = [
     ('L10 少年宫中庭', 'palace', (l10_far, l10_mid, l10_floor, l10_fore), ('afternoon', 'dusk')),
 ]
 
+# 非学校场景（第一章 3 张 + 第二至三章 3 张），登记见 16.12
+SCENES_NON_SCHOOL = [
+    ('L6 家·客厅', 'home', (l6_far, l6_mid, l6_floor, l6_fore), ('dusk', 'night')),
+    ('L7 街道母图', 'street', (l7_far, l7_mid, l7_floor, l7_fore), ('sunset', 'night')),
+    ('小卖部内景', 'shop', (l7s_far, l7s_mid, l7s_floor, l7s_fore), ('dusk', 'night')),
+    ('L8 河堤', 'river', (l8_far, l8_mid, l8_floor, l8_fore), ('morning', 'day')),
+    ('L9 上学路', 'schoolroute', (l9_far, l9_mid, l9_floor, l9_fore), ('morning', 'day')),
+    ('L12 市赛赛场', 'contest', (l12_far, l12_mid, l12_floor, l12_fore), ('day', 'afternoon')),
+]
+
 TIME_LABEL = {'morning': '清晨', 'day': '上午', 'noon': '正午',
-              'afternoon': '午后', 'dusk': '傍晚', 'night': '夜'}
+              'afternoon': '午后', 'sunset': '夕阳', 'dusk': '傍晚', 'night': '夜'}
 
 
 # ================================================================ 主流程
@@ -1226,6 +1876,36 @@ def main():
             grid[oy + y][ox:ox + W] = rows[y]
     out['preview-ch1-remaining-scenes.png'] = write_png(
         os.path.join(HERE, 'preview-ch1-remaining-scenes.png'), W * 3, H * 2, grid)
+
+    # ---- 非学校场景：合成 + 四层 + 两段时段条；两批各一张拼版
+    for tag, file_name in (
+            (SCENES_NON_SCHOOL[:3], 'preview-ch1-nonschool-scenes.png'),
+            (SCENES_NON_SCHOOL[3:], 'preview-later-nonschool-scenes.png')):
+        tag_cards = []
+        for title, prefix, fns, times in tag:
+            layers = [f() for f in fns]
+            base = composite(layers)
+            tag_cards.append(base)
+            out['scene-%s-480x270.png' % prefix] = write_png(
+                os.path.join(HERE, 'scene-%s-480x270.png' % prefix), W, H, base)
+            for name, lay in zip(('far', 'mid', 'floor', 'fore'), layers):
+                out['scene-%s-layer-%s.png' % (prefix, name)] = write_png(
+                    os.path.join(HERE, 'scene-%s-layer-%s.png' % (prefix, name)),
+                    W, H, lay.rows())
+            strip = [[TRANSPARENT] * W for _ in range(H * 2)]
+            for i, mode in enumerate(times):
+                rows = apply_lut(base, make_lut(mode)) if mode != 'day' else base
+                for y in range(H):
+                    strip[i * H + y] = rows[y]
+            out['scene-%s-times-480x270.png' % prefix] = write_png(
+                os.path.join(HERE, 'scene-%s-times-480x270.png' % prefix), W, H * 2, strip)
+        sheet_rows = [[TRANSPARENT] * (W * 3) for _ in range(H)]
+        for i, rows in enumerate(tag_cards):
+            ox = i * W
+            for y in range(H):
+                sheet_rows[y][ox:ox + W] = rows[y]
+        out[file_name] = write_png(
+            os.path.join(HERE, file_name), W * 3, H, sheet_rows)
 
     for name in sorted(out):
         print('%-46s %7.1f KB' % (name, out[name] / 1024.0))
