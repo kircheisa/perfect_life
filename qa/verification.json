@@ -1,13 +1,13 @@
 {
   "chapter": 1,
   "status": "PASS",
-  "generatedAt": "2026-12-17T17:22:13+08:00",
+  "generatedAt": "2026-12-17T17:23:07+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
   "note": "P0-1 A／P0-2 A／P0-3 ①／P0-4 A 已拍板并落地：称呼改阶段整数 + 事件目标档位封顶（第一章上限 2，在意度只读映射阈值），20 项 P0-BLOCKED 全部复验转 PASS；39 项 SKIP 保留原记录（未逐一构造全部分支）。验收对象 build/app；Chrome 157 headless；全流程 0 console error、0 FAIL、0 BLOCKED。",
   "build": {
-    "commit": "1e7c028",
+    "commit": "3c1c18f",
     "path": "build/app/",
-    "bundleBytes": 474581,
+    "bundleBytes": 474624,
     "byteBasis": "raw"
   },
   "runtime": {
