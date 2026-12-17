@@ -34,9 +34,24 @@ var SceneAssets = (function () {
     prop: 'assets/ch2/prop-ch2-sheet.png',
     fangluo: 'assets/ch2/char-fangluo-walk6-idle4.png'
   };
+  /* 19.1：11 名角色各一张 320×192（四向 × 6 走 + 4 待机），按游戏 key 索引 */
+  var CHAR = {
+    fangluo: 'assets/chars/char-fangluo-walk6-idle4-320x192.png',
+    zhangwei: 'assets/chars/char-zhangwei-walk6-idle4-320x192.png',
+    suxiaoqing: 'assets/chars/char-suqing-walk6-idle4-320x192.png',
+    chuhanya: 'assets/chars/char-chuhanya-walk6-idle4-320x192.png',
+    wenshuyao: 'assets/chars/char-wenshuyao-walk6-idle4-320x192.png',
+    xiaolin: 'assets/chars/char-xiaolin-walk6-idle4-320x192.png',
+    zhouwei: 'assets/chars/char-zhouwei-walk6-idle4-320x192.png',
+    letianyang: 'assets/chars/char-letianyang-walk6-idle4-320x192.png',
+    chenziang: 'assets/chars/char-chenziang-walk6-idle4-320x192.png',
+    sufu: 'assets/chars/char-sufu-walk6-idle4-320x192.png',
+    jizhe: 'assets/chars/char-jizhe-walk6-idle4-320x192.png'
+  };
   var LAYERS = ['far', 'mid', 'floor', 'fore'];
   var imgs = {};
   var sheets = {};
+  var chars = {};
   var pending = 0;
   var resolveReady = null;
   var readyPromise = new Promise(function (resolve) { resolveReady = resolve; });
@@ -77,6 +92,20 @@ var SceneAssets = (function () {
         if (pending === 0) resolveReady();
       };
       img.src = SHEET[key];
+    });
+    Object.keys(CHAR).forEach(function (key) {
+      var img = new Image();
+      pending++;
+      img.onload = function () {
+        chars[key] = img;
+        pending--;
+        if (pending === 0) resolveReady();
+      };
+      img.onerror = function () {
+        pending--;
+        if (pending === 0) resolveReady();
+      };
+      img.src = CHAR[key];
     });
     if (pending === 0) resolveReady();
   }
@@ -195,6 +224,7 @@ var SceneAssets = (function () {
     prefixFor: prefixFor,
     build: build,
     sheet: function (key) { return sheets[key] || null; },
+    char: function (key) { return chars[key] || null; },
     whenReady: function () { return readyPromise; }
   };
 })();

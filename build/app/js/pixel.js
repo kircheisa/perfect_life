@@ -873,14 +873,23 @@ var PIX = (function () {
     return cv;
   }
 
+  /* 19.1：11 人各 320×192，10 列 = 6 走 + 4 待机，4 行 = 下／上／右／左 */
+  function charSheetSprite(key, dir, frame) {
+    var img = window.SceneAssets && SceneAssets.char ? SceneAssets.char(key) : null;
+    if (!img) return null;
+    var row = dir === 'up' ? 1 : (dir === 'right' ? 2 : (dir === 'left' ? 3 : 0));
+    return cellCanvas(img, frame * 32, row * 48);
+  }
+
   function sprite(key, dir, frame) {
     var id = key + '|' + dir + '|' + frame;
     if (SPRITE[id]) return SPRITE[id];
-    var cv = null;
-    if (key === 'fangluo') {
+    var cv = charSheetSprite(key, dir, frame);
+    if (!cv && key === 'fangluo') {
       cv = fangluoSprite(dir === 'left' ? 'right' : dir, frame);
       if (cv && dir === 'left') cv = flipH(cv);
-    } else if (CH2_ROWS[key] !== undefined) {
+    }
+    if (!cv && CH2_ROWS[key] !== undefined) {
       cv = ch2Sprite(key, dir === 'left' ? 'right' : dir, frame);
       if (cv && dir === 'left') cv = flipH(cv);
     }
