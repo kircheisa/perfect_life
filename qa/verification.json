@@ -2061,9 +2061,9 @@
   "chapter3": {
     "chapter": 3,
     "status": "FAIL",
-    "generatedAt": "2026-12-17T20:31:00+08:00",
+    "generatedAt": "2026-12-17T20:52:00+08:00",
     "acceptance": "design/CHAPTER3_DESIGN.md",
-    "note": "本轮补齐 6 项 SKIP：5 PASS（SM-03 触屏、D27-06 追平三反应、B-04 三人不显示数值、C-02 回退改选、I-05 四游戏故意失败），1 FAIL（I-02 操场 14～15 个交互点超出 3–6，P2）。B-04 按清单允许的「不显示在意度」分支通过，但实现上仅苏小晴有放大镜入口。测试在 a8f6215 工作区执行，build/app 未改动（第三章构建提交 3b296b9）；第 19 日日初快照按第二章接口构造后逐日复跑。证据见 qa/evidence/ch3-skip-fill.txt 与 qa/shots/CH3-*-chrome-1366x768-keyboard.png。",
+    "note": "本章 79 项：78 PASS、1 FAIL（CH3-I-02 可交互点超口径，P2）。6 项原 SKIP 已全部补齐；I-02 按 2.6.1「可交互点=带 look 的 props + 当天点选的 await 目标」复核，装饰道具/人群不计，实现未按分日白名单启用，操场 23/26/27 日 8–10 个，需按压缩清单落地后复验；百米测试全漏拍仍第一按 T-CH3-11 标为设计值，P3 撤销。测试在 a8f6215 工作区执行，build/app 未改动。",
     "build": {
       "commit": "3b296b9",
       "path": "build/app/",
@@ -2726,7 +2726,7 @@
           "qa/evidence/ch3-skip-fill.txt",
           "qa/shots/CH3-V-field3-chrome-1366x768-keyboard.png"
         ],
-        "note": "常驻 UI 4 块（日期/钱包/目标/增补开关）达标；但交互点超出 3–6：操场 8 props + 6～7 人 = 14～15，教室 9、走廊 7、医务室 7～8、家 7～9、上学路 6～8，仅河堤 4 在范围内。按「每屏 3–6」判 FAIL，记 P2。"
+        "note": "按 2.6.1 口径复核（只计带 look 的 props 与当天点选的 await 目标，装饰道具/人群不计）：常驻 UI 4 块达标；但实现未按分日白名单启用，操场 23 日 8 props、26 日 8 props+苏/温≈10、27 日 8 props，教室 7、家 7，均超 3–6（河堤 4、医务室 5、上学路 5–6 在范围内）。仍判 FAIL（P2）。压缩清单见 CHAPTER3_DESIGN.md 2.6.1：教室 seatmap、家 camera 置空 look；操场按日保留 4–6 个，23 日屏蔽主席台/大本营/拔河区/接力区，26 日屏蔽起跑线/拔河区/接力区并把温书瑶改自动，27 日屏蔽沙坑/起跑线并把苏小晴改自动。"
       },
       {
         "id": "CH3-I-03",
@@ -2754,7 +2754,7 @@
           "qa/evidence/ch3-skip-fill.txt",
           "qa/shots/CH3-I-05-chrome-1366x768-keyboard.png"
         ],
-        "note": "四个小游戏各故意失败一次：百米测试全部漏拍 14.5 秒（仍记第一，只 +0.2 秒，记 P3 手感差异）、拔河负、决赛 14 秒 2 非第一（任务未达成）、接力未追平、推理两次摆错；均有开始/判定/结算，结束后可继续到月结，无卡死。"
+        "note": "四个小游戏各故意失败一次：百米测试全漏拍 14.5 秒仍第一——按 T-CH3-11 标为设计值（名次固定以推进楚涵雅下战书，失败只改成绩 +0.2 秒、评语与台词，不改任务/分支/种子），不记缺陷；拔河负、决赛 14 秒 2 非第一（任务未达成）、接力未追平、推理两次摆错；均有开始/判定/结算，结束后可继续到月结，无卡死。"
       },
       {
         "id": "CH3-P-01",
@@ -2823,7 +2823,7 @@
       "P0": 0,
       "P1": 0,
       "P2": 1,
-      "P3": 1
+      "P3": 0
     },
     "assets": {
       "notes": "第三章正式资产已入库并接线：scene-infirmary-layer-{far,mid,floor,fore}.png（480×270 四层，上午基准＋傍晚 LUT）、8 套 320×192 行走图（liuhuaijin／wangyi／pe／doc／zhaofeiyang／dongdali／zhouxiaohu／sunhao，pe→tiyu、doc→xiaoyi）、char-ch3-busts-64x64-sheet.png（5 人 × 4 表情＝20 格）、prop-ch3-sheet.png（19 格 48×48，原生尺寸 1:1 取格）。",
