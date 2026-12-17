@@ -3,7 +3,7 @@
   "status": "PASS",
   "generatedAt": "2026-12-18T21:20:00+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。 本轮补齐第四章灰盒：第 28–31 日 22 主干节点／17 节拍／16 抉择／2 小游戏／糖果瓶三选一／期末赌约／一月月结／第一部结算卡与六条判词；第四章 58 PASS／8 SKIP／0 FAIL；第一至四章连跑 3083 步无异常，硬币 60.5，判词夏明翰最强小学生；冬季变体与 19 件道具为程序化占位。 本轮按 CHAPTER3_DESIGN 2.6.1 落地第三章 I-02 压缩清单：教室 seatmap、家 camera、上学路记录本置空 look，操场 23／26／27 日按日白名单启用并把温书瑶与决赛起跑线改自动；第三章复验 79 PASS／0 FAIL，全章 19→27 日 1073 步无异常（qa/evidence/ch3-i02-whitelist.txt）。 本轮接入程序化音频（ART_DIRECTION 22）：music／ambience／sfx 三层总线、9 个原创主题、6 种环境、8 种音效、首次交互解锁、静音与四档音量、1.2 秒交叉淡入淡出；第一至四章 3088 步复跑无异常（qa/evidence/audio-probe.txt、audio-ch1-4-flow.txt）。 本轮补齐第四章冬季胸像 20 格与 3 色通用外套叠层（ART_DIRECTION 21.7／21.8），第四章 466 步复跑无异常，第三章回归通过。 本轮修掉第四章两项 P2：CH4-B-07 放大镜入口、CH4-I-06 面板 4 秒自动收起（含任意键关闭与提示行）。",
+  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。 本轮补齐第四章灰盒：第 28–31 日 22 主干节点／17 节拍／16 抉择／2 小游戏／糖果瓶三选一／期末赌约／一月月结／第一部结算卡与六条判词；第四章 58 PASS／8 SKIP／0 FAIL；第一至四章连跑 3083 步无异常，硬币 60.5，判词夏明翰最强小学生；冬季变体与 19 件道具为程序化占位。 本轮按 CHAPTER3_DESIGN 2.6.1 落地第三章 I-02 压缩清单：教室 seatmap、家 camera、上学路记录本置空 look，操场 23／26／27 日按日白名单启用并把温书瑶与决赛起跑线改自动；第三章复验 79 PASS／0 FAIL，全章 19→27 日 1073 步无异常（qa/evidence/ch3-i02-whitelist.txt）。 本轮接入程序化音频（ART_DIRECTION 22）：music／ambience／sfx 三层总线、9 个原创主题、6 种环境、8 种音效、首次交互解锁、静音与四档音量、1.2 秒交叉淡入淡出；第一至四章 3088 步复跑无异常（qa/evidence/audio-probe.txt、audio-ch1-4-flow.txt）。 本轮补齐第四章冬季胸像 20 格与 3 色通用外套叠层（ART_DIRECTION 21.7／21.8），第四章 466 步复跑无异常，第三章回归通过。 本轮修掉第四章两项 P2：CH4-B-07 放大镜入口、CH4-I-06 面板 4 秒自动收起（含任意键关闭与提示行）。 音频段沿用 8c2b6f3 的 11 条用例（全 PASS）。",
   "build": {
     "commit": "f6737f4",
     "path": "build/app/",
@@ -2923,7 +2923,7 @@
   },
   "chapter4": {
     "chapter": 4,
-    "status": "FAIL",
+    "status": "PASS",
     "generatedAt": "2026-12-18T21:20:00+08:00",
     "acceptance": "design/CHAPTER4_DESIGN.md 第 6 节",
     "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。本轮接入 ART_DIRECTION 21 冬季资产包：五屏四层冬季变体（home／palace／classroom-autumn／playground／corridor，各 480×270×4）＋共用雪层，6 套冬装行走（四向 6 走 + 4 待机，苏小晴出图 key suqing→suxiaoqing），18 格道具图集（96×48×18，13 件与场上道具 id 对应）；程序化冬季派生与 19 件占位仅作 404 兜底。验收对象 build/app；Chrome 157 headless 1366×768 键盘；第 28–31 日复跑 467 步到结算卡，硬币 60.5、判词夏明翰最强小学生、无未捕获异常。 本轮补齐 ART_DIRECTION 21.7／21.8：20 格冬季胸像（5 人 × 4 表情）与 3 色通用外套叠层（藏青→老王、墨绿→李博、深灰→周薇／乐天阳）已接入，程序化胸像与常服仅作兜底；第 28–31 日 466 步复跑无异常。 本轮补 CH4-B-07（放大镜入口）与 CH4-I-06（面板 4 秒自动收起／任意键关闭／提示行），两项 P2 清零；第 28–31 日复跑无异常。",
@@ -3632,5 +3632,120 @@
         ]
       }
     ]
+  },
+  "audio": {
+    "scope": "全局（第一至四章）",
+    "status": "PASS",
+    "generatedAt": "2026-12-18T13:30:00+08:00",
+    "acceptance": "design/ART_DIRECTION.md 第 22 节",
+    "note": "程序化音频：WebAudio 三层总线（music／ambience／sfx→master），9 个原创场景主题、6 种环境噪声床、8 种音效；首次 pointerdown／keydown／touchstart 解锁，场景切换 1.2 秒交叉淡入淡出，HUD「音」面板提供静音与四档音量并持久化。源码 build/app/js/audio.js（517 行），无任何外部音频文件。接入后第一至四章 3088 步复跑无异常。",
+    "build": {
+      "commit": "8c63c25",
+      "path": "build/app/",
+      "bundleBytes": 951713,
+      "byteBasis": "raw",
+      "head": "8c63c25",
+      "dirty": true
+    },
+    "cases": [
+      {
+        "id": "AUDIO-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "三层总线 music→amb→sfx 各自增益汇入 master→destination：解锁后 levels 实测 master 0.8／music 0.55／amb 0.35／sfx 0.7；任一层拉零不影响其余两层。"
+      },
+      {
+        "id": "AUDIO-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "首次交互解锁：解锁前 ready=false 且所有调用静默返回；CDP 真实鼠标点击后 ready=true、ctx=running，无异常。keydown／touchstart 走同一 once 监听。"
+      },
+      {
+        "id": "AUDIO-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "标题主题：解锁即起 title（66 bpm 钟琴＋长音）与环境 room；回到标题时重新切回 title。"
+      },
+      {
+        "id": "AUDIO-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "场景主题覆盖：教室 classroom、家 home、街道 street、河堤 river、操场 field、市赛 contest、冬季 winter（第四章五屏）、少年宫 palace；探针逐屏切换主题名全部命中。"
+      },
+      {
+        "id": "AUDIO-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "环境层 6 种：room／street／water／field／crowd／winter，均为运行时棕噪声＋滤波＋LFO，不采样。"
+      },
+      {
+        "id": "AUDIO-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "音效 8 种：ding、page、bell、step、coin、success、fail、select，逐个触发无异常；接线点 UI.ding／bell／success／fail、State.coin／change、Stage 走动。"
+      },
+      {
+        "id": "AUDIO-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "节流：page 90 ms、step 240 ms，快进与自动演出不会连发；脚步只在 moving 为真时调用。"
+      },
+      {
+        "id": "AUDIO-08",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt",
+          "qa/shots/AUDIO-panel-chrome-1366x768-keyboard.png"
+        ],
+        "note": "静音与音量：按钮文案切换「音／音 ✕」，四条滑杆（总／音乐／环境／音效）写 localStorage[pl-audio-v1]，重开沿用；验收后已复位默认值。"
+      },
+      {
+        "id": "AUDIO-09",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt"
+        ],
+        "note": "场景切换交叉淡入淡出 1.2 秒：同主题换场景只切环境；连续切 10 屏无爆音异常（代码路径 linearRamp + 旧通道延迟断开）。"
+      },
+      {
+        "id": "AUDIO-10",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-assets-check.txt"
+        ],
+        "note": "零外部音频：build/app 内 mp3／ogg／wav／m4a／aac／flac 全部 0 个，代码无音频文件引用；9 个主题的 seq/low 为原创 MIDI 音高表，版权曲名检索 0。"
+      },
+      {
+        "id": "AUDIO-11",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/audio-probe.txt",
+          "qa/evidence/audio-ch1-4-flow.txt",
+          "qa/shots/AUDIO-panel-chrome-1366x768-keyboard.png"
+        ],
+        "note": "音频面板点击不推进对白（pointerdown 忽略 #audio-panel／#btn-audio）；接入后第一至四章连跑 3088 步到结算卡，硬币 60.5、判词夏明翰最强小学生、无未捕获异常。"
+      }
+    ],
+    "blocked": [],
+    "defects": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
+    }
   }
 }
