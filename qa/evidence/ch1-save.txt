@@ -1,0 +1,146 @@
+# 存档与回溯（reload 模拟关闭/重开；localStorage 同源保留）
+{
+  "C08": {
+    "cont": "继续（无存档）",
+    "disabled": true,
+    "daysDisabled": true,
+    "shot": "/tmp/ch1qa/out/CH1-C-08-nosave-chrome-1366x768-keyboard.png"
+  },
+  "C01": {
+    "latest": 1,
+    "days": [
+      "1"
+    ],
+    "cont": "继续（第1日 · 日初存档）",
+    "view": {
+      "day": "第一日 · 9 月 1 日",
+      "dtext": "",
+      "coin": 0,
+      "flags": []
+    },
+    "shot": "/tmp/ch1qa/out/CH1-C-01-resume-chrome-1366x768-keyboard.png"
+  },
+  "C02": {
+    "midDay": 1,
+    "midCoin": 0,
+    "midFlags": [
+      "看过蝉壳",
+      "看过课程表",
+      "看过记名本",
+      "高冷",
+      "后排看过"
+    ],
+    "after": {
+      "day": "第一日 · 9 月 1 日",
+      "dtext": "",
+      "coin": 0,
+      "flags": [],
+      "change": 5
+    }
+  },
+  "seed": {
+    "cont": "继续（第一章结束）",
+    "latest": 10
+  },
+  "C03": {
+    "day": 5,
+    "coin": 0.8,
+    "change": 0,
+    "moments": {
+      "moment1": "时刻一 · 少年宫的琴声"
+    },
+    "flags": [
+      "看过蝉壳",
+      "看过课程表",
+      "看过记名本",
+      "破书",
+      "高冷",
+      "后排看过",
+      "试过罚站位",
+      "椅子推过",
+      "看过挂历",
+      "听过清嗓子",
+      "鼻酸",
+      "canGoOut",
+      "楼道听过",
+      "批发价",
+      "看过旧价签",
+      "球场看过",
+      "看过书皮",
+      "作业",
+      "当晚作业",
+      "绝交",
+      "契约",
+      "吉他班",
+      "放大镜对象",
+      "电玩室"
+    ],
+    "days": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "latest": 5,
+    "hasEnd": false,
+    "meta": "{\"schemaVersion\":2,\"moments\":{\"moment1\":\"时刻一 · 少年宫的琴声\",\"moment2\":\"时刻二 · 三级台阶上的遗言\",\"task1\":\"任务达成 · 学业的起点\"},\"verdicts\":{\"v1\":true},\"settings\":{\"textSpeed\":1}}",
+    "shot": "/tmp/ch1qa/out/CH1-C-04-day5-rollback-chrome-1366x768-keyboard.png",
+    "contText": "继续（第5日 · 日初存档）",
+    "reloaded": {
+      "day": 5,
+      "coin": 0.8
+    }
+  },
+  "C06": [
+    {
+      "day": 5,
+      "coin": 0.8,
+      "settled": 5
+    },
+    {
+      "day": 5,
+      "coin": 0.8,
+      "settled": 5
+    },
+    {
+      "day": 5,
+      "coin": 0.8,
+      "settled": 5
+    }
+  ],
+  "C05": {
+    "reason": "until",
+    "day": 5,
+    "coin": 0.9,
+    "moments": {
+      "moment1": "时刻一 · 少年宫的琴声"
+    },
+    "bet": "不成立",
+    "choices": [
+      "她把记名本翻开，笔尖停在你名字那一行。→2认错，保证下次认真楚 +1",
+      "第 1 题：果园里有梨树 120 棵，苹果树比梨树多四分之一。苹果树多少棵？→2引导她自己想准备度 +",
+      "第 2 题：一本书看了五分之二，还剩 60 页。全书多少页？→2引导她自己想准备度 +",
+      "第 3 题：甲乙两数和是 48，甲是乙的三倍。甲是多少？→2引导她自己想准备度 +",
+      "她把脸埋在胳膊里，肩膀一抖一抖。→2递一杯水，等她缓过来晴 +1",
+      "妈妈已经多盛了一碗饭。→2不出声，把碗筷摆好",
+      "她攥着书包带，没看你。→1「就这？」原著 · 晴 +1"
+    ],
+    "days": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "shot": "/tmp/ch1qa/out/CH1-C-05-replay-day5-chrome-1366x768-keyboard.png"
+  },
+  "C09": {
+    "cont": "继续（无存档）",
+    "disabled": true,
+    "titleVisible": true,
+    "errors": 0,
+    "shot": "/tmp/ch1qa/out/CH1-C-09-old-save-chrome-1366x768-keyboard.png"
+  },
+  "exceptions": []
+}

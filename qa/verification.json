@@ -1,0 +1,1311 @@
+{
+  "chapter": 1,
+  "status": "BLOCKED",
+  "generatedAt": "2026-12-17T16:53:15+08:00",
+  "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
+  "note": "P0-1～P0-4 仍未拍板，按清单第 0、12、14 节相关用例记 BLOCKED；其实测行为已写入 note 供拍板后复用。验收对象为 origin/main 1ca8720 的 build/app（工作区另有本次 qa 记录提交）。浏览器仅有桌面 Chrome 157（headless），未执行 Safari/移动真机。关闭页面以 reload 模拟，localStorage 同源保留。截图见 qa/shots，终端记录见 qa/logs。",
+  "build": {
+    "commit": "1ca8720",
+    "path": "build/app/",
+    "bundleBytes": 261653,
+    "byteBasis": "raw"
+  },
+  "runtime": {
+    "browsers": [
+      {
+        "name": "Chrome",
+        "version": "157.0.8103.38"
+      }
+    ],
+    "viewports": [
+      "1920x1080",
+      "1366x768",
+      "844x390",
+      "390x844"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "cases": [
+    {
+      "id": "CH1-SM-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/shots/CH1-E-01-chrome-1366x768-keyboard.png"
+      ],
+      "note": "全新存档键盘连走 10 日到月结，未出现白屏/卡死/跳日。"
+    },
+    {
+      "id": "CH1-SM-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-save.txt",
+        "qa/shots/CH1-C-04-chrome-1366x768-keyboard.png"
+      ],
+      "note": "第五日日初快照载入后四日状态完整（硬币 0.8、时刻一、契约双人）。"
+    },
+    {
+      "id": "CH1-SM-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-SM-touch-chrome-844x390-touch.png",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "844×390 触屏完成第一日 18 个抉择并进入第二日；键帽 display:none。"
+    },
+    {
+      "id": "CH1-SM-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt",
+        "qa/shots/CH1-SM-04-chrome-1366x768-keyboard.png"
+      ],
+      "note": "首包 raw 261653 B / gzip 76927 B；冷启动到可交互 269 ms。"
+    },
+    {
+      "id": "CH1-D01-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-D01-01-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "日期 9/1、任务「学业的起点」、硬币 0.0、钢镚 5 角；开新游戏即写入第一日日初快照。"
+    },
+    {
+      "id": "CH1-D01-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/shots/CH1-D01-03-chrome-1366x768-keyboard.png"
+      ],
+      "note": "18 个抉择、12 个主干节点全部可达，无软锁。"
+    },
+    {
+      "id": "CH1-D01-03",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「绷住」；「回怼→玩偶掉落→捡起来还他」分支代码存在但本轮未执行。"
+    },
+    {
+      "id": "CH1-D01-04",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「那本坏的怎么办」（原著）；另两项未执行。"
+    },
+    {
+      "id": "CH1-D01-05",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「方洛。」（高冷）；「多讲两句」未执行。"
+    },
+    {
+      "id": "CH1-D01-06",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "称呼粒度依赖 P0-1；实测在意度 +5/档、阈值 15/30/45/60、章内上限 2。"
+    },
+    {
+      "id": "CH1-D01-07",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "「靠一会儿」写入标记「鼻酸」；心声为灰色斜体小字（rgb(107,94,80)、italic、8px）。"
+    },
+    {
+      "id": "CH1-D01-08",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「吃完」；「偷倒」整段跳过未执行。"
+    },
+    {
+      "id": "CH1-D01-09",
+      "result": "SKIP",
+      "evidence": [
+        "qa/shots/CH1-D01-09-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "实测看纸条→获得「批发价」→「五角两根」扣 5 角；「五角一根」「不买」未执行。"
+    },
+    {
+      "id": "CH1-D01-10",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "T-05 未拍板；实测反击后张伟跑开、苏小晴仍在场并继续给糖/转移话题（与建议口径一致）。"
+    },
+    {
+      "id": "CH1-D01-11",
+      "result": "SKIP",
+      "evidence": [
+        "qa/shots/CH1-D01-11-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "实测给一根（晴 +5）＋转移话题（晴 +5）；「追问她妈」未执行。"
+    },
+    {
+      "id": "CH1-D01-12",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「写作业」（次日不罚站）；「背课文」「早点睡」未执行。"
+    },
+    {
+      "id": "CH1-D01-13",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "增补节拍全部触发并记录；「全部关掉重开逐字对比」未执行。"
+    },
+    {
+      "id": "CH1-D01-14",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "回看、快进、已读跳过均未实现（全仓检索 0 处）；仅自动打字与点按推进。"
+    },
+    {
+      "id": "CH1-D01-15",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt",
+        "qa/shots/CH1-I-02-chrome-1366x768-keyboard.png"
+      ],
+      "note": "隐藏文字后只剩目标文字，未实现目标闪烁与出口高亮（场景本无出口）。"
+    },
+    {
+      "id": "CH1-D02-01",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测第一日写作业→不罚站；「其实都会／先道歉」未逐一执行。"
+    },
+    {
+      "id": "CH1-D02-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/shots/CH1-D02-02-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「都答应」（双人契约）；只答应苏/拒绝未执行。"
+    },
+    {
+      "id": "CH1-D02-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "第二日补完数学首次打卡 +0.1、经验 +1，并显示「每日仅结算一次」小字。"
+    },
+    {
+      "id": "CH1-D02-04",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "「辅导手册次日起一致」依赖 P0-1 称呼口径；实测无重复奖励。"
+    },
+    {
+      "id": "CH1-D03-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "家→少年宫中庭切换正常，吉他班标记写入。"
+    },
+    {
+      "id": "CH1-D03-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「你的字真好看」；不夸与课程表/蝉壳回收台词未执行。"
+    },
+    {
+      "id": "CH1-D03-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-D03-03-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "时刻一全屏定格＋叮；得榛子巧克力；温书瑶 +5、硬币 +1。"
+    },
+    {
+      "id": "CH1-D03-04",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「弹」；「不弹」分支未执行。"
+    },
+    {
+      "id": "CH1-D04-01",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "实测硬币 1.2 时购买放大镜扣 1；硬币不足时购买未构造。"
+    },
+    {
+      "id": "CH1-D04-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/shots/CH1-D04-02-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "实测对楚涵雅使用：弹面板、消耗 1、关系 +5；无对象与苏/温未执行。"
+    },
+    {
+      "id": "CH1-D04-03",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「没空，练琴」；「国庆后去」未执行。"
+    },
+    {
+      "id": "CH1-D04-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "过场日打卡按 settled 只结算一次；同一日反复读档三次硬币不变（C-06）。"
+    },
+    {
+      "id": "CH1-D05-01",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「主动打赌」；认错/顶嘴未执行。"
+    },
+    {
+      "id": "CH1-D05-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "门铃→苏小晴抱练习册进家；三题逐一弹选项与反馈。"
+    },
+    {
+      "id": "CH1-D05-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "三题全引导且未让她走→准备度高（第五日状态 flags.准备度=高）。"
+    },
+    {
+      "id": "CH1-D05-04",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「递水」；训她/让她回去未执行。"
+    },
+    {
+      "id": "CH1-D05-05",
+      "result": "SKIP",
+      "evidence": [
+        "qa/shots/CH1-D05-05-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "实测契约成立时出现「劳动报酬」并 +5；沉默/笑她客气未执行。"
+    },
+    {
+      "id": "CH1-D05-06",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "「一辈子的好朋友」条件依赖 P0-1；实测准备度高、留饭、选「就这？」仍未触发（先例阶段 2 未达）。"
+    },
+    {
+      "id": "CH1-D05-07",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "第 5 日过场 +3 个上课日打卡 0.3、经验 +3，仅结算一次。"
+    },
+    {
+      "id": "CH1-D06-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "拒绝后妈妈下命令仍去球场；钢镚 +20 角，UI 显示 2 元，仅一次。"
+    },
+    {
+      "id": "CH1-D06-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测好球（晴 +5）；「没进」未执行。"
+    },
+    {
+      "id": "CH1-D06-03",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "篮球场无购买交互入口，无法构造钢镚不足买糖。"
+    },
+    {
+      "id": "CH1-D06-04",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "篮球场为线性演出，无法重进再投。"
+    },
+    {
+      "id": "CH1-D07-01",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「你今天头发好看」；接话/装没听见未执行。"
+    },
+    {
+      "id": "CH1-D07-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "读课文（run1）与打弹珠（runB）已测；和稀泥未测。"
+    },
+    {
+      "id": "CH1-D07-03",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「买草莓棒棒糖」；陪打弹珠/空手道歉/不理未执行。"
+    },
+    {
+      "id": "CH1-D07-04",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "弹珠时机点击与输赢写入已验；「神枪手弹珠」道具与必中判定未实现。"
+    },
+    {
+      "id": "CH1-D08-01",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「去图书馆」；在家写作业/背课文未执行。"
+    },
+    {
+      "id": "CH1-D08-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测反问；解释电脑书/坦白漫画未执行。"
+    },
+    {
+      "id": "CH1-D08-03",
+      "result": "SKIP",
+      "evidence": [
+        "qa/shots/CH1-D08-03-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测假设法（楚 +5）；引导/不感兴趣未执行。"
+    },
+    {
+      "id": "CH1-D08-04",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测「看心情」；「来」未执行。"
+    },
+    {
+      "id": "CH1-D09-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "问侯建→火眼金睛；考场内后门阴影实体提前出现（M-14 对照：无情报时不出现）。"
+    },
+    {
+      "id": "CH1-D09-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "只借数学（多种）与全借已测；拒绝、考前讲十分钟未测。"
+    },
+    {
+      "id": "CH1-D09-03",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测帮拿书包（楚 +5）；不帮未执行。"
+    },
+    {
+      "id": "CH1-D09-04",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "发呆 / 给苏讲单位换算 / 给张讲文具单词已测；「自己背课文」未测。"
+    },
+    {
+      "id": "CH1-D09-05",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/shots/CH1-D09-05-chrome-1366x768-keyboard.png"
+      ],
+      "note": "P0-3 未拍板；实测 295/293/292/291/290/288 与零分矩阵全部复现。"
+    },
+    {
+      "id": "CH1-D09-06",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测照实说；含糊其辞未执行。"
+    },
+    {
+      "id": "CH1-D09-07",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "仅实测背她去诊所；让爸爸送/劝她自己回去未执行。"
+    },
+    {
+      "id": "CH1-D09-08",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "巧克力选项仅在第九日路上出现（已观察到）；使用后消失未执行。"
+    },
+    {
+      "id": "CH1-D09-09",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-D09-09-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "请老李演一出→时刻二全屏定格＋叮，硬币 +2；回忆录入口未出现。"
+    },
+    {
+      "id": "CH1-D09-10",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "总分/名次/任务状态写入；零分与落后均有明确评语。"
+    },
+    {
+      "id": "CH1-D10-01",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04c 未拍板；实测 295 独占第一、293 并列、291 落后、零分通报四种放榜演出均可到达。"
+    },
+    {
+      "id": "CH1-D10-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-D10-02-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "达成 +5 硬币并弹「任务达成」；未达成弹「任务未达成」；重玩第十日不重复发放。"
+    },
+    {
+      "id": "CH1-D10-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-D10-03-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "三种月目标均可选，选择立即写入并在月结显示。"
+    },
+    {
+      "id": "CH1-D10-04",
+      "result": "FAIL",
+      "evidence": [
+        "qa/shots/CH1-S-01-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "换座只有台词与 flags.座位，场景、NPC 坐标完全不变（前后对比一致）。"
+    },
+    {
+      "id": "CH1-D10-05",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "分糖：钢镚 −50、晴/张各 +5；存起来：钢镚不变，两条尾声文本不同。"
+    },
+    {
+      "id": "CH1-D10-06",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-05-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "进入「第一章·学业的起点·完」结束卡，三个动作均可用。"
+    },
+    {
+      "id": "CH1-D10-07",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-07-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "结束卡后重开可恢复；「继续（待续）」进入施工中面板，不黑屏。"
+    },
+    {
+      "id": "CH1-B-01",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "G1 终局硬币 9.3，验收期望 9.6（±0.1）；差额全部来自 8 次晚间打卡 +0.8 与放大镜 −1。"
+    },
+    {
+      "id": "CH1-B-02",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "全流程无第二处购买入口，无法构造余额不足；已观察处未出现负数。"
+    },
+    {
+      "id": "CH1-B-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "同一日反复读档三次：硬币 0.8 不变，settled 仍为 5 项。"
+    },
+    {
+      "id": "CH1-B-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-B-04-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "每日辅导手册字段齐全且与 HUD 一致（逐日截图 d2–d10）。"
+    },
+    {
+      "id": "CH1-B-05",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/shots/CH1-D01-01-chrome-1366x768-keyboard.png"
+      ],
+      "note": "任务行显示「距月考 N 天」；达成/未达成与结算一致；第一章无回忆录入口。"
+    },
+    {
+      "id": "CH1-B-06",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "放大镜与棒棒糖边界已测；「记忆干脆面」道具不存在，默写只认「背课文」。"
+    },
+    {
+      "id": "CH1-B-07",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "键盘/鼠标/触屏三次第一日结果完全一致（硬币 0.1、钢镚 0、18 抉择、同组标记）。"
+    },
+    {
+      "id": "CH1-B-08",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-01-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "第一章内月目标不结算；任务达成面板只读展示，无属性加成。"
+    },
+    {
+      "id": "CH1-M-01",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04c 未拍板；实测 295、独占第一、「我说话算话」。"
+    },
+    {
+      "id": "CH1-M-02",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04c 未拍板；实测 293、并列第一、「算你走运」。"
+    },
+    {
+      "id": "CH1-M-03",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04c 未拍板；实测 292、落后、「一切行动听从楚班长指挥」。"
+    },
+    {
+      "id": "CH1-M-04",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04c 未拍板；实测 291、落后。"
+    },
+    {
+      "id": "CH1-M-05",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04c 未拍板；实测 290、落后。"
+    },
+    {
+      "id": "CH1-M-06",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04c 未拍板；实测 288、落后。"
+    },
+    {
+      "id": "CH1-M-07",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04b 未拍板；实测吞纸团演出出现，方洛卷面不扣分、总分 295。"
+    },
+    {
+      "id": "CH1-M-08",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "P0-3/T-04b 未拍板；实测数学 0 分、零分通报、任务未达成、无吞纸团演出。"
+    },
+    {
+      "id": "CH1-M-09",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "全借＋两次传纸条：数学 0、英语 0、零分通报，任务未达成。"
+    },
+    {
+      "id": "CH1-M-10",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "准备度高时求助内容确为「最后一题得数没底」，但数学场只有传纸条/挪卷子/不理，没有「口型比划」。"
+    },
+    {
+      "id": "CH1-M-11",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/shots/CH1-M-11-chrome-1366x768-keyboard.png"
+      ],
+      "note": "挪卷子=苏扣 10、方洛 295；不理且准备度高时方洛数学被改为 98（总分 293），与「方洛无事」冲突。"
+    },
+    {
+      "id": "CH1-M-12",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "拒绝借答案与考前突击未执行。"
+    },
+    {
+      "id": "CH1-M-13",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "突击张伟后他咬牙自己写、无「张伟英语=被抓」；未突击时被抓并打电话回家。"
+    },
+    {
+      "id": "CH1-M-14",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "有情报时考场多出「后门阴影」实体；无情报时不存在。"
+    },
+    {
+      "id": "CH1-M-15",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "达成 +5 仅一次；未达成显示「任务未达成」并带评语进月结。"
+    },
+    {
+      "id": "CH1-G-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt",
+        "qa/shots/CH1-D10-03-chrome-1366x768-keyboard.png"
+      ],
+      "note": "音乐神童之路/强健体魄/县城名人三项均可选，state.monthGoal 分别为 music/body/fame。"
+    },
+    {
+      "id": "CH1-G-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-01-chrome-1366x768-keyboard.png"
+      ],
+      "note": "月结「十月月目标」显示所选项目与目标值。"
+    },
+    {
+      "id": "CH1-G-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "选择前后硬币均为 9.3，无奖励、无属性变化、无完成提示。"
+    },
+    {
+      "id": "CH1-G-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "292/零分进入第十日仍可三选一（M-08 零分流程已执行）。"
+    },
+    {
+      "id": "CH1-G-05",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "重玩第十日改选另一项：旧值被覆盖，月结同步，无叠加。"
+    },
+    {
+      "id": "CH1-G-06",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-save.txt",
+        "qa/shots/CH1-E-07-chrome-1366x768-keyboard.png"
+      ],
+      "note": "月目标随结束快照持久化；重开继续后结束卡显示同一项。"
+    },
+    {
+      "id": "CH1-S-01",
+      "result": "FAIL",
+      "evidence": [
+        "qa/shots/CH1-S-01-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "换座后场景仍为 classroom，板书/NPC/玩家坐标与换座前逐项相同，无座位布局切换。"
+    },
+    {
+      "id": "CH1-S-02",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "同桌与前桌没有落到实体位置：温书瑶仍在 800,452，楚涵雅仍在 560,430。"
+    },
+    {
+      "id": "CH1-S-03",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "只观察到 stage=1 一档提醒（「他作业写得快，你别学他」）；三档未逐一构造。"
+    },
+    {
+      "id": "CH1-S-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-save.txt",
+        "qa/shots/CH1-C-04-chrome-1366x768-keyboard.png"
+      ],
+      "note": "flags.座位 随快照写入并恢复，回退不会回旧布局（本就没有布局切换）。"
+    },
+    {
+      "id": "CH1-S-05",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "换座后分糖与月结沿用同一场景，无跳回旧布局。"
+    },
+    {
+      "id": "CH1-S-06",
+      "result": "FAIL",
+      "evidence": [
+        "qa/shots/CH1-I-07-manual-chrome-390x844.png",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "390×844 下辅导手册盒高 232px（内容 398px），动作按钮须滚动才可见。"
+    },
+    {
+      "id": "CH1-E-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-01-chrome-1366x768-keyboard.png"
+      ],
+      "note": "第十日结束出现「九月月结」面板，不跳章、不黑屏。"
+    },
+    {
+      "id": "CH1-E-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-01-chrome-1366x768-keyboard.png"
+      ],
+      "note": "任务达成、总分/名次、月目标、硬币/钢镚、四人称呼、时刻 2/4、评语齐全。评语措辞有误：295 分时仍写「赢了那句『算你走运』」（该句属于 293 并列），记 P3。"
+    },
+    {
+      "id": "CH1-E-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "达成（295）与未达成（291/零分）评语与任务行状态不同，未达成不伪装。"
+    },
+    {
+      "id": "CH1-E-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-01-chrome-1366x768-keyboard.png"
+      ],
+      "note": "两次时刻后显示 2/4；第一章无回忆录入口。"
+    },
+    {
+      "id": "CH1-E-05",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-05-chrome-1366x768-keyboard.png"
+      ],
+      "note": "「继续（待续）」→施工中面板→回到标题；「回到第十日开头」回到第十日日初。"
+    },
+    {
+      "id": "CH1-E-06",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "结束卡与后续面板均可关闭（Esc/按钮），无死路。"
+    },
+    {
+      "id": "CH1-E-07",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-E-07-chrome-1366x768-keyboard.png"
+      ],
+      "note": "月结后重开：点「继续」直接恢复结束卡，数据一致。"
+    },
+    {
+      "id": "CH1-E-08",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-save.txt",
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "结束快照含任务/月目标/四称呼/物品/硬币/钢镚/时刻/标记，整份存档 13402 B。"
+    },
+    {
+      "id": "CH1-C-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-C-01-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "新游戏即写日 1 快照；重开出现「继续（第1日）」并回到日初（硬币 0、无标记）。"
+    },
+    {
+      "id": "CH1-C-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "第一日中途重开：回到日初，当日标记清空、硬币 0、钢镚 5 角。"
+    },
+    {
+      "id": "CH1-C-03",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "P0-2 未拍板；实测「继续（第5日）」回到第五日日初（硬币 0.8），前四日状态完整。"
+    },
+    {
+      "id": "CH1-C-04",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-save.txt",
+        "qa/shots/CH1-C-04-chrome-1366x768-keyboard.png"
+      ],
+      "note": "P0-2 未拍板；实测回退第五日后 days=1..5、end 删除、时刻只剩 moment1；meta 图鉴/判词/设置保留。"
+    },
+    {
+      "id": "CH1-C-05",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-save.txt",
+        "qa/shots/CH1-C-05-chrome-1366x768-keyboard.png"
+      ],
+      "note": "P0-2 未拍板；实测重玩第五日改选「认错」：赌约=不成立，硬币 0.9（未叠加）。"
+    },
+    {
+      "id": "CH1-C-06",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "P0-2 未拍板；实测连读三次：硬币 0.8、settled 5 项均不变。"
+    },
+    {
+      "id": "CH1-C-07",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/evidence/ch1-save.txt",
+        "qa/shots/CH1-E-07-chrome-1366x768-keyboard.png"
+      ],
+      "note": "P0-2 未拍板；实测重开恢复结束卡与续接字段。"
+    },
+    {
+      "id": "CH1-C-08",
+      "result": "BLOCKED",
+      "evidence": [
+        "qa/shots/CH1-C-08-chrome-1366x768-keyboard.png"
+      ],
+      "note": "P0-2 未拍板；实测清空站点数据后「继续」「回到某一天」均禁用，可开新游戏，无异常。"
+    },
+    {
+      "id": "CH1-C-09",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-save.txt"
+      ],
+      "note": "旧版 perfect_life.graybox.v1 未被识别，也无提示（S-08 未实现）；界面正常不白屏。"
+    },
+    {
+      "id": "CH1-I-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-I-01-chrome-1366x768-keyboard.png",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "四向走动被钳制在地面带（x 96–866、y 366–496）；脚点排序无闪烁。"
+    },
+    {
+      "id": "CH1-I-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/shots/CH1-I-02-chrome-1366x768-keyboard.png"
+      ],
+      "note": "交互距离外按 E 无推进、无 toast、目标不变。"
+    },
+    {
+      "id": "CH1-I-03",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "交互点有提示与目标文字；未实现出口（本作无场景出口）与出口高亮。"
+    },
+    {
+      "id": "CH1-I-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "常驻 UI 仅任务行、钱包、对话框 3 块（≤4）。"
+    },
+    {
+      "id": "CH1-I-05",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt",
+        "qa/shots/CH1-D09-05-chrome-1366x768-keyboard.png"
+      ],
+      "note": "心声灰色斜体小字（rgb(107,94,80)/italic/8px）；条件选项带来源标记（需「鼻酸」）。"
+    },
+    {
+      "id": "CH1-I-06",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt",
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "回看/快进/已读跳过未实现；触屏键帽隐藏已验（display:none）。"
+    },
+    {
+      "id": "CH1-I-07",
+      "result": "FAIL",
+      "evidence": [
+        "qa/shots/CH1-I-07-manual-chrome-1920x1080.png",
+        "qa/shots/CH1-I-07-manual-chrome-1366x768.png",
+        "qa/shots/CH1-I-07-manual-chrome-844x390.png",
+        "qa/shots/CH1-I-07-manual-chrome-390x844.png"
+      ],
+      "note": "四视口下辅导手册内容均超出一屏（按钮 hit=null，需滚动）；390×844 盒高仅 232px。"
+    },
+    {
+      "id": "CH1-I-08",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "空转时目标文字常驻（如「上讲台领书」「（可选）看看窗台」），走近有键帽提示。"
+    },
+    {
+      "id": "CH1-I-09",
+      "result": "SKIP",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt"
+      ],
+      "note": "线性演出无「同场景重进」路径，未能构造。"
+    },
+    {
+      "id": "CH1-I-10",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-main-flow.txt",
+        "qa/evidence/ch1-exam-matrix.txt"
+      ],
+      "note": "投篮、弹珠、传纸条均有开始/判定/结算；弹珠失败后可继续，无卡死。"
+    },
+    {
+      "id": "CH1-P-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "首包 raw 261653 B（255.5 KB）/ gzip 76927 B（75.1 KB），远低于 8 MB。"
+    },
+    {
+      "id": "CH1-P-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "桌面 Chrome 157 冷启动到可交互 269 ms（≤5 s）。"
+    },
+    {
+      "id": "CH1-P-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "4× CPU 降速下 rAF 59 fps（≥30）。"
+    },
+    {
+      "id": "CH1-P-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "10 日全程 + 9 次重玩：未捕获异常 0、console.error 0；未做长时内存曲线。"
+    },
+    {
+      "id": "CH1-P-05",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "音频文件 0 个；仅 WebAudio 合成音，未出现自动播放拦截报错。"
+    },
+    {
+      "id": "CH1-P-06",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-inputs-viewports.txt"
+      ],
+      "note": "无布局跳动导致误触；标题页即时可见，未单独做加载条。"
+    },
+    {
+      "id": "CH1-X-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "全量文本检索品牌/动画/歌曲名 0 命中。"
+    },
+    {
+      "id": "CH1-X-02",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "无脏话与身体/气味/肤色评价（「操」均为操场、「胸」均为胸像）。"
+    },
+    {
+      "id": "CH1-X-03",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "受伤仅「摔了一跤」，无血。"
+    },
+    {
+      "id": "CH1-X-04",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "只提《秋天的雨》书名与「一首很慢的老歌」，无歌词。"
+    },
+    {
+      "id": "CH1-X-05",
+      "result": "FAIL",
+      "evidence": [
+        "qa/evidence/ch1-perf-compliance.txt"
+      ],
+      "note": "标题页与全仓均无非商业同人声明。"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "CH1-D01-06",
+      "dependsOn": "P0-1",
+      "reason": "称呼粒度依赖 P0-1；实测在意度 +5/档、阈值 15/30/45/60、章内上限 2。"
+    },
+    {
+      "id": "CH1-D01-10",
+      "dependsOn": "T-05",
+      "reason": "T-05 未拍板；实测反击后张伟跑开、苏小晴仍在场并继续给糖/转移话题（与建议口径一致）。"
+    },
+    {
+      "id": "CH1-D02-04",
+      "dependsOn": "P0-1",
+      "reason": "「辅导手册次日起一致」依赖 P0-1 称呼口径；实测无重复奖励。"
+    },
+    {
+      "id": "CH1-D05-06",
+      "dependsOn": "P0-1",
+      "reason": "「一辈子的好朋友」条件依赖 P0-1；实测准备度高、留饭、选「就这？」仍未触发（先例阶段 2 未达）。"
+    },
+    {
+      "id": "CH1-D09-05",
+      "dependsOn": "P0-3",
+      "reason": "P0-3 未拍板；实测 295/293/292/291/290/288 与零分矩阵全部复现。"
+    },
+    {
+      "id": "CH1-D10-01",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04c 未拍板；实测 295 独占第一、293 并列、291 落后、零分通报四种放榜演出均可到达。"
+    },
+    {
+      "id": "CH1-M-01",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04c 未拍板；实测 295、独占第一、「我说话算话」。"
+    },
+    {
+      "id": "CH1-M-02",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04c 未拍板；实测 293、并列第一、「算你走运」。"
+    },
+    {
+      "id": "CH1-M-03",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04c 未拍板；实测 292、落后、「一切行动听从楚班长指挥」。"
+    },
+    {
+      "id": "CH1-M-04",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04c 未拍板；实测 291、落后。"
+    },
+    {
+      "id": "CH1-M-05",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04c 未拍板；实测 290、落后。"
+    },
+    {
+      "id": "CH1-M-06",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04c 未拍板；实测 288、落后。"
+    },
+    {
+      "id": "CH1-M-07",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04b 未拍板；实测吞纸团演出出现，方洛卷面不扣分、总分 295。"
+    },
+    {
+      "id": "CH1-M-08",
+      "dependsOn": "P0-3",
+      "reason": "P0-3/T-04b 未拍板；实测数学 0 分、零分通报、任务未达成、无吞纸团演出。"
+    },
+    {
+      "id": "CH1-C-03",
+      "dependsOn": "P0-2",
+      "reason": "P0-2 未拍板；实测「继续（第5日）」回到第五日日初（硬币 0.8），前四日状态完整。"
+    },
+    {
+      "id": "CH1-C-04",
+      "dependsOn": "P0-2",
+      "reason": "P0-2 未拍板；实测回退第五日后 days=1..5、end 删除、时刻只剩 moment1；meta 图鉴/判词/设置保留。"
+    },
+    {
+      "id": "CH1-C-05",
+      "dependsOn": "P0-2",
+      "reason": "P0-2 未拍板；实测重玩第五日改选「认错」：赌约=不成立，硬币 0.9（未叠加）。"
+    },
+    {
+      "id": "CH1-C-06",
+      "dependsOn": "P0-2",
+      "reason": "P0-2 未拍板；实测连读三次：硬币 0.8、settled 5 项均不变。"
+    },
+    {
+      "id": "CH1-C-07",
+      "dependsOn": "P0-2",
+      "reason": "P0-2 未拍板；实测重开恢复结束卡与续接字段。"
+    },
+    {
+      "id": "CH1-C-08",
+      "dependsOn": "P0-2",
+      "reason": "P0-2 未拍板；实测清空站点数据后「继续」「回到某一天」均禁用，可开新游戏，无异常。"
+    }
+  ],
+  "defects": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 8,
+    "P3": 1
+  }
+}
