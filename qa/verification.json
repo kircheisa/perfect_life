@@ -5,7 +5,7 @@
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
   "note": "P0-1～P0-4 仍未拍板，20 项继续 BLOCKED；本轮已修复 15 项 FAIL（场景底图接入、换座布局、M-11 295 路线、硬币 9.6、回看/快进/已读跳过、口型比划、辅导手册四视口、篮球场购买、干脆面与神枪手弹珠、出口高亮、同人声明、295 月结评语）。验收对象为 build/app；Chrome 157 headless；四视口 1920×1080／1366×768／844×390／390×844。截图见 qa/shots，复验记录见 qa/evidence/ch1-fixes.txt。",
   "build": {
-    "commit": "d604f98",
+    "commit": "0b3cf8f",
     "path": "build/app/",
     "bundleBytes": 472724,
     "byteBasis": "raw"
