@@ -957,6 +957,17 @@ body.touch #hintkey { display: none; }
   border: calc(1 * var(--u)) solid rgba(255, 248, 236, .28);
 }
 
+.title-migrate {
+  margin: calc(5 * var(--u)) auto 0;
+  max-width: calc(270 * var(--u));
+  padding: calc(3 * var(--u));
+  font-size: calc(6 * var(--u));
+  line-height: 1.75;
+  color: #fff3c4;
+  background: rgba(58, 44, 18, .72);
+  border: calc(1 * var(--u)) solid rgba(255, 214, 120, .55);
+}
+
 @media (pointer: coarse) {
   .choice { padding: calc(3 * var(--u)) calc(4 * var(--u)); }
   .ico { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }

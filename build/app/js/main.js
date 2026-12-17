@@ -7,6 +7,11 @@
 var Game = (function () {
   var RUN_KEY = 'perfect_life.graybox.v2';
   var META_KEY = 'perfect_life.graybox.meta.v2';
+  /* 旧版单档：v1 只存一份第一日日初状态，没有 v、没有按日快照（P0-2 冲突事实） */
+  var LEGACY_KEY = 'perfect_life.graybox.v1';
+  var LEGACY_META_KEY = 'perfect_life.graybox.meta.v1';
+  var MIGRATED_KEY = 'perfect_life.graybox.migrated';
+  var lastMigration = null;
 
   var titleEl = document.getElementById('title');
   var btnStart = document.getElementById('btn-start');
@@ -86,6 +91,100 @@ var Game = (function () {
       } catch (e) { /* ignore */ }
     }
   };
+
+  /* ---------------- v1 旧存档迁移（CH1-C-09／S-08） ----------------
+
+     v1 只有单键、单份日初状态，没有 schemaVersion，也没有按日快照。
+     迁移口径：识别旧版本 → 以当前默认状态补齐缺失字段 → 包成 v4 的
+     run.days[day] 快照并抬到 schemaVersion 4；旧键原样保留作备份，
+     另写一条迁移标记，避免用户「开始新游戏」后旧档复活。 */
+
+  function fillDefaults(base, saved) {
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+      return JSON.parse(JSON.stringify(base));
+    }
+    var out = {};
+    Object.keys(base).forEach(function (k) {
+      var b = base[k];
+      var v = saved[k];
+      if (v === undefined || v === null) {
+        out[k] = JSON.parse(JSON.stringify(b));
+      } else if (b && typeof b === 'object' && !Array.isArray(b) &&
+                 v && typeof v === 'object' && !Array.isArray(v)) {
+        out[k] = fillDefaults(b, v);
+      } else {
+        out[k] = v;
+      }
+    });
+    Object.keys(saved).forEach(function (k) { if (!(k in out)) out[k] = saved[k]; });
+    return out;
+  }
+
+  function migrateLegacySave() {
+    try {
+      if (localStorage.getItem(RUN_KEY) || localStorage.getItem(MIGRATED_KEY)) return null;
+      var raw = localStorage.getItem(LEGACY_KEY);
+      if (!raw) return null;
+
+      var old = JSON.parse(raw);
+      if (!old || typeof old !== 'object' || Array.isArray(old)) return null;
+      var snap = old.state || old.s || old.snapshot || old;
+      var day = parseInt(old.day || old.latestDay || old.latest || snap.day || 1, 10);
+      if (!isFinite(day)) day = 1;
+      day = Math.max(1, Math.min(31, day));
+
+      var merged = fillDefaults(State.snapshot(), snap);
+      merged.day = day;
+      merged.chapter = day <= 10 ? 1 : (day <= 18 ? 2 : (day <= 27 ? 3 : 4));
+      var def = dayDef(day);
+      if (def) {
+        if (!snap.date) merged.date = def.date;
+        if (!snap.weekday) merged.weekday = def.week;
+      }
+      merged.changes = [];
+      merged.todayCheckin = false;
+
+      var run = { v: 4, latest: day, days: {} };
+      run.days[String(day)] = merged;
+      Save.writeRun(run);
+
+      /* meta 层：v1 若带 meta 键就搬 moments／verdicts／settings，否则用默认 */
+      var meta = Save.readMeta();
+      meta.moments = meta.moments || {};
+      meta.verdicts = meta.verdicts || {};
+      try {
+        var oldMeta = JSON.parse(localStorage.getItem(LEGACY_META_KEY) || 'null');
+        if (oldMeta && typeof oldMeta === 'object') {
+          ['moments', 'verdicts'].forEach(function (k) {
+            var src = oldMeta[k];
+            if (!src || typeof src !== 'object') return;
+            Object.keys(src).forEach(function (key) { if (!meta[k][key]) meta[k][key] = src[key]; });
+          });
+          if (oldMeta.settings && typeof oldMeta.settings === 'object' && !meta.settings) {
+            meta.settings = oldMeta.settings;
+          }
+        }
+      } catch (e) { /* 旧 meta 坏了就只搬 run 层 */ }
+      meta.schemaVersion = 4;
+      meta.migratedFrom = 'v1';
+      meta.migratedDay = day;
+      Save.writeMeta(meta);
+
+      localStorage.setItem(MIGRATED_KEY, JSON.stringify({ from: 'v1', day: day, at: Date.now() }));
+      lastMigration = { from: 'v1', day: day };
+      return lastMigration;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function showMigrationNotice(m) {
+    var note = document.getElementById('title-migrate');
+    if (!note || !m) return;
+    note.textContent = '已识别旧版存档（v1 · 第 ' + m.day + ' 日）：已按 schemaVersion 4 补齐缺失字段；' +
+      '点「继续」接着玩，点「开始新游戏」从第一日重开。旧档保留作备份。';
+    note.classList.remove('hidden');
+  }
 
   function saveMeta() {
     var meta = Save.readMeta();
@@ -363,8 +462,10 @@ var Game = (function () {
   })();
 
   if (window.GameAudio) GameAudio.init();
+  var migrated = migrateLegacySave();
   UI.sync();
   refreshContinue();
+  showMigrationNotice(migrated);
 
   return {
     saveMeta: saveMeta,
@@ -372,6 +473,7 @@ var Game = (function () {
     saveDay: function (d) { Save.writeDay(d, State.snapshot()); },
     backToTitle: showTitle,
     startAt: startAt,
+    migration: function () { return lastMigration; },
     save: Save
   };
 })();
