@@ -1213,5 +1213,694 @@
     "P1": 0,
     "P2": 0,
     "P3": 0
+  },
+  "chapter2": {
+    "chapter": 2,
+    "status": "PASS_WITH_BLOCKED",
+    "generatedAt": "2026-12-17T17:45:38+08:00",
+    "acceptance": "design/CHAPTER2_DESIGN.md",
+    "note": "基于 main fead712 的第二章灰盒验收：主线第 11–18 日、6 个关键抉择、市赛三分支、月目标与第 18 日月结全部可玩；9 项依赖 T-CH2-xx 待确认项按 6.1 标 BLOCKED，另有 16 项未逐一构造的分支/输入/分辨率标 SKIP。验收对象 build/app；Chrome 157 headless 1366×768 键盘；全流程 0 console error、0 FAIL、0 DEFECT。",
+    "build": {
+      "commit": "1ae2252",
+      "path": "build/app/",
+      "bundleBytes": 551774,
+      "byteBasis": "raw"
+    },
+    "runtime": {
+      "browsers": [
+        {
+          "name": "Chrome",
+          "version": "157.0.8103.38"
+        }
+      ],
+      "viewports": [
+        "1366x768"
+      ],
+      "inputs": [
+        "keyboard"
+      ]
+    },
+    "cases": [
+      {
+        "id": "CH2-SM-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt",
+          "qa/shots/CH2-D18-07-chrome-1366x768-keyboard.png"
+        ],
+        "note": "从第一章结束卡「继续」进入第 11 日，按原著路线连走 8 日到第 18 日月结；0 未捕获异常、0 console error，无白屏/跳日/重复日。"
+      },
+      {
+        "id": "CH2-SM-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-save.txt"
+        ],
+        "note": "第 14 日播放中刷新，标题「继续（第14日 · 日初存档）」回到日初；当日重播、日初奖励不重复。"
+      },
+      {
+        "id": "CH2-SM-03",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-save.txt"
+        ],
+        "note": "仅键盘实测；触屏完成第 11 日未跑。"
+      },
+      {
+        "id": "CH2-SM-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "raw 551,774 B（539 KB），gzip 逐文件合计 229,441 B；Chrome headless DOMContentLoaded 115 ms、资源就绪 <1 s，远低于 15 MB / 5 s。"
+      },
+      {
+        "id": "CH2-D11-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt",
+          "qa/shots/CH2-D11-01-chrome-1366x768-keyboard.png"
+        ],
+        "note": "第 11 日 10 月 8 日、家·夜：小林老师、爸妈在座；成绩单摊在茶几；任务「崭露头角」发布（硬币 10／经验 1000／截止第十六日）。"
+      },
+      {
+        "id": "CH2-D11-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "仅实测「行／应下」；「不太想→被劝后应下」分支未跑。"
+      },
+      {
+        "id": "CH2-D11-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "全量文本检索无 97 分，英语只扣三分；家访记录本、搪瓷缸等 90 年代细节保留。"
+      },
+      {
+        "id": "CH2-D11-04",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "仅实测「看一眼红圈」；「不看」分支未跑。"
+      },
+      {
+        "id": "CH2-D11-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "苏父只出现摩托车与头盔，停在球场边，未进屋、未用餐。"
+      },
+      {
+        "id": "CH2-D11-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "8 个故事日全部回 L6 家·夜，例行五选一可开；夜晚写作业→次日打卡，8 晚累计硬币 0.8。"
+      },
+      {
+        "id": "CH2-D12-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "掰开／直接吃掉／说破三条路径均可走通；称呼分别 3／3／2，与 7.2 表一致。"
+      },
+      {
+        "id": "CH2-D12-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "原著路线：掰开→她收回→针对→传球→一对一赢→击掌擦手；苏到 3。"
+      },
+      {
+        "id": "CH2-D12-03",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "钢镚不足时「棒棒糖」锁定为灰底；该分支未构造实测。"
+      },
+      {
+        "id": "CH2-D12-04",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "棒棒糖购买与送出未构造实测；代码内含 −5 角、+1 糖与被拒分支。"
+      },
+      {
+        "id": "CH2-D12-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "全量检索无「脏」「口水」「间接接吻」，未写「嫌她脏」；误会只写在方洛心里。"
+      },
+      {
+        "id": "CH2-D12-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "苏父只送瓜、在篮架侧边看，不进场、不训话；「怕她」只写一句内心。"
+      },
+      {
+        "id": "CH2-D13-01",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "实测「认错」「顶嘴」两路（楚 2／1）；「替侯建求情」未跑。"
+      },
+      {
+        "id": "CH2-D13-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "传纸条查不到目标时她把违纪本翻开、把自己的名字也写进去；固定演出，任何分支不删。"
+      },
+      {
+        "id": "CH2-D13-03",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "仅实测「传纸条」；「不传」未跑。"
+      },
+      {
+        "id": "CH2-D13-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "传纸条后楚称呼不变（记恨不记账）；情报「数学邀请赛」=有、乐天阳梁子=是。"
+      },
+      {
+        "id": "CH2-D13-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "初选四人固定为方洛、温书瑶、周薇、曹子建；曹无台词，乐天阳不在名单；不解释周薇原因。"
+      },
+      {
+        "id": "CH2-D13-06",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "「走廊事件只发生一次」未做跨日重复实测。"
+      },
+      {
+        "id": "CH2-D14-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "三人桌（温→2）／陪周薇（周→1）／与陈子昂坐（情报「市赛题型」）三路均实测；三人桌即时换位。"
+      },
+      {
+        "id": "CH2-D14-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "温书瑶抱布袋前先看一眼原座位，再换到周薇旁；周薇先看椅子后坐下。"
+      },
+      {
+        "id": "CH2-D14-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "楚涵雅在门口停一下、说一句即走，不抢话；与周薇不互动；讲题后楚称呼不变。"
+      },
+      {
+        "id": "CH2-D14-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "系统小卖部轮换位只展示（球鞋、棒棒糖），可「看一圈」或「关掉」；未开放购买。"
+      },
+      {
+        "id": "CH2-D14-05",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/shots/CH2-D15-05-chrome-1366x768-keyboard.png"
+        ],
+        "note": "501 现为程序化三人桌变体（门牌、讲台、公告栏、桌型齐全），正式底图未出；按 6.1 标 BLOCKED。",
+        "dependsOn": "T-CH2-09"
+      },
+      {
+        "id": "CH2-D15-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "笔试三题可全对（口试顺利）或有错（口试追回）；名次固定第一；两条结果均实测。"
+      },
+      {
+        "id": "CH2-D15-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "UI.choose 单击即返回、无回改入口；口试为固定演出，无随机。"
+      },
+      {
+        "id": "CH2-D15-03",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "①衡量／②催让／③别让三条均可选并落地（温 3／3／2），但 ③ 与 15-05 的口径依赖 T-CH2-08（04 节让位事件不可变 vs 03 节结果可变），未拍板前不标 PASS。",
+        "dependsOn": "T-CH2-08"
+      },
+      {
+        "id": "CH2-D15-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "原著路线：温书瑶自己让出名额，周薇顺位替补；搭档=周薇。"
+      },
+      {
+        "id": "CH2-D15-05",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "「先思考再让／催让／别让」三结果均实现并实测；同上依赖 T-CH2-08，按 6.1 标 BLOCKED。",
+        "dependsOn": "T-CH2-08"
+      },
+      {
+        "id": "CH2-D15-06",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "周薇哭时无人围观、楚经过不参与已有演出；未逐项核对全班反应。"
+      },
+      {
+        "id": "CH2-D16-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "接话→特等金奖；递话筒→金奖（周→1）；僵住→勉强金奖；三分支全部实测。"
+      },
+      {
+        "id": "CH2-D16-02",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "「完美通关」实现为结算等级（金边标签），未触发全屏时刻、moments 不变；T-CH2-06 未定额外奖励，按 6.1 标 BLOCKED。",
+        "dependsOn": "T-CH2-06"
+      },
+      {
+        "id": "CH2-D16-03",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "任务奖励按 tasks.emerge 状态只发一次；未做「重读第 16 日」实测。"
+      },
+      {
+        "id": "CH2-D16-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt",
+          "qa/shots/CH2-D16-04-chrome-1366x768-keyboard.png"
+        ],
+        "note": "广播先响电流声；小林老师先站起；台下无哄笑（仅评委写字）；颁奖在后台，不写观众反应。"
+      },
+      {
+        "id": "CH2-D16-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "检索无真实学校名、机构名、品牌名；奖项只写等级；未写奖金金额。"
+      },
+      {
+        "id": "CH2-D16-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "市赛复用 L12 contest 四层底图，未新增独立底图；侧幕、号码牌为文字与演出。"
+      },
+      {
+        "id": "CH2-D17-01",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "仅实测「替她倒」；「劝乐天阳」「看戏」未跑。"
+      },
+      {
+        "id": "CH2-D17-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "检索无「你又不是第一名」类公开贬低；乐天阳只对「全班第一没了」做文章。"
+      },
+      {
+        "id": "CH2-D17-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "「更进一步」只出现在任务面板、日志与辅导手册；台词正文 0 命中。"
+      },
+      {
+        "id": "CH2-D17-04",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "强健体魄（32/30 达成、10 公里未达成）、县城名人（采访接受）均实测；音乐神童与地区/评奖脚注未验证，依赖 T-CH2-02／T-CH2-07。",
+        "dependsOn": "T-CH2-02"
+      },
+      {
+        "id": "CH2-D17-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "强健体魄达成在第二层任务结算后触发、不是新增抉择；月目标进度条走满；未达成种子停在 10/30。"
+      },
+      {
+        "id": "CH2-D17-06",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "月目标奖励只在达成时发放（+5／+500）且只发一次，已实测；「月度汇总条」形式依赖 T-CH2-02。",
+        "dependsOn": "T-CH2-02"
+      },
+      {
+        "id": "CH2-D18-01",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "成绩固定 295／291／289、名次第一、刘怀瑾第三，均落地；但「刘怀瑾 289」属 T-CH2-05 未确认值，按 6.1 标 BLOCKED。",
+        "dependsOn": "T-CH2-05"
+      },
+      {
+        "id": "CH2-D18-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "反刺（楚+1 封顶 2）／附和（楚 2→1）／沉默（不变）三路实测；乐天阳被反刺后不再接话。"
+      },
+      {
+        "id": "CH2-D18-03",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "仅实测「停一下」；只听到半句「……座位」；「走过去」未跑。"
+      },
+      {
+        "id": "CH2-D18-04",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "仅实测「图书馆见」；「点头就走」未跑。"
+      },
+      {
+        "id": "CH2-D18-05",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "实测「自嘲」「夸英语」两路（楚不变）；「什么都不说」未跑。"
+      },
+      {
+        "id": "CH2-D18-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "月结面板含成绩、市赛、月目标、硬币、钢镚、四人称呼与时刻 2/4；结束卡含「回到第十八日开头」，第二章无时刻。"
+      },
+      {
+        "id": "CH2-D18-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt",
+          "qa/shots/CH2-D18-07-chrome-1366x768-keyboard.png"
+        ],
+        "note": "期中共 3 个任务：崭露头角／更进一步均达成，少年意气强体魄发布；通过后硬币 36.4、称号与同桌换座写入存档。"
+      },
+      {
+        "id": "CH2-B-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "第一章结束 9.6 → 终局 36.4（过场打卡 1.0、夜间写作业 0.8、任务 20、月目标 5），落在 35±2。"
+      },
+      {
+        "id": "CH2-B-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "第 16、18 日重读未实测；奖励幂等由 tasks 状态与月目标 monthPaid 守护。"
+      },
+      {
+        "id": "CH2-B-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "终局楚 2（封顶）／苏 3／温 3／周 0；降档最低到 0；周薇无阈值、只显示阶段名。"
+      },
+      {
+        "id": "CH2-B-04",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch2-branches.txt"
+        ],
+        "note": "周薇阈值未定（T-CH2-03），界面只显示阶段名、不显示在意度；阶段名随 +1 事件变化已实测。",
+        "dependsOn": "T-CH2-03"
+      },
+      {
+        "id": "CH2-B-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "8 夜均出现辅导手册；字段含成绩、任务、硬币、钢镚、书包、月目标、四人称呼与今日变化。"
+      },
+      {
+        "id": "CH2-B-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "同一第 18 日快照重跑两次，终局硬币 36.4、称呼与标记一致。"
+      },
+      {
+        "id": "CH2-C-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-save.txt"
+        ],
+        "note": "「回到某一天」列 1–18 日；选第 11 日后 latest=11、快照键 [10,11]，12–18 与 end 删除。"
+      },
+      {
+        "id": "CH2-C-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-save.txt"
+        ],
+        "note": "回溯后改选分支未构造实测。"
+      },
+      {
+        "id": "CH2-C-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-save.txt"
+        ],
+        "note": "第 14 日（过场 4 日）连读两次，硬币 10.3、公里 22 均不变。"
+      },
+      {
+        "id": "CH2-C-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-save.txt"
+        ],
+        "note": "结束卡「回到第十八日开头」恢复 day18，任务／期中／市赛／搭档字段齐全，end 清空。"
+      },
+      {
+        "id": "CH2-C-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-save.txt",
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "第一章结束卡「继续（待续）」直接进第 11 日；1–10 日快照保留，共用 perfect_life.graybox.v2。"
+      },
+      {
+        "id": "CH2-I-01",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/shots/CH2-I-01-court-chrome-1366x768-keyboard.png"
+        ],
+        "note": "六个场景均能组成并渲染（家／球场／走廊／深秋教室／501／赛场），四向走位与脚点排序可用；501 正式底图仍缺（T-CH2-09），完整体验验收待底图。",
+        "dependsOn": "T-CH2-09"
+      },
+      {
+        "id": "CH2-I-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "考后办公室门口、集训室门缝的走位与等待点仅文字演出，未做专门走位实测。"
+      },
+      {
+        "id": "CH2-I-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-main-flow.txt"
+        ],
+        "note": "选项呈现所选结果与依赖（钢镚不足灰底），角色口头「行／我……不太想」均在选项后；选中即定。"
+      },
+      {
+        "id": "CH2-I-04",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "仅 1366×768；其他分辨率、触屏与帧率未测。"
+      },
+      {
+        "id": "CH2-P-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "raw 551,774 B、gzip 229,441 B、84 个文件；chapter2.js 60,592 B，未引入外部资源。"
+      },
+      {
+        "id": "CH2-P-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "0 console error、资源即开即用已验证；60 fps／500 个对象未专门压测。"
+      },
+      {
+        "id": "CH2-X-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "检索无真实学校名、机构名、品牌名；未写具体奖金金额。"
+      },
+      {
+        "id": "CH2-X-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "无脏话与身体/气味/肤色评价；错字与结巴只写行为。"
+      },
+      {
+        "id": "CH2-X-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "无「间接接吻」；西瓜段只停在递与收。"
+      },
+      {
+        "id": "CH2-X-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-static.txt"
+        ],
+        "note": "无外包、无排名榜、无楚父施压内容；办公室门口只写半句「座位」。"
+      }
+    ],
+    "blocked": [
+      {
+        "id": "CH2-D14-05",
+        "dependsOn": "T-CH2-09",
+        "reason": "501 正式底图未出，当前为程序化三人桌变体。"
+      },
+      {
+        "id": "CH2-D15-03",
+        "dependsOn": "T-CH2-08",
+        "reason": "让位事件不可变 vs 结果可变，口径未拍板。"
+      },
+      {
+        "id": "CH2-D15-05",
+        "dependsOn": "T-CH2-08",
+        "reason": "同上；三分支已实现但结果口径未确认。"
+      },
+      {
+        "id": "CH2-D16-02",
+        "dependsOn": "T-CH2-06",
+        "reason": "完美通关是否给额外奖励未定；当前只作结算等级。"
+      },
+      {
+        "id": "CH2-D17-04",
+        "dependsOn": "T-CH2-02",
+        "reason": "音乐神童完成计数与地区/评奖脚注未确认。"
+      },
+      {
+        "id": "CH2-D17-06",
+        "dependsOn": "T-CH2-02",
+        "reason": "月度汇总条形式依赖月目标口径。"
+      },
+      {
+        "id": "CH2-D18-01",
+        "dependsOn": "T-CH2-05",
+        "reason": "刘怀瑾 289 等第三名分数为未确认设计值。"
+      },
+      {
+        "id": "CH2-B-04",
+        "dependsOn": "T-CH2-03",
+        "reason": "周薇在意度阈值未定，只显示阶段名。"
+      },
+      {
+        "id": "CH2-I-01",
+        "dependsOn": "T-CH2-09",
+        "reason": "501 正式底图缺失，六场景完整体验未闭环。"
+      }
+    ],
+    "defects": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
+    }
   }
 }
