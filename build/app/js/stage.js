@@ -710,6 +710,8 @@ var Stage = (function () {
     if (!def) return;
     world.sceneId = sceneId;
     world.variant = opts.variant || def.artVariant || 'day';
+    /* 第四章冬季五屏：冬装行走与冬季底图一起切换；其余章回落到常规行走 */
+    if (window.SceneAssets && SceneAssets.setWinter) SceneAssets.setWinter(!!def.winter);
     /* 第一章新增场景复用现有三张底图（def.art），不改四层结构 */
     art = SceneArt.build(def.art || sceneId, world.variant, !!def.winter);
     props = {};

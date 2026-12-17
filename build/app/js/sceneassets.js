@@ -36,7 +36,9 @@ var SceneAssets = (function () {
     fangluo: 'assets/ch2/char-fangluo-walk6-idle4.png',
     /* 第三章：5 人 × 4 表情胸像图集与 19 格道具图集（ART_DIRECTION 20.4） */
     bust3: 'assets/ch3/char-ch3-busts-64x64-sheet.png',
-    prop3: 'assets/ch3/prop-ch3-sheet.png'
+    prop3: 'assets/ch3/prop-ch3-sheet.png',
+    /* 第四章：18 格道具与贴件图集（ART_DIRECTION 21.4，5 列 × 4 行 96×48 等格） */
+    prop4: 'assets/ch4/prop-ch4-sheet.png'
   };
   /* 19.1／19.5：16 名角色各一张 320×192（四向 × 6 走 + 4 待机），按游戏 key 索引。
      19.6 修正版已覆盖 11 张旧图的左向列；baba／mama／wang／laodaye／classmate 为 19.5 新增。 */
@@ -72,8 +74,20 @@ var SceneAssets = (function () {
      正式冬季四层图一旦落到 assets/scenes/scene-<prefix>-winter-layer-*.png，
      这里自动改用出图版本，坐标与交互点不动（资产替换点）。 */
   var WINTER = { home: 1, palace: 1, 'classroom-autumn': 1, playground: 1, corridor: 1 };
+  /* 第四章冬装（ART_DIRECTION 21.3）：6 套四向 6 走 + 4 待机；出图 key 与游戏 key
+     的差异只有苏小晴 suqing→suxiaoqing。切换由场景 winter 标记驱动，见 setWinter()。 */
+  var WINTER_CHAR = {
+    fangluo: 'assets/ch4/char-fangluo-winter-walk6-idle4-320x192.png',
+    chuhanya: 'assets/ch4/char-chuhanya-winter-walk6-idle4-320x192.png',
+    suxiaoqing: 'assets/ch4/char-suqing-winter-walk6-idle4-320x192.png',
+    wenshuyao: 'assets/ch4/char-wenshuyao-winter-walk6-idle4-320x192.png',
+    zhangwei: 'assets/ch4/char-zhangwei-winter-walk6-idle4-320x192.png',
+    xiaolin: 'assets/ch4/char-xiaolin-winter-walk6-idle4-320x192.png'
+  };
+  var winterMode = false;
   var imgs = {};
   var winterImgs = {};
+  var winterChars = {};
   var sheets = {};
   var chars = {};
   var pending = 0;
@@ -152,6 +166,20 @@ var SceneAssets = (function () {
         if (pending === 0) resolveReady();
       };
       img.src = CHAR[key];
+    });
+    Object.keys(WINTER_CHAR).forEach(function (key) {
+      var img = new Image();
+      pending++;
+      img.onload = function () {
+        winterChars[key] = img;
+        pending--;
+        if (pending === 0) resolveReady();
+      };
+      img.onerror = function () {
+        pending--;
+        if (pending === 0) resolveReady();
+      };
+      img.src = WINTER_CHAR[key];
     });
     if (pending === 0) resolveReady();
   }
@@ -364,7 +392,14 @@ var SceneAssets = (function () {
     prefixFor: prefixFor,
     build: build,
     sheet: function (key) { return sheets[key] || null; },
-    char: function (key) { return chars[key] || null; },
+    char: function (key) {
+      if (winterMode && winterChars[key]) return winterChars[key];
+      return chars[key] || null;
+    },
+    setWinter: function (on) { winterMode = !!on; },
+    winterMode: function () { return winterMode; },
+    /* 验收用：该前缀的四层冬季图是否全部就位（任一 404 即回落到程序化派生） */
+    winterAsset: function (prefix) { return hasWinterAsset(prefix); },
     whenReady: function () { return readyPromise; }
   };
 })();

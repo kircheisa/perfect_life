@@ -5,8 +5,9 @@
    台词按 design/CHARACTERS.md 的口吻与红线写，规则只认 design/GAME_DESIGN.md。
    22 个主干节点（D28-01～D31-03）、17 条增补节拍（D28-A01～D31-A04）、
    糖果瓶三选一、期末赌约兑现、一月月结（无月目标行）、第一部结算卡与六条判词。
-   本章不发新任务、不设十二月与一月月目标；冬季变体与新增道具为程序化占位，
-   正式资产落到 assets/scenes/scene-<prefix>-winter-layer-*.png 即自动顶替。 */
+   本章不发新任务、不设十二月与一月月目标；冬季五屏、6 套冬装与 18 格道具
+   已接 ART_DIRECTION 21 的正式资产（assets/scenes/scene-<prefix>-winter-layer-*.png、
+   assets/ch4/），任一层 404 时回落到程序化派生。 */
 
 var Chapter4 = (function () {
 
@@ -984,7 +985,7 @@ var Chapter4 = (function () {
         body:
           '<p class="panel-note">第 28–31 日已接入：结课考与德艺双馨补结算、投稿、彩色铅笔与不记名、回忆录与糖果瓶、烤红薯与手套、限时抄写、雪仗、期末最后一道题、放榜与赌约、一月月结、散学典礼、三段尾声与六条判词。</p>' +
           '<p class="panel-note">状态已写入浏览器本地：第 28–31 日各一份日初快照、糖果瓶、赌约结果、期末名次、判词；已见判词留在 meta。</p>' +
-          '<p class="panel-note">未做：第二部（寒假之后）、冬季正式底图与胸像、音频；本章的冬季变体与道具为程序化占位。</p>',
+          '<p class="panel-note">未做：第二部（寒假之后）、冬季胸像与音频；冬季五屏、6 套冬装与 18 格道具已接正式资产（ART_DIRECTION 21）。</p>',
         actions: [
           { text: '重看结算卡', value: 'card' },
           { text: '回到第二十八日开头', value: 'replay' },

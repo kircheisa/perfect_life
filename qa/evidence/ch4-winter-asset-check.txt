@@ -1,0 +1,89 @@
+# 第四章冬季资产接入自检（ART_DIRECTION 21）
+
+{
+  "home": true,
+  "palace": true,
+  "classroom": true,
+  "playground": true,
+  "corridor": true,
+  "chars": [
+    [
+      "fangluo",
+      "/assets/ch4/char-fangluo-winter-walk6-idle4-320x192.png"
+    ],
+    [
+      "chuhanya",
+      "/assets/ch4/char-chuhanya-winter-walk6-idle4-320x192.png"
+    ],
+    [
+      "suxiaoqing",
+      "/assets/ch4/char-suqing-winter-walk6-idle4-320x192.png"
+    ],
+    [
+      "wenshuyao",
+      "/assets/ch4/char-wenshuyao-winter-walk6-idle4-320x192.png"
+    ],
+    [
+      "zhangwei",
+      "/assets/ch4/char-zhangwei-winter-walk6-idle4-320x192.png"
+    ],
+    [
+      "xiaolin",
+      "/assets/ch4/char-xiaolin-winter-walk6-idle4-320x192.png"
+    ]
+  ],
+  "props": [
+    [
+      "pencilbox",
+      "24x22"
+    ],
+    [
+      "envelope",
+      "20x16"
+    ],
+    [
+      "candybottle",
+      "24x36"
+    ],
+    [
+      "sweetpotato",
+      "20x19"
+    ],
+    [
+      "newsp",
+      "24x20"
+    ],
+    [
+      "mitten",
+      "17x20"
+    ],
+    [
+      "board48",
+      "104x42"
+    ],
+    [
+      "stamp",
+      "18x21"
+    ],
+    [
+      "award",
+      "24x20"
+    ],
+    [
+      "homework",
+      "24x20"
+    ],
+    [
+      "answerpage",
+      "20x24"
+    ],
+    [
+      "gum",
+      "14x13"
+    ],
+    [
+      "snowball",
+      "16x17"
+    ]
+  ]
+}

@@ -7,7 +7,7 @@
   "build": {
     "commit": "f6737f4",
     "path": "build/app/",
-    "bundleBytes": 870512,
+    "bundleBytes": 930815,
     "byteBasis": "raw",
     "head": "f6737f4",
     "dirty": true
@@ -2098,9 +2098,10 @@
           "qa/evidence/ch3-alt-flow.txt",
           "qa/evidence/ch3-third-flow.txt",
           "qa/shots/CH3-D27-11-chrome-1366x768-keyboard.png",
-          "qa/evidence/ch3-i02-whitelist.txt"
+          "qa/evidence/ch3-i02-whitelist.txt",
+          "qa/evidence/ch4-assets-ch3-regression.txt"
         ],
-        "note": "用第二章结束卡续接，从第 19 日按原著路线连走 9 个故事日到第 27 日月结；三次全程（原著／逆向／第三支）均无跳日、无重复日、无白屏，第 26→27 日同日衔接无「第二天」，结束卡出现。终点 55.2 硬币、62 公里、时刻 4/4、任务达成。 本轮白名单改动后按原著路线复跑一次（1073 步），9 个故事日连续、月结与结束卡正常。"
+        "note": "用第二章结束卡续接，从第 19 日按原著路线连走 9 个故事日到第 27 日月结；三次全程（原著／逆向／第三支）均无跳日、无重复日、无白屏，第 26→27 日同日衔接无「第二天」，结束卡出现。终点 55.2 硬币、62 公里、时刻 4/4、任务达成。 本轮白名单改动后按原著路线复跑一次（1073 步），9 个故事日连续、月结与结束卡正常。 第四章冬季资产接入后复跑一次第三章（1092 步，19→27 日，月结与结束卡正常，I-02 仍 0 超标）。"
       },
       {
         "id": "CH3-SM-02",
@@ -2922,15 +2923,15 @@
   "chapter4": {
     "chapter": 4,
     "status": "PASS",
-    "generatedAt": "2026-12-17T23:40:00+08:00",
+    "generatedAt": "2026-12-18T11:10:00+08:00",
     "acceptance": "design/CHAPTER4_DESIGN.md 第 6 节",
-    "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。验收对象 build/app；Chrome 157.0.8103.38 headless 1366×768 键盘；第一至四章连跑 3083 步到结算卡，硬币 60.5、判词夏明翰最强小学生。冬季变体与新增道具为程序化占位（正式冬图落到 assets/scenes/scene-<prefix>-winter-layer-*.png 即自动顶替）。 视觉：冬季变体在母图上派生（冷调＋墙脚积雪＋室外整片雪＋两屏轻雪粒子），截图取自同一构建的第 28／30／31 日。",
+    "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。本轮接入 ART_DIRECTION 21 冬季资产包：五屏四层冬季变体（home／palace／classroom-autumn／playground／corridor，各 480×270×4）＋共用雪层，6 套冬装行走（四向 6 走 + 4 待机，苏小晴出图 key suqing→suxiaoqing），18 格道具图集（96×48×18，13 件与场上道具 id 对应）；程序化冬季派生与 19 件占位仅作 404 兜底。验收对象 build/app；Chrome 157 headless 1366×768 键盘；第 28–31 日复跑 467 步到结算卡，硬币 60.5、判词夏明翰最强小学生、无未捕获异常。",
     "build": {
-      "commit": "f6737f4",
+      "commit": "47c6727",
       "path": "build/app/",
-      "bundleBytes": 869393,
+      "bundleBytes": 930815,
       "byteBasis": "raw",
-      "head": "f6737f4",
+      "head": "47c6727",
       "dirty": true
     },
     "runtime": {
@@ -2955,9 +2956,10 @@
         "evidence": [
           "qa/evidence/ch4-full-flow.txt",
           "qa/evidence/ch4-main-flow.txt",
-          "qa/shots/CH4-D31-04-chrome-1366x768-keyboard.png"
+          "qa/shots/CH4-D31-04-chrome-1366x768-keyboard.png",
+          "qa/evidence/ch4-winter-assets.txt"
         ],
-        "note": "用第三章结束卡续接，按原著路线连走第 28–31 日到结算卡：4 个故事日连续、无跳日、无重复日、无白屏；第 31 日结算卡与判词出现，片尾只有「寒假开始了。」一句。全程 3083 步，无未捕获异常。"
+        "note": "用第三章结束卡续接，按原著路线连走第 28–31 日到结算卡：4 个故事日连续、无跳日、无重复日、无白屏；第 31 日结算卡与判词出现，片尾只有「寒假开始了。」一句。冬季资产接入后第 28–31 日复跑 470 步，无未捕获异常。"
       },
       {
         "id": "CH4-SM-02",
@@ -2979,23 +2981,25 @@
         "evidence": [
           "qa/evidence/ch4-save.txt"
         ],
-        "note": "首包 869,393 B（≈0.83 MB）≤15 MB；本地静态服务冷启动 DOMContentLoaded 70 ms、load 146 ms（本机回环，未计网络）。"
+        "note": "首包 930,815 B（≈0.91 MB）≤15 MB；冬季资产 +60,422 B；本地冷启动未退化（DOMContentLoaded 级 <100 ms，本机回环）。"
       },
       {
         "id": "CH4-D28-01",
         "result": "PASS",
         "evidence": [
-          "qa/evidence/ch4-main-flow.txt"
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/shots/CH4-D28-01-chrome-1366x768-keyboard.png"
         ],
-        "note": "练琴 8 次的前置存档进第 28 日：结课考＝第一；老师只写一个字就合上本子；无「天才」类旁白。"
+        "note": "练琴 8 次的前置存档进第 28 日：结课考＝第一；老师只写一个字就合上本子；无「天才」类旁白。 冬季家底图与冬装已用正式资产。"
       },
       {
         "id": "CH4-D28-02",
         "result": "PASS",
         "evidence": [
-          "qa/evidence/ch4-full-flow.txt"
+          "qa/evidence/ch4-full-flow.txt",
+          "qa/shots/CH4-D28-02-chrome-1366x768-keyboard.png"
         ],
-        "note": "全程自动路线练琴 0 次、十一月非德艺双馨：结课考＝第三；演出改为「也不错，第三」；全文检索无「失败」字样、无扣数值、无任务结算。"
+        "note": "全程自动路线练琴 0 次、十一月非德艺双馨：结课考＝第三；演出改为「也不错，第三」；全文检索无「失败」字样、无扣数值、无任务结算。 少年宫冬季底图已接正式资产（紫藤架取母图，长椅改用 bench3 贴件）。"
       },
       {
         "id": "CH4-D28-03",
@@ -3121,7 +3125,7 @@
           "qa/evidence/ch4-full-flow.txt",
           "qa/shots/CH4-D30-03-chrome-1366x768-keyboard.png"
         ],
-        "note": "雪仗只写雪球与跑动：砸背、砸中就跑，围墙上留白印又不写砸脸、塞雪、受伤；操场屏有 24 粒 1px 雪与地面雪带。"
+        "note": "雪仗只写雪球与跑动：砸背、砸中就跑，围墙上留白印又不写砸脸、塞雪、受伤；操场屏有 24 粒 1px 雪与地面雪带。 操场雪覆盖为正式冬季四层图（雪层已合成在地面带）；角色为冬装。"
       },
       {
         "id": "CH4-D30-04",
@@ -3428,7 +3432,7 @@
         "evidence": [
           "qa/evidence/ch4-save.txt"
         ],
-        "note": "首包 869,393 B（含图）≤15 MB；本章增量 chapter4.js 42,395 B，冬季变体为运行时派生、无新增图片，远小于 3.8 MB。"
+        "note": "首包 930,815 B（含图）≤15 MB；第四章增量 chapter4.js 42,395 B ＋ 冬季资产 60,422 B（20 张图层 40 KB、6 套行走 20 KB、图集 1.5 KB），远小于 3.8 MB。"
       },
       {
         "id": "CH4-P-02",
@@ -3495,15 +3499,11 @@
       "P3": 1
     },
     "assets": {
-      "notes": "本章不新增底图：家／少年宫／教室／操场／走廊五屏由既有母图派生冬季变体（冷调 LUT＋窗雾冰花＋雪覆盖＋操场与走廊轻雪粒子），底图与胸像仍为既有资产。新增 19 件道具先用程序化占位（envelope、pencilbox、candybottle、sweetpotato、newsp、mitten、board48、stamp、award、homework、answerpage、gum、snowball、piggy、frostwindow、pianostand、radiator、wisteria、wall），接入点见 PIX.PROP。",
+      "notes": "ART_DIRECTION 21 已入库并接线：scene-{home,palace,classroom-autumn,playground,corridor}-winter-layer-{far,mid,floor,fore}.png 共 20 张四层图，SceneAssets 预加载并在四层齐备时自动顶替程序化派生（任一 404 回落）；scene-ch4-snowoverlay-480x270.png 为共用雪层原件（操场／校门两层地面带已合成同一张雪层）；assets/ch4/char-*-winter-walk6-idle4-320x192.png 6 套冬装（fangluo／chuhanya／suqing→suxiaoqing／wenshuyao／zhangwei／xiaolin），由场景 winter 标记在 Stage.loadScene 时切换，sprite 缓存按冬／常装分键；assets/ch4/prop-ch4-sheet.png 18 格 96×48，13 件接现有道具 id（pencilbox／envelope／candybottle／sweetpotato／newsp／mitten／board48／stamp／award／homework／answerpage／gum／snowball），按 alpha 包围盒裁切后仍以格底中点为锚点。",
       "pendingArt": [
-        "scene-home-winter-layer-{far,mid,floor,fore}.png",
-        "scene-palace-winter-layer-{far,mid,floor,fore}.png",
-        "scene-classroom-autumn-winter-layer-{far,mid,floor,fore}.png",
-        "scene-playground-winter-layer-{far,mid,floor,fore}.png",
-        "scene-corridor-winter-layer-{far,mid,floor,fore}.png",
-        "冬装行走 8 套（方洛／楚涵雅／苏小晴／温书瑶／张伟等）",
-        "19 件道具图集 prop-ch4-sheet.png（48×48）"
+        "第四章冬季胸像（5 人 × 4 表情，第 21 节未出，现沿用第 19 节胸像）",
+        "图集内未使用的 5 格：糖果瓶另两色、印泥、围巾、袖口（界面／通用外套层素材，本章场景未单独使用）",
+        "次要角色通用冬季外套叠层（老王／李博／周薇／乐天阳，本轮仍用常服行走图）"
       ]
     },
     "decisions": [

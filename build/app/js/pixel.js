@@ -948,7 +948,8 @@ var PIX = (function () {
   }
 
   function sprite(key, dir, frame) {
-    var id = key + '|' + dir + '|' + frame;
+    var wm = (window.SceneAssets && SceneAssets.winterMode && SceneAssets.winterMode()) ? 'w' : 'a';
+    var id = key + '|' + dir + '|' + frame + '|' + wm;
     if (SPRITE[id]) return SPRITE[id];
     var cv = charSheetSprite(key, dir, frame);
     if (!cv && key === 'fangluo') {
@@ -1316,12 +1317,54 @@ var PIX = (function () {
     /* 第三章图集：格内已是 5.3 的原生尺寸，按 1:1 取格；锚点仍是格底中点 (24,44) */
     img = assetSheet('prop3');
     var idx3 = PROP3_SHEET[id];
-    if (idx3 === undefined || !img) return null;
+    if (idx3 === undefined || !img) {
+      var cv4 = prop4Sprite(id);
+      if (cv4) return cv4;
+      return null;
+    }
     var cv3 = newCanvas(56, 48);
     var g3 = cv3.getContext('2d');
     g3.imageSmoothingEnabled = false;
     g3.drawImage(img, (idx3 % 5) * 48, Math.floor(idx3 / 5) * 48, 48, 48, 4, 0, 48, 48);
     return cv3;
+  }
+
+  /* 第四章 18 格道具与贴件（ART_DIRECTION 21.4）：5 列 × 4 行、96×48 等格，
+     每格按包围盒水平居中、底边对齐 y=44。这里按 alpha 包围盒裁一次再入包，
+     锚点仍是「底边中点」，小件不会带上整格的空白。 */
+  var PROP4_SHEET = {
+    pencilbox: 0, envelope: 1, candybottle: 2, sweetpotato: 5, newsp: 6, mitten: 7,
+    board48: 8, stamp: 9, award: 11, homework: 12, answerpage: 13, gum: 14, snowball: 15
+  };
+
+  function prop4Sprite(id) {
+    var idx = PROP4_SHEET[id];
+    var img = assetSheet('prop4');
+    if (idx === undefined || !img) return null;
+    var cell = newCanvas(96, 48);
+    var cg = cell.getContext('2d');
+    cg.imageSmoothingEnabled = false;
+    cg.drawImage(img, (idx % 5) * 96, Math.floor(idx / 5) * 48, 96, 48, 0, 0, 96, 48);
+    var data = cg.getImageData(0, 0, 96, 48).data;
+    var minx = 96, maxx = -1, miny = 48, maxy = -1;
+    for (var y = 0; y < 48; y++) {
+      for (var x = 0; x < 96; x++) {
+        if (data[(y * 96 + x) * 4 + 3]) {
+          if (x < minx) minx = x;
+          if (x > maxx) maxx = x;
+          if (y < miny) miny = y;
+          if (y > maxy) maxy = y;
+        }
+      }
+    }
+    if (maxx < 0) return null;
+    var w = maxx - minx + 1;
+    var h = maxy - miny + 1;
+    var cv = newCanvas(w + 8, h + 8);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(cell, minx, miny, w, h, 4, 4, w, h);
+    return cv;
   }
 
   /* 第三章 19 格道具图集（ART_DIRECTION 20.4）：5 列 × 4 行，锚点是格底中点；

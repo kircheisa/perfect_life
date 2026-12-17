@@ -429,8 +429,7 @@ var SCENES = {
     floor: { x0: 100, x1: 880, y0: 368, y1: 504 },
     spawn: { x: 300, y: 478 },
     props: [
-      { id: 'bench', label: '中庭长椅', x: 352, y: 480, look: '长椅上落着一层薄雪，没人坐过。' },
-      { id: 'wisteria', label: '紫藤架', x: 192, y: 460, look: '紫藤叶落尽了，只剩架子。' },
+      { id: 'bench3', label: '中庭长椅', x: 352, y: 480, look: '长椅上落着一层薄雪，没人坐过。' },
       { id: 'pianostand', label: '琴架', x: 704, y: 476, look: '琴架上的谱子翻在最后一页。' },
       { id: 'radiator', label: '暖气片', x: 840, y: 464, look: '暖气片上有粉笔写的两个字，被烤得发黄。' }
     ]
