@@ -103,11 +103,14 @@ var Stage = (function () {
 
   /* ---------------- 像素层绘制 ---------------- */
 
+  /* 接触阴影：12×4、30% 黑，边缘用 1px dither 软化（ART_DIRECTION 5.1） */
   function drawShade(x, y, w) {
+    var cw = w || 12;
     ctx.fillStyle = 'rgba(20,18,16,.30)';
-    ctx.fillRect((x - w / 2) | 0, (y - 3) | 0, w, 3);
-    ctx.fillStyle = 'rgba(20,18,16,.16)';
-    ctx.fillRect((x - w / 2 + 2) | 0, (y - 4) | 0, w - 4, 1);
+    ctx.fillRect((x - cw / 2) | 0, (y - 3) | 0, cw, 4);
+    ctx.fillStyle = 'rgba(20,18,16,.15)';
+    ctx.fillRect((x - cw / 2 - 1) | 0, (y - 2) | 0, 1, 2);
+    ctx.fillRect((x + cw / 2) | 0, (y - 2) | 0, 1, 2);
   }
 
   function drawPropSprite(e) {
@@ -130,7 +133,7 @@ var Stage = (function () {
     var cv = PIX.sprite(key, dir || 'down', frame);
     var px = Math.round(x / 2);
     var py = Math.round(y / 2);
-    drawShade(px, py, 22);
+    drawShade(px, py, 12);
     ctx.drawImage(cv, px - 16, py - 47);
   }
 
@@ -156,7 +159,7 @@ var Stage = (function () {
     if (!art.beams) return;
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    var drift = Math.sin(beamPhase) * 2;
+    var drift = Math.sin(beamPhase) * 4;
     for (var i = 0; i < art.beams.length; i++) {
       var b = art.beams[i];
       ctx.fillStyle = 'rgba(255,243,196,' + b.a + ')';
@@ -182,19 +185,19 @@ var Stage = (function () {
 
   function drawGrade() {
     ctx.save();
-    /* 暖高光 / 冷阴影分离色调（近似，不做全屏像素级调色） */
+    /* 分离色调：暖高光 #FFD9A0 / 冷阴影 #2A3550，强度约 12%（ART_DIRECTION 5.2） */
     ctx.globalCompositeOperation = 'overlay';
-    ctx.fillStyle = 'rgba(255,217,160,.07)';
+    ctx.fillStyle = 'rgba(255,217,160,.12)';
     ctx.fillRect(0, 0, PW, PH);
     ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = 'rgba(232,236,248,.07)';
+    ctx.fillStyle = 'rgba(42,53,80,.08)';
     ctx.fillRect(0, 0, PW, PH);
     ctx.restore();
 
-    /* 暗角 */
+    /* 暗角：径向、强度 0.18（ART_DIRECTION 5.2） */
     var vig = ctx.createRadialGradient(PW / 2, PH / 2, PH * 0.34, PW / 2, PH / 2, PH * 0.92);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
-    vig.addColorStop(1, 'rgba(12,10,14,.30)');
+    vig.addColorStop(1, 'rgba(12,10,14,.18)');
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, PW, PH);
   }
@@ -202,7 +205,7 @@ var Stage = (function () {
   function drawGrain() {
     if (!noisePattern) return;
     ctx.save();
-    ctx.globalAlpha = 0.03;
+    ctx.globalAlpha = 0.015;
     ctx.fillStyle = noisePattern;
     var ox = Math.floor(world.time * 6) % 2;
     ctx.translate(-ox, ox);
@@ -235,17 +238,25 @@ var Stage = (function () {
 
   var markerCv = null;
 
-  /* 叠层是 960 空间（与玩法坐标一致），标记按整数像素画在地面脚点旁 */
-  function drawMarker(x, baseY) {
+  /* 叠层是 960 空间（与玩法坐标一致）：16×16 图标等于 32×32，像素帧轻闪 */
+  function drawMarker(x, baseY, labelY, showRing) {
     if (!markerCv) markerCv = PIX.markerIcon();
-    var pulse = Math.floor((world.time * 2) % 2);
-    var rw = 18 + pulse * 2;
-    fxctx.fillStyle = 'rgba(232,195,90,.8)';
-    fxctx.fillRect(x - rw, baseY - 6, rw * 2, 3);
-    fxctx.fillRect(x - rw, baseY + 3, rw * 2, 3);
-    fxctx.fillRect(x - rw, baseY - 6, 3, 12);
-    fxctx.fillRect(x + rw - 3, baseY - 6, 3, 12);
-    fxctx.drawImage(markerCv, x - 12, baseY - 86 - pulse * 4, 24, 32);
+    var t = Math.floor(world.time * 2) % 4;
+    var on = t !== 3;
+    var bob = t === 1 ? 2 : 0;
+    if (showRing) {
+      /* 角色脚下的地面像素环：2px（1 像素）描边，不发光 */
+      fxctx.fillStyle = 'rgba(232,195,90,.85)';
+      fxctx.fillRect(x - 16, baseY - 4, 32, 2);
+      fxctx.fillRect(x - 16, baseY + 4, 32, 2);
+      fxctx.fillRect(x - 16, baseY - 4, 2, 10);
+      fxctx.fillRect(x + 14, baseY - 4, 2, 10);
+    }
+    /* 图标挂在地点标签上方，避免压住标签文字 */
+    var bottom = (labelY || baseY - 56) - 30;
+    fxctx.globalAlpha = on ? 1 : 0.5;
+    fxctx.drawImage(markerCv, x - 16, bottom - 32 - bob, 32, 32);
+    fxctx.globalAlpha = 1;
   }
 
   function drawOverlayLabels() {
@@ -263,22 +274,24 @@ var Stage = (function () {
       var e = world.entities[i];
       var isTarget = e.id === world.awaitId;
       if (e.kind === 'npc') {
-        pill(e.label, e.x, e.y - 78, {
+        var npcLabelY = e.y - 78;
+        pill(e.label, e.x, npcLabelY, {
           font: 12,
           bg: 'rgba(238,242,246,.92)',
           border: isTarget ? '#C8322B' : '#8FA8B8'
         });
-        if (isTarget) drawMarker(e.x, e.y);
+        if (isTarget) drawMarker(e.x, e.y, npcLabelY, true);
       } else {
         var near = nearD < 200 && e.id === nearProp;
         if (!isTarget && !near) continue;
-        pill(e.label, e.x, e.y - (LABEL_DY[e.id] || 52), {
+        var propLabelY = e.y - (LABEL_DY[e.id] || 52);
+        pill(e.label, e.x, propLabelY, {
           font: isTarget ? 13 : 12,
           bg: isTarget ? '#FBFDFF' : 'rgba(244,241,230,.88)',
           border: isTarget ? '#E8C35A' : '#B8C9D4',
           color: isTarget ? '#2B2B2B' : '#5A5044'
         });
-        if (isTarget) drawMarker(e.x, e.y);
+        if (isTarget) drawMarker(e.x, e.y, propLabelY);
       }
     }
   }

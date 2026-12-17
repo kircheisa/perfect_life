@@ -148,9 +148,14 @@ var SceneArt = (function () {
     rect(mg, 122, 16, 16, 16, C.white2);
     rect(mg, 123, 17, 14, 14, C.white1);
     rect(mg, 121, 15, 18, 1, C.wood3);
-    rect(mg, 130, 19, 1, 6, C.ink);
+    /* 表盘：12 / 3 / 6 / 9 四个刻度，时针分针从圆心出发 */
+    rect(mg, 129, 17, 2, 1, C.metal2);
+    rect(mg, 136, 23, 1, 2, C.metal2);
+    rect(mg, 129, 30, 2, 1, C.metal2);
+    rect(mg, 123, 23, 1, 2, C.metal2);
+    rect(mg, 130, 18, 1, 6, C.ink);
     rect(mg, 131, 24, 4, 1, C.ink);
-    rect(mg, 129, 18, 2, 2, C.red1);
+    rect(mg, 129, 23, 2, 2, C.red1);
 
     /* 地面带：水磨石大砖，直缝 */
     var gg = floor.g;
@@ -162,9 +167,9 @@ var SceneArt = (function () {
     rect(gg, 20, 185, 190, 58, 'rgba(255,217,160,.10)');
     rect(gg, 30, 190, 172, 50, 'rgba(255,217,160,.12)');
     rect(gg, 44, 196, 146, 42, 'rgba(255,217,160,.10)');
-    /* 墙根接触阴影与接缝收边 */
-    rect(gg, 0, 181, 480, 5, C.floor1);
-    dither(gg, 0, 184, 480, 6, C.floor0, 2);
+    /* 墙根接触阴影与接缝收边：8px 暗色 + dither（ART_DIRECTION 7.2） */
+    rect(gg, 0, 181, 480, 8, C.floor1);
+    dither(gg, 0, 183, 480, 8, C.floor0, 2);
     dither(gg, 0, 205, 480, 65, C.floor2, 6);
     /* 后墙一排课桌（贴着墙根，走道留空） */
     [56, 120, 184, 304, 368, 432].forEach(function (x) { desk(gg, x, 204); });
@@ -190,10 +195,11 @@ var SceneArt = (function () {
 
     return {
       far: far.cv, mid: mid.cv, floor: floor.cv, fore: fore.cv, emit: emit.cv,
-      beams: [{ x: 40, y: 44, w: 96, h: 96, dx: 220, dy: 130, a: 0.10 },
-              { x: 28, y: 60, w: 62, h: 80, dx: 190, dy: 124, a: 0.07 },
-              { x: 62, y: 40, w: 58, h: 92, dx: 240, dy: 140, a: 0.06 }],
-      bloom: 0.24
+      /* 体积光：3 层 30° 斜向（水平偏移 = 总落差 × tan30），叠加 8%–12% */
+      beams: [{ x: 40, y: 44, w: 96, h: 96, dx: 130, dy: 130, a: 0.12 },
+              { x: 28, y: 60, w: 62, h: 80, dx: 118, dy: 124, a: 0.09 },
+              { x: 62, y: 40, w: 58, h: 92, dx: 134, dy: 140, a: 0.08 }],
+      bloom: 0.28
     };
   }
 
@@ -345,8 +351,8 @@ var SceneArt = (function () {
       rect(gg, s[0], s[1], 2, 2, night ? C.floor0 : C.floor1);
       rect(gg, s[0] + 3, s[1] + 2, 1, 1, night ? C.floor0 : C.floor2);
     });
-    rect(gg, 0, 187, 480, 5, night ? C.floor0 : C.floor2);
-    dither(gg, 0, 190, 480, 6, night ? C.dusk0 : C.floor1, 2);
+    rect(gg, 0, 187, 480, 8, night ? C.floor0 : C.floor2);
+    dither(gg, 0, 189, 480, 8, night ? C.dusk0 : C.floor1, 2);
 
     /* 前景：椅背一角 */
     var og = fore.g;
@@ -389,8 +395,8 @@ var SceneArt = (function () {
 
     return {
       far: far.cv, mid: mid.cv, floor: floor.cv, fore: fore.cv, emit: emit.cv,
-      beams: night ? null : [{ x: 320, y: 44, w: 90, h: 68, dx: -130, dy: 150, a: 0.06 }],
-      bloom: night ? 0.20 : 0.22
+      beams: night ? null : [{ x: 320, y: 44, w: 90, h: 68, dx: -126, dy: 150, a: 0.10 }],
+      bloom: night ? 0.22 : 0.26
     };
   }
 
@@ -506,6 +512,9 @@ var SceneArt = (function () {
     for (var px = 0; px < 480; px += 16) rect(gg, px, 190, 1, 10, C.stone1);
     /* 店门口暖光地面 */
     dither(gg, 190, 194, 150, 30, 'rgba(242,179,91,.55)', 2);
+    /* 楼体与路面接缝：8px 暗色收边 + dither（ART_DIRECTION 7.2） */
+    rect(gg, 0, 186, 480, 8, C.stone1);
+    dither(gg, 0, 188, 480, 8, C.stone0, 2);
 
     /* 前景：垃圾桶与栏杆一角 */
     var og = fore.g;
@@ -529,7 +538,7 @@ var SceneArt = (function () {
     return {
       far: far.cv, mid: mid.cv, floor: floor.cv, fore: fore.cv, emit: emit.cv,
       beams: null,
-      bloom: 0.26
+      bloom: 0.28
     };
   }
 
@@ -543,7 +552,7 @@ var SceneArt = (function () {
     var out = builder(variant);
     out.farBlur = PIX.blurCopy(out.far, 1.2);
     out.foreBlur = PIX.blurCopy(out.fore, 1.8);
-    out.emitSmall = PIX.blurCopy(scaleDown(out.emit, 4), 2);
+    out.emitSmall = PIX.blurCopy(scaleDown(out.emit, 4), 4);
     CACHE[key] = out;
     return out;
   }

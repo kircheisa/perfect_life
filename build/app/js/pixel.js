@@ -732,15 +732,16 @@ var PIX = (function () {
     return cv;
   }
 
+  /* 交互点图标：16×16，金色「!」，1px 深色描边（ART_DIRECTION 7.2） */
   function markerIcon() {
-    var cv = newCanvas(12, 16);
+    var cv = newCanvas(16, 16);
     var g = cv.getContext('2d');
-    rect(g, 3, 1, 6, 2, C.gold2);
-    rect(g, 2, 3, 8, 6, C.gold2);
-    rect(g, 3, 9, 6, 2, C.gold2);
-    rect(g, 4, 11, 4, 2, C.gold1);
-    rect(g, 4, 13, 4, 2, C.gold2);
-    rect(g, 3, 2, 2, 6, C.gold3);
+    rect(g, 5, 1, 6, 10, C.gold0);
+    rect(g, 6, 2, 4, 8, C.gold2);
+    rect(g, 6, 12, 6, 3, C.gold0);
+    rect(g, 7, 12, 4, 2, C.gold2);
+    rect(g, 7, 3, 1, 5, C.gold3);
+    rect(g, 7, 13, 1, 1, C.gold3);
     return cv;
   }
 
