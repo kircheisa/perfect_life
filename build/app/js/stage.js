@@ -311,7 +311,30 @@ var Stage = (function () {
     fxctx.globalAlpha = 1;
   }
 
+  /* 出口高亮：脚点带边缘的 1px 金色门框 + 呼吸箭头，不遮挡人物（I-03） */
+  function drawExits() {
+    var def = SCENES[world.sceneId];
+    if (!def || !def.exits) return;
+    var pulse = 0.55 + 0.35 * Math.abs(Math.sin(world.time * 2.2));
+    def.exits.forEach(function (ex) {
+      var x = Math.round(ex.x);
+      var y = Math.round(ex.y);
+      fxctx.save();
+      fxctx.globalAlpha = pulse;
+      fxctx.fillStyle = '#E8C35A';
+      fxctx.fillRect(x - 22, y - 46, 44, 2);
+      fxctx.fillRect(x - 22, y - 46, 2, 46);
+      fxctx.fillRect(x + 20, y - 46, 2, 46);
+      /* 向下的箭头 */
+      fxctx.fillRect(x - 8, y - 54, 16, 3);
+      fxctx.fillRect(x - 5, y - 51, 10, 3);
+      fxctx.fillRect(x - 2, y - 48, 4, 3);
+      fxctx.restore();
+    });
+  }
+
   function drawOverlayLabels() {
+    drawExits();
     /* 只给最近的一个道具挂标签，避免并排物件互相压字 */
     var nearProp = null;
     var nearD = 1e9;

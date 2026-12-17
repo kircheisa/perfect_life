@@ -83,7 +83,7 @@ var SCENES = {
   },
   corridor: {
     name: '教学楼 · 走廊',
-    art: 'classroom', artVariant: 'day',
+    artVariant: 'day',
     floor: { x0: 90, x1: 872, y0: 372, y1: 496 },
     spawn: { x: 300, y: 470 },
     props: [
@@ -94,7 +94,7 @@ var SCENES = {
   },
   library: {
     name: '县图书馆 · 阅览室',
-    art: 'classroom', artVariant: 'evening',
+    artVariant: 'evening',
     floor: { x0: 96, x1: 866, y0: 372, y1: 496 },
     spawn: { x: 300, y: 470 },
     props: [
@@ -105,38 +105,105 @@ var SCENES = {
   },
   court: {
     name: '篮球场',
-    art: 'street', artVariant: 'day',
-    floor: { x0: 80, x1: 886, y0: 386, y1: 500 },
+    artVariant: 'day',
+    floor: { x0: 80, x1: 900, y0: 380, y1: 500 },
     spawn: { x: 300, y: 476 },
     props: [
-      { id: 'hoop', label: '球架', x: 706, y: 386, look: '球架的铁圈有点歪，篮板上的白漆掉了角。' },
-      { id: 'bench', label: '长椅', x: 250, y: 398, look: '长椅上放着半瓶汽水和一个瘪掉的球。' },
-      { id: 'lamp', label: '路灯', x: 150, y: 388, look: '路灯还亮着，白天也没关。' }
+      { id: 'hoop', label: '球架', x: 760, y: 488, look: '球架的铁圈有点歪，篮板上的白漆掉了角。' },
+      { id: 'bench', label: '看台', x: 96, y: 464, look: '看台边放着半瓶汽水和一个瘪掉的球。' },
+      { id: 'counter', label: '小摊', x: 500, y: 486, look: '看台边的小摊卖水和棒棒糖，五角一根。' }
     ]
   },
   palace: {
     name: '少年宫 · 中庭',
-    art: 'classroom', artVariant: 'day',
-    floor: { x0: 100, x1: 862, y0: 372, y1: 496 },
+    artVariant: 'day',
+    floor: { x0: 100, x1: 880, y0: 368, y1: 500 },
     spawn: { x: 300, y: 470 },
     props: [
-      { id: 'bench', label: '长椅', x: 300, y: 404, look: '中庭的长椅被晒得发烫。' },
-      { id: 'podium', label: '台阶', x: 486, y: 358, look: '台阶上散着几张琴谱。' },
-      { id: 'window', label: '紫藤', x: 126, y: 330, look: '紫藤爬过半面墙，蝉声从叶子里漏下来。' }
+      { id: 'bench', label: '长椅', x: 496, y: 480, look: '中庭的长椅被晒得发烫。' },
+      { id: 'podium', label: '紫藤架', x: 200, y: 472, look: '紫藤爬过半面墙，蝉声从叶子里漏下来。' },
+      { id: 'backdoor', label: '侧门', x: 880, y: 480, look: '侧门通着吉他教室，里面有人在调弦。' }
     ]
   },
   clinic: {
     name: '街角诊所',
-    art: 'street', artVariant: 'dusk',
-    floor: { x0: 90, x1: 872, y0: 386, y1: 500 },
+    artVariant: 'dusk',
+    floor: { x0: 90, x1: 900, y0: 368, y1: 500 },
     spawn: { x: 300, y: 476 },
     props: [
-      { id: 'bed', label: '诊床', x: 300, y: 396, look: '白布单洗得发灰，边角掖得很齐。' },
-      { id: 'counter', label: '诊台', x: 620, y: 396, look: '诊台上摆着听诊器和一只搪瓷盘。' },
-      { id: 'lamp', label: '门口', x: 150, y: 388, look: '门口三级台阶，路灯刚好照到第二级。' }
+      { id: 'bed', label: '诊所门', x: 460, y: 488, look: '门口三级台阶，路灯刚好照到第二级。' },
+      { id: 'counter', label: '药柜窗', x: 672, y: 492, look: '药柜窗里摆着白药片和纱布。' },
+      { id: 'lamp', label: '马路候诊', x: 200, y: 500, look: '马路对面有人探头往这边看。' }
+    ]
+  },
+  playground: {
+    name: '操场',
+    artVariant: 'day',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 500 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'podium', label: '主席台', x: 300, y: 448, look: '主席台上挂着红横幅。' },
+      { id: 'chart', label: '记分牌', x: 700, y: 472, look: '记分牌上还是上周的数字。' },
+      { id: 'bench', label: '沙坑', x: 120, y: 476, look: '沙坑边插着一把旧木耙。' }
+    ]
+  },
+  shop: {
+    name: '小卖部 · 内景',
+    artVariant: 'dusk',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 500 },
+    spawn: { x: 300, y: 476 },
+    props: [
+      { id: 'shelf', label: '货架', x: 120, y: 480, look: '货架最下层是橡皮和玻璃弹珠。' },
+      { id: 'counter', label: '玻璃柜台', x: 448, y: 496, look: '玻璃柜台里插着一把棒棒糖。' },
+      { id: 'lamp', label: '小电视', x: 692, y: 492, look: '黑白小电视正放着广告。' }
+    ]
+  },
+  river: {
+    name: '河堤',
+    artVariant: 'morning',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 500 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'window', label: '柳树', x: 120, y: 480, look: '柳枝垂到水面上。' },
+      { id: 'bench', label: '栏杆', x: 480, y: 476, look: '堤顶栏杆被晒得发烫。' },
+      { id: 'chart', label: '警示牌', x: 860, y: 480, look: '警示牌上写着：水深危险。' }
+    ]
+  },
+  schoolroute: {
+    name: '上学路',
+    artVariant: 'morning',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 470 },
+    spawn: { x: 300, y: 456 },
+    props: [
+      { id: 'chart', label: '早点摊', x: 760, y: 492, look: '蒸笼冒着白汽，豆沙包两角一个。' },
+      { id: 'counter', label: '门禁亭', x: 532, y: 488, look: '门禁亭的窗户开着一半。' },
+      { id: 'backdoor', label: '校门柱', x: 920, y: 484, look: '校门柱上贴着值日表。' }
+    ]
+  },
+  contest: {
+    name: '市赛赛场',
+    artVariant: 'day',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 500 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'chart', label: '校牌', x: 120, y: 488, look: '台下一排校牌，字都很小。' },
+      { id: 'table', label: '评委席', x: 480, y: 480, look: '评委席上摆着两支话筒。' },
+      { id: 'counter', label: '话筒', x: 660, y: 488, look: '话筒的线拖到台边。' }
     ]
   }
 };
+
+/* 场景出口：I-03 的出口高亮。位置在 960×540 玩法坐标。 */
+SCENES.classroom.exits = [{ x: 920, y: 440, label: '后门' }];
+SCENES.home.exits = [{ x: 60, y: 460, label: '门口' }];
+SCENES.street.exits = [{ x: 40, y: 470, label: '校门' }, { x: 920, y: 470, label: '河堤' }];
+SCENES.corridor.exits = [{ x: 40, y: 450, label: '楼梯' }, { x: 920, y: 450, label: '教室' }];
+SCENES.exam.exits = [{ x: 920, y: 440, label: '后门' }];
+SCENES.court.exits = [{ x: 40, y: 470, label: '街道' }];
+SCENES.library.exits = [{ x: 40, y: 470, label: '门厅' }];
+SCENES.palace.exits = [{ x: 40, y: 470, label: '回廊' }];
+SCENES.clinic.exits = [{ x: 40, y: 470, label: '街道' }];
+SCENES.shop.exits = [{ x: 40, y: 470, label: '街道' }];
 
 /* 称呼阶段（暂定口径 T-01，待用户复核）：STORY 的 ±1 = 在意度 ±5 分，
    阶段由阈值 15/30/45/60 推导；第一章阶段上限 2，第三章起开放 3。 */

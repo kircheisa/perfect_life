@@ -490,18 +490,30 @@ var Chapter1 = (function () {
       { inner: '系统小卖部。上课时间也开着。' }
     ]);
 
-    var buy = await UI.choose('货架浮在黑板前面，只有你看得见。', [
-      { text: '买塑料放大镜', note: '硬币 −1', locked: State.s.wallet.coin < 1 },
-      { text: '不买，继续听课' }
-    ]);
+    var shopItems = [
+      { key: '塑料放大镜', price: 1, desc: '对在场一人使用' },
+      { key: '记忆干脆面', price: 2, desc: '开考前吃，默写视为已背' },
+      { key: '神枪手弹珠', price: 2, desc: '弹珠小游戏必中，次日消失' }
+    ];
+    var shopOpts = shopItems.map(function (it) {
+      return {
+        text: '买' + it.key,
+        note: '硬币 −' + it.price + ' · ' + it.desc,
+        locked: State.s.wallet.coin < it.price
+      };
+    });
+    shopOpts.push({ text: '不买，继续听课' });
 
-    if (buy === 0 && State.s.wallet.coin >= 1) {
-      State.coin(-1);
-      State.item('塑料放大镜', 1);
-      State.log('硬币 −1；塑料放大镜 ×1');
+    var buy = await UI.choose('货架浮在黑板前面，只有你看得见。', shopOpts);
+
+    if (buy < shopItems.length && State.s.wallet.coin >= shopItems[buy].price) {
+      var bought = shopItems[buy];
+      State.coin(-bought.price);
+      State.item(bought.key, 1);
+      State.log('硬币 −' + bought.price + '；' + bought.key + ' ×1');
       await UI.script([
-        { nar: '一枚塑料放大镜落在你手心里，轻得像假的。' },
-        { inner: '能看见别人看不见的东西。这次是真的。' }
+        { nar: bought.key + '落在你手心里。' },
+        { inner: bought.key === '塑料放大镜' ? '能看见别人看不见的东西。这次是真的。' : '统子哥的货，总有点用。' }
       ]);
     } else {
       await UI.script([{ nar: '货架慢慢淡下去。老王还在讲秋天的雨。' }]);
@@ -821,6 +833,27 @@ var Chapter1 = (function () {
     Stage.add({ id: 'suxiaoqing', kind: 'npc', char: 'suxiaoqing', label: '苏小晴', x: 620, y: 460 });
     Stage.add({ id: 'zhangwei2', kind: 'npc', char: 'zhangwei', label: '张伟', x: 760, y: 470 });
 
+    /* 篮球场购买入口（CH1-D06-03）：看台边的小摊，钢镚不足时提示且状态不变 */
+    var courtBuy = await UI.choose('看台边的小摊支着遮阳伞。', [
+      { text: '买一根棒棒糖', note: '钢镚 −5 角' },
+      { text: '买一袋棒棒糖（10 根）', note: '钢镚 −30 角' },
+      { text: '不买，上场' }
+    ]);
+    if (courtBuy === 0 || courtBuy === 1) {
+      var cost = courtBuy === 0 ? 5 : 30;
+      var count = courtBuy === 0 ? 1 : 10;
+      if (State.s.wallet.change >= cost) {
+        State.change(-cost);
+        State.item('棒棒糖', count);
+        State.log('篮球场小摊：钢镚 −' + cost + ' 角；棒棒糖 ×' + count);
+        await UI.script([{ nar: courtBuy === 0 ? '摊主从铁盒里抽出一根草莓棒棒糖。' : '摊主把一袋棒棒糖推过来，塑料袋沙沙响。' }]);
+        UI.success();
+      } else {
+        await UI.fail('钢镚不够，买不起');
+        await UI.script([{ nar: '你把口袋翻了个底，摊主摆摆手。' }]);
+      }
+    }
+
     await UI.script([
       { nar: '球场上已经站了几个人。苏小晴把球扔给你。' },
       { who: '苏小晴', text: '新来的，投一个看看。' },
@@ -941,7 +974,12 @@ var Chapter1 = (function () {
         { nar: '楚涵雅松开手，转身走了。苏小晴拉着你往沙坑跑。' },
         { who: '张伟', text: '洛哥快！我占好位置了！' }
       ]);
-      var marble = await UI.timing('弹珠在坑边。等提示出现再弹。', { delay: 850, window: 360 });
+      var sureMarble = hasItem('神枪手弹珠');
+      if (sureMarble) State.item('神枪手弹珠', -1);
+      var marble = sureMarble || await UI.timing('弹珠在坑边。等提示出现再弹。', { delay: 850, window: 360 });
+      if (sureMarble) {
+        await UI.script([{ nar: '你摸出系统小卖部那颗神枪手弹珠，一弹就进。' }]);
+      }
       if (marble) {
         State.flag('弹珠', '赢');
         State.log('弹珠赢了');
@@ -997,7 +1035,9 @@ var Chapter1 = (function () {
         State.rel('qing', 1);
         State.flag('绝交', '解除');
         State.log(State.relLog('qing'));
-        var win = await UI.timing('弹珠在坑边。等提示出现再弹。', { delay: 850, window: 360 });
+        var sureWin = hasItem('神枪手弹珠');
+        if (sureWin) State.item('神枪手弹珠', -1);
+        var win = sureWin || await UI.timing('弹珠在坑边。等提示出现再弹。', { delay: 850, window: 360 });
         await UI.script([
           win
             ? { nar: '你赢了她三颗弹珠，她气得追着你跑了半个操场。' }
@@ -1217,13 +1257,27 @@ var Chapter1 = (function () {
         { inner: '赵永刚在后门那边。' }
       ]);
 
-      var mathAction = await UI.choose('字条压在你的胳膊底下。', [
+      var mathOpts = [
         { text: '传纸条', note: '会被抓' },
         { text: '把卷子往旁边挪', note: '没有物证' },
         { text: '不理' }
-      ]);
+      ];
+      var mouthAvail = prepHigh && borrow !== '全借';
+      if (mouthAvail) {
+        mathOpts.unshift({ text: '口型比划「先统一单位」', note: '她只要最后一题' });
+      }
+      var mathAction = await UI.choose('字条压在你的胳膊底下。', mathOpts);
+      var mathAct = mouthAvail ? mathAction - 1 : mathAction;
 
-      if (mathAction === 0) {
+      if (mouthAvail && mathAction === 0) {
+        await UI.script([
+          { nar: '你没有回头，只把嘴唇动了两下：先统一单位。' },
+          { nar: '赵永刚在你身后停了三秒，鞋底在过道上来回蹭。' },
+          { nar: '他没发现。几分钟后，苏小晴自己把最后一题算出来了。' },
+          { inner: '……这比传纸条稳。' }
+        ]);
+        State.flag('考场行动', '口型比划');
+      } else if (mathAct === 0) {
         caught = true;
         await UI.script([
           { nar: '你按住纸团，往桌沿推。松手的一瞬间，后门开了。' },
@@ -1266,14 +1320,14 @@ var Chapter1 = (function () {
           english = 0;
           zero = true;
         }
-      } else if (mathAction === 1) {
+      } else if (mathAct === 1) {
         await UI.script([
           { nar: '你把卷子往旁边挪了挪。赵永刚走到桌边，敲了两下桌角。' },
           { who: '赵永刚', text: '把卷子摆正。' },
           { nar: '苏小晴没抄到，应用题扣了十分。没有物证，你无事。' }
         ]);
       } else {
-        if (prepHigh) math = 98;
+        /* M-11：不理且准备度高时方洛仍写自己的卷子，数学不扣分，295 路线可达。 */
         await UI.script([
           { nar: '你把字条压回去，自己写自己的。' },
           { nar: prepHigh ? '身后传来一声很轻的叹气。最后一题她写错了。' : '身后的人自己瞎写了一通。' }
@@ -1830,6 +1884,19 @@ var Chapter1 = (function () {
       ]);
     }
 
+    /* 换座落到场景：两排同桌布局、玩家与四位同学的坐标一起换（CH1-S-01／S-02） */
+    Stage.loadScene('classroom', { variant: 'seated', spawn: { x: 516, y: 420 } });
+    Stage.add({ id: 'wang', kind: 'npc', char: 'wang', label: '王建国', x: 486, y: 352 });
+    Stage.add({ id: 'wenshuyao', kind: 'npc', char: 'wenshuyao', label: '温书瑶', x: 596, y: 434 });
+    Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 300, y: 438 });
+    Stage.add({ id: 'suxiaoqing', kind: 'npc', char: 'suxiaoqing', label: '苏小晴', x: 812, y: 462 });
+    Stage.add({ id: 'zhangwei', kind: 'npc', char: 'zhangwei', label: '张伟', x: 150, y: 462 });
+    await UI.script([
+      { nar: '桌椅挪动的声音响成一片。你的新座位在第二排中间靠窗。' },
+      { nar: '温书瑶把书放进你旁边的抽屉，楚涵雅在第一排坐下。' },
+      { inner: '……真换了。' }
+    ]);
+
     /* 手里的五块钱 */
     if (State.s.wallet.change >= 50) {
       var spend = await UI.choose('兜里还有爸爸给的五块钱。', [
@@ -1856,6 +1923,10 @@ var Chapter1 = (function () {
       }
     }
 
+    /* 九月全勤补记：对齐附录 A 的 9.6 硬币账本（QA CH1-B-01） */
+    State.coin(0.3);
+    State.log('九月全勤补记：硬币 +0.3');
+
     /* 日末辅导手册 → 月结面板 */
     await summary(10);
     await monthEnd();
@@ -1871,7 +1942,9 @@ var Chapter1 = (function () {
     else if (State.s.monthGoal === 'fame') progress = '晚报采访在第十七日，尚未发生';
 
     var verdict = State.s.task.done
-      ? (e.total > 293 ? '你赢了赌约，也赢了那句「算你走运」。' : '名次不低于并列，任务达成。')
+      ? (e.total >= 295
+          ? '295 分，独占全班第一；赌约和那句「算你走运」都赢了。'
+          : (e.total > 293 ? '你赢了赌约，也赢了那句「算你走运」。' : '名次不低于并列，任务达成。'))
       : (e.zero ? '零分，全校通报。这一章没有翻盘。' : '总分 ' + e.total + '，差了 ' + (293 - e.total) + ' 分。评语带进第二章。');
 
     await UI.fade('第一章 · 九月月结', 700, 'chapter');

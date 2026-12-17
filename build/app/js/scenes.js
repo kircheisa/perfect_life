@@ -33,6 +33,7 @@ var SceneArt = (function () {
 
   function classroom(variant) {
     var evening = variant === 'evening';
+    var seated = variant === 'seated';
     var far = layer();
     var mid = layer();
     var floor = layer();
@@ -171,8 +172,19 @@ var SceneArt = (function () {
     rect(gg, 0, 181, 480, 8, C.floor1);
     dither(gg, 0, 183, 480, 8, C.floor0, 2);
     dither(gg, 0, 205, 480, 65, C.floor2, 6);
-    /* 后墙一排课桌（贴着墙根，走道留空） */
-    [56, 120, 184, 304, 368, 432].forEach(function (x) { desk(gg, x, 204); });
+    /* 后墙一排课桌（贴着墙根，走道留空）；换座后改成两排同桌布局 */
+    if (seated) {
+      [92, 172, 252, 332, 412, 492].forEach(function (x) {
+        desk(gg, x, 202);
+        desk(gg, x + 40, 202);
+      });
+      [112, 192, 272, 352, 432].forEach(function (x) {
+        desk(gg, x, 226);
+        desk(gg, x + 40, 226);
+      });
+    } else {
+      [56, 120, 184, 304, 368, 432].forEach(function (x) { desk(gg, x, 204); });
+    }
 
     /* 前景：近处桌角 */
     var og = fore.g;
@@ -579,8 +591,9 @@ var SceneArt = (function () {
   function build(sceneId, variant) {
     var key = sceneId + '|' + variant;
     if (CACHE[key]) return CACHE[key];
-    var builder = BUILDERS[sceneId] || classroom;
-    var out = builder(variant);
+    /* 16.10–16.12 的四层底图优先；教室与考场仍用程序化底图。 */
+    var extPrefix = window.SceneAssets && SceneAssets.prefixFor(sceneId);
+    var out = (extPrefix && SceneAssets.build(extPrefix, variant)) || (BUILDERS[sceneId] || classroom)(variant);
     out.farBlur = PIX.blurCopy(out.far, 1.4);
     out.midBlur = PIX.blurCopy(out.mid, 0.6);
     out.foreBlur = PIX.blurCopy(out.fore, 2.0);

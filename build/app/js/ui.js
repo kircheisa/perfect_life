@@ -27,12 +27,63 @@ var UI = (function () {
   var timingLabel = el('timing-label');
   var timingTip = el('timing-tip');
   var optToggle = el('opt-toggle');
+  var btnLog = el('btn-log');
+  var btnFast = el('btn-fast');
+  var btnSkipRead = el('btn-skipread');
 
   var modalCount = 0;
   var typer = null;
   var typing = false;
   var toastTimer = null;
   var optionalOn = true;
+
+  /* 回看／快进／已读跳过（CH1-D01-14、CH1-I-06） */
+  var SEEN_KEY = 'perfect_life.seen.v1';
+  var history = [];
+  var seen = {};
+  var fastMode = false;
+  var skipRead = false;
+  try {
+    var savedSeen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}');
+    if (savedSeen && typeof savedSeen === 'object') seen = savedSeen;
+  } catch (e) { /* 本地存储不可用时只在本次会话内记 */ }
+
+  function lineKey(line) {
+    return (line.who || '') + '|' + (line.inner ? 'i' : (line.nar ? 'n' : 's')) + '|' + lineText(line);
+  }
+
+  function recordLine(line) {
+    var text = lineText(line);
+    if (!text) return;
+    history.push({ who: line.inner ? '心声' : (line.who || ''), text: text });
+    if (history.length > 200) history.shift();
+    seen[lineKey(line)] = 1;
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* ignore */ }
+  }
+
+  function logPanel() {
+    var html = history.slice(-60).map(function (h) {
+      return '<div class="panel-row"><span>' + (h.who || '旁白') + '</span><span>' + h.text + '</span></div>';
+    }).join('') || '<p class="panel-note">还没有可回看的台词。</p>';
+    panel({
+      title: '回看',
+      tag: '最近 ' + Math.min(60, history.length) + ' 句',
+      body: html,
+      actions: [{ text: '关掉', value: 'ok' }]
+    });
+  }
+
+  btnLog.addEventListener('click', function (ev) { ev.stopPropagation(); logPanel(); });
+  btnFast.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    fastMode = !fastMode;
+    btnFast.classList.toggle('on', fastMode);
+  });
+  btnSkipRead.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    skipRead = !skipRead;
+    btnSkipRead.classList.toggle('on', skipRead);
+  });
 
   var audioCtx = null;
 
@@ -140,6 +191,8 @@ var UI = (function () {
 
   function say(line) {
     return new Promise(function (resolve) {
+      var alreadySeen = !!seen[lineKey(line)];
+      recordLine(line);
       pushModal();
       var kind = kindOf(line);
       dlg.dataset.kind = kind;
@@ -147,6 +200,7 @@ var UI = (function () {
       speaker.textContent = kind === 'inner' ? '心声' : (line.who || '');
       setFace(line.who, line.mood);
 
+      var settled = false;
       var full = lineText(line);
       var i = 0;
       typing = true;
@@ -172,19 +226,22 @@ var UI = (function () {
       }
 
       function cleanup() {
+        if (settled) return false;
+        settled = true;
         window.removeEventListener('keydown', onKey, true);
         document.removeEventListener('pointerdown', onDown, true);
         dlg.classList.add('hidden');
         popModal();
+        return true;
       }
 
       function advance() {
+        if (settled) return;
         if (typing) {
           finishTyping();
           return;
         }
-        cleanup();
-        resolve();
+        if (cleanup()) resolve();
       }
 
       function onKey(ev) {
@@ -197,7 +254,7 @@ var UI = (function () {
       }
 
       function onDown(ev) {
-        if (ev.target.closest && ev.target.closest('#choices, #panel, #title, #panel-actions, #opt-toggle')) return;
+        if (ev.target.closest && ev.target.closest('#choices, #panel, #title, #panel-actions, #opt-toggle, #dlg-tools')) return;
         ev.preventDefault();
         ev.stopPropagation();
         advance();
@@ -205,6 +262,14 @@ var UI = (function () {
 
       window.addEventListener('keydown', onKey, true);
       document.addEventListener('pointerdown', onDown, true);
+
+      /* 快进与已读跳过：只自动推进对白，遇到选项与面板仍然停下 */
+      if (fastMode || (skipRead && alreadySeen)) {
+        finishTyping();
+        setTimeout(function () {
+          if (!settled && cleanup()) resolve();
+        }, 40);
+      }
     });
   }
 

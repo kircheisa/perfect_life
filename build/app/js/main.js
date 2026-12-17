@@ -145,6 +145,7 @@ var Game = (function () {
   }
 
   async function startNew() {
+    if (window.SceneAssets) await SceneAssets.whenReady();
     State.reset();
     Save.clear();
     try {
@@ -155,6 +156,7 @@ var Game = (function () {
   }
 
   async function startAt(day) {
+    if (window.SceneAssets) await SceneAssets.whenReady();
     Save.truncate(day);
     var snap = Save.day(day);
     if (!snap) {

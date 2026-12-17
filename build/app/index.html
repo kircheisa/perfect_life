@@ -30,6 +30,11 @@
     <div id="toast" class="hidden"></div>
 
     <div id="dialogue" class="hidden" data-kind="say">
+      <div id="dlg-tools">
+        <button id="btn-log" type="button" title="回看已读台词">回看</button>
+        <button id="btn-fast" type="button" title="快进">快进</button>
+        <button id="btn-skipread" type="button" title="已读台词自动跳过">已读跳过</button>
+      </div>
       <div id="dface-box"><canvas id="dface" width="64" height="64"></canvas></div>
       <div id="speaker"></div>
       <div class="dtext-col">
@@ -87,7 +92,8 @@
           键盘：WASD／方向键移动，E 或空格交谈，数字键选选项，Esc 关闭面板／跳过可选节拍。<br />
           鼠标：点击地面移动，点击人物交谈。触屏：点按移动与交谈。<br />
           第一章第 1–10 日可完整游玩；「继续」载入最近一日，「回到某一天」可回溯。<br />
-          「增补」按钮可整体关掉第一日的 19 处生活节拍，关掉后与上一版逐字一致。
+          「增补」按钮可整体关掉第一日的 19 处生活节拍，关掉后与上一版逐字一致。<br />
+          个人非商业同人作品，仅供学习交流；原著《从小学三年级开始的美好人生》版权归原作者所有。
         </p>
       </div>
     </div>
@@ -95,6 +101,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/pixel.js"></script>
+  <script src="js/sceneassets.js"></script>
   <script src="js/scenes.js"></script>
   <script src="js/stage.js"></script>
   <script src="js/ui.js"></script>
