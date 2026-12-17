@@ -1,10 +1,39 @@
-# 旧版存档 perfect_life.graybox.v1 识别（CH1-C-09）
-构建 fead712；Chrome 157 headless 1366×768。清空站点数据后只写入 v1 键，刷新观察标题页。
+# 旧版存档 perfect_life.graybox.v1 迁移（CH1-C-09／S-08）
+环境：Chrome 157.0.8103.38 headless，1366×768；产物为 build/app（v1 迁移改动后、提交前的工作树，内容与本轮提交一致）；
+驱动：/tmp/ch1c09.js（CDP，先 localStorage.clear()，只写 v1 键后刷新）。
+截图：qa/shots/CH1-C-09-chrome-1366x768-keyboard.png（迁移后的标题页）。
+
+## 1. 只写 perfect_life.graybox.v1 后刷新
+
+写入的旧档刻意缺一半字段，只保留：day、wallet、rel、flags、items、exp、km、piano。
 
   titleVisible: true（标题页正常显示，无白屏）
-  btn-continue: disabled=true，文案「继续（无存档）」
-  btn-days: disabled=true
-  perfect_life.graybox.v2: null（未迁移）
-  perfect_life.graybox.v1: 保留未读取
+  btn-continue: disabled=false，文案「继续（第1日 · 日初存档）」
+  btn-days: disabled=false
+  迁移提示：可见，「已识别旧版存档（v1 · 第 1 日）：已按 schemaVersion 4 补齐缺失字段；点「继续」接着玩，
+            点「开始新游戏」从第一日重开。旧档保留作备份。」
+  Game.migration(): {"from":"v1","day":1}
+  perfect_life.graybox.v2: v=4，latest=1，days=["1"]
+  perfect_life.graybox.meta.v2: schemaVersion=4，migratedFrom=v1
+  perfect_life.graybox.v1: 保留未删（备份）；perfect_life.graybox.migrated: {"from":"v1","day":1,...}
+  迁移后快照缺失字段：无（day/chapter/date/weekday/flags/rel/wallet/items/changes/exp/moments/
+    monthGoal/km/piano/todayCheckin/lastRoutine/routine/exam/midterm/tasks/task/settled/chapterDone 齐全）
+  旧档原值保留：day=1、chapter=1、date=9 月 1 日（周三）；硬币 12.5、钢镚 3、经验 350、里程 6、练琴 2；
+    rel={"chu":1,"qing":0,"zhang":0,"wen":1,"zhou":0}；flags={"契约":"双人"}；items={"棒棒糖":2}
+  补齐的默认值：tasks={}、exam={math:0,english:0,chinese:0,total:0,rank:null,zero:false}、
+    midterm={total:0,rank:null,done:false}、settled={}
 
-结论：旧版存档未被识别，也没有「迁移／重开」提示；页面不崩溃。按清单第 9 节，S-08 未实现时记 SKIP。
+## 2. 点「继续」后
+
+  标题页隐藏，第一日流程开始；对话框可见，首句旁白「靠窗第三排。窗开着，蝉声一直没停。」
+  当前：第 1 日 · 9 月 1 日（周三）· 章 1
+  硬币 12.5、钢镚 3、经验 350、里程 6、练琴 2；rel 与 flags、items 与旧档一致
+  日快照键 ["1"]（从迁移生成的日初快照续玩，未重复写第 1 日快照）
+
+## 3. 损坏的 v1（无法解析）刷新
+
+  标题页可见（无白屏）；「继续（无存档）」禁用；未写 v2；无迁移提示。
+  迁移失败时静默回落到全新存档状态，不影响开新游戏。
+
+结论：旧版单档被识别，按 schemaVersion 4 补齐字段并包成日快照；标题页「继续」可直接接着玩，旧键保留备份。
+CH1-C-09 转 PASS。
