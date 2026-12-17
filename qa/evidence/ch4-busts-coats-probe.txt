@@ -1,0 +1,17 @@
+# 第四章冬季胸像与外套叠层自检（ART_DIRECTION 21.7／21.8）
+
+bust4 图集与 3 色外套已加载：{"bust4":true,"navy":true,"green":true,"stone":true}
+
+## 5 人 × 4 表情：冬装与常服逐格对比
+fangluo → calm:冬装 smile:冬装 angry:冬装 cry:冬装
+chuhanya → calm:冬装 smile:冬装 angry:冬装 cry:冬装
+suxiaoqing → calm:冬装 smile:冬装 angry:冬装 cry:冬装
+wenshuyao → calm:冬装 smile:冬装 angry:冬装 cry:冬装
+zhangwei → calm:冬装 smile:冬装 angry:冬装 cry:冬装
+
+未切换格数（应为 0）：0；20 格互不相同：true
+
+## 行走图冬季差异（前四人为叠层，方洛／楚涵雅为整套冬装）
+{"wang":true,"classmate":true,"zhouwei":true,"letianyang":true,"fangluo":true,"chuhanya":true}
+
+浏览器异常：无

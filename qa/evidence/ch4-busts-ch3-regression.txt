@@ -1,0 +1,34 @@
+[第19日] 11 月 1 日 · 章 3 · 硬币 36.4 · 里程 24 · 练琴 0 · 目标 body
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=chuhanya（NPC=true）
+  · 抉择 1 「不是你第一怎么办？」 原著 · 赌约成立
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=podium（NPC=false）
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=signup（NPC=false）
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=egg（NPC=true）
+  · 抉择 1 端去走廊吃 原著 · 楚 +1
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第20日] 11 月 2 日 · 章 3 · 硬币 36.5 · 里程 24 · 练琴 0 · 目标 body
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=bao（NPC=true）
+  · 抉择 1 掰半个给她 原著 · 晴 +1
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=suxiaoqing（NPC=true）
+  · 抉择 1 「以后我多带一份。」 原著 · 晴 +1
+  · 抉择 1 围观到底 原著 · 情报
+  · 面板「十一月 · 月目标」→ 百步穿杨与矫健身姿
+  · 交互点 classroom3：props=[podium、signup、notice2、backwindow] await=signup（NPC=false）
+  · 抉择 1 一百米 原著
+[停住] [false,false,false,false,true,null,20]
+
+=== 逐屏可交互点（CHAPTER3_DESIGN 2.6.1） ===
+19|classroom3：6 → OK（props=podium、signup、notice2、backwindow，await NPC=chuhanya、egg）
+19|home3：5 → OK（props=door、table、calendar、tv、desk）
+20|home3：5 → OK（props=door、table、calendar、tv、desk）
+20|classroom3：6 → OK（props=podium、signup、notice2、backwindow，await NPC=bao、suxiaoqing）
+20|gate3：5 → OK（props=notice2、gate、sign501、gatepost、fenceparent）
+
+=== 结果 ===
+步骤：682；访问故事日：19,20
+超出 3–6 的屏数：0
+硬币：36.5；里程：24；练琴：0
+任务：{"emerge":"达成","further":"达成","body":"达成"}
+称呼阶段：{"chu":2,"qing":3,"zhang":1,"wen":1,"zhou":1}；十一月目标：body
+浏览器异常：无

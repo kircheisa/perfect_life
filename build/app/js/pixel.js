@@ -940,11 +940,23 @@ var PIX = (function () {
   }
 
   /* 19.1：11 人各 320×192，10 列 = 6 走 + 4 待机，4 行 = 下／上／右／左 */
+  /* 21.8：通用冬季外套叠层只给次要角色，主角色用整套冬装行走图（sceneassets 的 WINTER_CHAR） */
+  var COAT_FOR = { wang: 'navy', classmate: 'green', zhouwei: 'stone', letianyang: 'stone' };
+
   function charSheetSprite(key, dir, frame) {
     var img = window.SceneAssets && SceneAssets.char ? SceneAssets.char(key) : null;
     if (!img) return null;
     var row = dir === 'up' ? 1 : (dir === 'right' ? 2 : (dir === 'left' ? 3 : 0));
-    return cellCanvas(img, frame * 32, row * 48);
+    var cv = cellCanvas(img, frame * 32, row * 48);
+    if (cv && COAT_FOR[key] && SceneAssets.winterMode && SceneAssets.winterMode() && SceneAssets.coat) {
+      var coat = SceneAssets.coat(COAT_FOR[key]);
+      if (coat) {
+        var g = cv.getContext('2d');
+        g.imageSmoothingEnabled = false;
+        g.drawImage(coat, frame * 32, row * 48, 32, 48, 0, 0, 32, 48);
+      }
+    }
+    return cv;
   }
 
   function sprite(key, dir, frame) {
@@ -1265,11 +1277,18 @@ var PIX = (function () {
   /* 第三章胸像图集（ART_DIRECTION 20.4）：5 列 × 4 行，出图 key pe／doc 对应游戏 key tiyu／xiaoyi */
   var BUST3_ROWS = { liuhuaijin: 0, wangyi: 1, tiyu: 2, xiaoyi: 3, zhaofeiyang: 4 };
   var BUST_MOODS = { calm: 0, smile: 1, angry: 2, cry: 3 };
+  /* 第四章冬季胸像（ART_DIRECTION 21.7）：5 列人物 × 4 行表情 */
+  var BUST4_COLS = { fangluo: 0, chuhanya: 1, suxiaoqing: 2, wenshuyao: 3, zhangwei: 4 };
 
   function bustSprite(key, mood) {
     var row = -1, col = -1, img;
     var m = BUST_MOODS[mood] === undefined ? 0 : BUST_MOODS[mood];
-    if (BUST_ROWS[key] !== undefined) {
+    var winter = window.SceneAssets && SceneAssets.winterMode && SceneAssets.winterMode();
+    if (winter && BUST4_COLS[key] !== undefined) {
+      img = assetSheet('bust4');
+      row = m;
+      col = BUST4_COLS[key];
+    } else if (BUST_ROWS[key] !== undefined) {
       /* 第二章图集：4 列表情 × 5 行人物 */
       img = assetSheet('bust');
       row = BUST_ROWS[key];
@@ -1289,7 +1308,8 @@ var PIX = (function () {
   }
 
   function bust(key, mood) {
-    var id = key + '|' + (mood || 'calm');
+    var wm = (window.SceneAssets && SceneAssets.winterMode && SceneAssets.winterMode()) ? 'w' : 'a';
+    var id = key + '|' + (mood || 'calm') + '|' + wm;
     if (!BUSTS[id]) BUSTS[id] = bustSprite(key, mood || 'calm') || drawBust(key, mood || 'calm');
     return BUSTS[id];
   }

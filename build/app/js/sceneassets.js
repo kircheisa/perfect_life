@@ -38,7 +38,13 @@ var SceneAssets = (function () {
     bust3: 'assets/ch3/char-ch3-busts-64x64-sheet.png',
     prop3: 'assets/ch3/prop-ch3-sheet.png',
     /* 第四章：18 格道具与贴件图集（ART_DIRECTION 21.4，5 列 × 4 行 96×48 等格） */
-    prop4: 'assets/ch4/prop-ch4-sheet.png'
+    prop4: 'assets/ch4/prop-ch4-sheet.png',
+    /* 第四章：20 张冬季胸像（21.7，5 人 × 4 表情，列＝人物、行＝平静/笑/生气/哭） */
+    bust4: 'assets/ch4/char-ch4-busts-winter-64x64-sheet.png',
+    /* 第四章：通用冬季外套叠层（21.8，320×192 与行走图同格，1 套 3 色） */
+    coatNavy: 'assets/ch4/char-ch4-coat-overlay-navy-320x192.png',
+    coatGreen: 'assets/ch4/char-ch4-coat-overlay-green-320x192.png',
+    coatStone: 'assets/ch4/char-ch4-coat-overlay-stone-320x192.png'
   };
   /* 19.1／19.5：16 名角色各一张 320×192（四向 × 6 走 + 4 待机），按游戏 key 索引。
      19.6 修正版已覆盖 11 张旧图的左向列；baba／mama／wang／laodaye／classmate 为 19.5 新增。 */
@@ -398,6 +404,8 @@ var SceneAssets = (function () {
     },
     setWinter: function (on) { winterMode = !!on; },
     winterMode: function () { return winterMode; },
+    /* 通用冬季外套叠层（21.8）：只有 3 色，按角色在 pixel.js 的 COAT_FOR 里指派 */
+    coat: function (name) { return sheets[name === 'navy' ? 'coatNavy' : (name === 'green' ? 'coatGreen' : 'coatStone')] || null; },
     /* 验收用：该前缀的四层冬季图是否全部就位（任一 404 即回落到程序化派生） */
     winterAsset: function (prefix) { return hasWinterAsset(prefix); },
     whenReady: function () { return readyPromise; }
