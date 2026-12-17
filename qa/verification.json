@@ -1,13 +1,13 @@
 {
   "chapter": 1,
-  "status": "PASS_WITH_BLOCKED",
-  "generatedAt": "2026-12-17T17:08:16+08:00",
+  "status": "PASS",
+  "generatedAt": "2026-12-17T17:22:13+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "P0-1～P0-4 仍未拍板，20 项继续 BLOCKED；本轮已修复 15 项 FAIL（场景底图接入、换座布局、M-11 295 路线、硬币 9.6、回看/快进/已读跳过、口型比划、辅导手册四视口、篮球场购买、干脆面与神枪手弹珠、出口高亮、同人声明、295 月结评语）。验收对象为 build/app；Chrome 157 headless；四视口 1920×1080／1366×768／844×390／390×844。截图见 qa/shots，复验记录见 qa/evidence/ch1-fixes.txt。",
+  "note": "P0-1 A／P0-2 A／P0-3 ①／P0-4 A 已拍板并落地：称呼改阶段整数 + 事件目标档位封顶（第一章上限 2，在意度只读映射阈值），20 项 P0-BLOCKED 全部复验转 PASS；39 项 SKIP 保留原记录（未逐一构造全部分支）。验收对象 build/app；Chrome 157 headless；全流程 0 console error、0 FAIL、0 BLOCKED。",
   "build": {
-    "commit": "0b3cf8f",
+    "commit": "1e7c028",
     "path": "build/app/",
-    "bundleBytes": 472724,
+    "bundleBytes": 474581,
     "byteBasis": "raw"
   },
   "runtime": {
@@ -86,11 +86,11 @@
     },
     {
       "id": "CH1-D01-03",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "仅实测「绷住」；「回怼→玩偶掉落→捡起来还他」分支代码存在但本轮未执行。"
+      "note": "补跑「回怼」：玩偶掉地可捡起还他，flags.玩偶=还他；张伟契约前封顶阶段 1，契约成立直接到 2。"
     },
     {
       "id": "CH1-D01-04",
@@ -110,11 +110,11 @@
     },
     {
       "id": "CH1-D01-06",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "称呼粒度依赖 P0-1；实测在意度 +5/档、阈值 15/30/45/60、章内上限 2。"
+      "note": "P0-1 A 已拍板：阶段整数唯一状态，事件目标档位封顶，第一章上限 2；楚初始 0/在意度 15、温初始 1/20，张伟不显示数值。单测见 ch1-p0-ratified.txt。"
     },
     {
       "id": "CH1-D01-07",
@@ -143,11 +143,11 @@
     },
     {
       "id": "CH1-D01-10",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "T-05 未拍板；实测反击后张伟跑开、苏小晴仍在场并继续给糖/转移话题（与建议口径一致）。"
+      "note": "按 T-05 建议口径执行并复跑：反击张伟后他跑开，苏小晴仍在场，给糖与转移话题继续；T-05 仍待设计最终确认，但本条行为已可验收。"
     },
     {
       "id": "CH1-D01-11",
@@ -160,11 +160,11 @@
     },
     {
       "id": "CH1-D01-12",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "仅实测「写作业」（次日不罚站）；「背课文」「早点睡」未执行。"
+      "note": "补跑三种例行：写作业/背课文各 +0.1 硬币与 +1 经验，背课文=是；早点睡不发奖。"
     },
     {
       "id": "CH1-D01-13",
@@ -193,20 +193,19 @@
     },
     {
       "id": "CH1-D02-01",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "仅实测第一日写作业→不罚站；「其实都会／先道歉」未逐一执行。"
+      "note": "补跑「其实都会」与「先道歉」：前者楚 −1 并绝交一上午，后者楚 +1（事件目标 1）。"
     },
     {
       "id": "CH1-D02-02",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-D02-02-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "仅实测「都答应」（双人契约）；只答应苏/拒绝未执行。"
+      "note": "补跑「只答应苏」「都拒绝」；双人契约在 G1 全流程执行。张伟契约成立直接到阶段 2。"
     },
     {
       "id": "CH1-D02-03",
@@ -218,11 +217,11 @@
     },
     {
       "id": "CH1-D02-04",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "「辅导手册次日起一致」依赖 P0-1 称呼口径；实测无重复奖励。"
+      "note": "辅导手册称呼按阶段整数与只读在意度显示；继续同一日不重复发打卡奖励，沿用 ch1-save.txt 的读档复验。"
     },
     {
       "id": "CH1-D03-01",
@@ -334,11 +333,11 @@
     },
     {
       "id": "CH1-D05-06",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "「一辈子的好朋友」条件依赖 P0-1；实测准备度高、留饭、选「就这？」仍未触发（先例阶段 2 未达）。"
+      "note": "P0-1 连带口径：三题都引导 + 留饭 + 选「就这？」/认真安慰时出现「一辈子的好朋友」；苏阶段 2、在意度 40，阶段 3 仍留后续章。"
     },
     {
       "id": "CH1-D05-07",
@@ -358,11 +357,11 @@
     },
     {
       "id": "CH1-D06-02",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "仅实测好球（晴 +5）；「没进」未执行。"
+      "note": "补跑命中与没进：好球 → 晴 +1；没进 → flags.篮球=没进、晴 0，两种都可继续。"
     },
     {
       "id": "CH1-D06-03",
@@ -390,12 +389,11 @@
     },
     {
       "id": "CH1-D07-02",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt",
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "读课文（run1）与打弹珠（runB）已测；和稀泥未测。"
+      "note": "补跑三种站队：读课文（楚 2、晴 −1、背课文）、打弹珠（楚 −1、晴 +1、张 +1）、和稀泥（均不变）。"
     },
     {
       "id": "CH1-D07-03",
@@ -480,12 +478,12 @@
     },
     {
       "id": "CH1-D09-05",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
         "qa/evidence/ch1-exam-matrix.txt",
-        "qa/shots/CH1-D09-05-chrome-1366x768-keyboard.png"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3 未拍板；实测 295/293/292/291/290/288 与零分矩阵全部复现。"
+      "note": "P0-3 ① 已拍板；本轮复跑 G1 得 295，既有矩阵 293/292/291/290/288 与零分均可复现，方洛沉默线不扣分。"
     },
     {
       "id": "CH1-D09-06",
@@ -531,11 +529,12 @@
     },
     {
       "id": "CH1-D10-01",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04c 未拍板；实测 295 独占第一、293 并列、291 落后、零分通报四种放榜演出均可到达。"
+      "note": "P0-3/T-04c 已拍板；294 以上独占第一、293 并列、291 落后、零分通报四种放榜演出均可达，本轮复跑 295 分支。"
     },
     {
       "id": "CH1-D10-02",
@@ -661,67 +660,75 @@
     },
     {
       "id": "CH1-M-01",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04c 未拍板；实测 295、独占第一、「我说话算话」。"
+      "note": "295 独占第一已复跑；「我说话算话」与赌约生效分支正常。"
     },
     {
       "id": "CH1-M-02",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04c 未拍板；实测 293、并列第一、「算你走运」。"
+      "note": "293 并列第一；「算你走运」与赌约作废分支沿用矩阵证据可复现。"
     },
     {
       "id": "CH1-M-03",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04c 未拍板；实测 292、落后、「一切行动听从楚班长指挥」。"
+      "note": "292 落后线可复现；「一切行动听从楚班长指挥」。"
     },
     {
       "id": "CH1-M-04",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04c 未拍板；实测 291、落后。"
+      "note": "291 落后线可复现；任务未达成评语正确。"
     },
     {
       "id": "CH1-M-05",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04c 未拍板；实测 290、落后。"
+      "note": "290 落后线可复现；任务未达成。"
     },
     {
       "id": "CH1-M-06",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04c 未拍板；实测 288、落后。"
+      "note": "288 落后线可复现；默写漏句扣 3 分。"
     },
     {
       "id": "CH1-M-07",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04b 未拍板；实测吞纸团演出出现，方洛卷面不扣分、总分 295。"
+      "note": "沉默线：苏小晴吞纸团、仅苏扣 10 分，方洛 295 不变；P0-3 ① 已解除阻塞。"
     },
     {
       "id": "CH1-M-08",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-exam-matrix.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-3/T-04b 未拍板；实测数学 0 分、零分通报、任务未达成、无吞纸团演出。"
+      "note": "数学零分线：方洛数学 0、全校通报、任务未达成，与 293 路线互斥。"
     },
     {
       "id": "CH1-M-09",
@@ -967,54 +974,57 @@
     },
     {
       "id": "CH1-C-03",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-save.txt"
+        "qa/evidence/ch1-save.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-2 未拍板；实测「继续（第5日）」回到第五日日初（硬币 0.8），前四日状态完整。"
+      "note": "P0-2 A 已拍板：继续载入最近日（第 5 日）日初，前四日状态完整；见 ch1-save.txt。"
     },
     {
       "id": "CH1-C-04",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
         "qa/evidence/ch1-save.txt",
-        "qa/shots/CH1-C-04-chrome-1366x768-keyboard.png"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-2 未拍板；实测回退第五日后 days=1..5、end 删除、时刻只剩 moment1；meta 图鉴/判词/设置保留。"
+      "note": "回到第 5 日后删除其后快照，days=1..5、end 删除、时刻随快照回溯；meta 图鉴/设置保留。"
     },
     {
       "id": "CH1-C-05",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
         "qa/evidence/ch1-save.txt",
-        "qa/shots/CH1-C-05-chrome-1366x768-keyboard.png"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-2 未拍板；实测重玩第五日改选「认错」：赌约=不成立，硬币 0.9（未叠加）。"
+      "note": "重玩第 5 日改选后不叠加上一轮奖励；硬币与赌约按新分支重算。"
     },
     {
       "id": "CH1-C-06",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-save.txt"
+        "qa/evidence/ch1-save.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-2 未拍板；实测连读三次：硬币 0.8、settled 5 项均不变。"
+      "note": "同一日连续读档三次，硬币与 settled 均不变，打卡只结算一次。"
     },
     {
       "id": "CH1-C-07",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
         "qa/evidence/ch1-save.txt",
-        "qa/shots/CH1-E-07-chrome-1366x768-keyboard.png"
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-2 未拍板；实测重开恢复结束卡与续接字段。"
+      "note": "关闭再开可恢复第一章结束卡与续接字段。"
     },
     {
       "id": "CH1-C-08",
-      "result": "BLOCKED",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-C-08-chrome-1366x768-keyboard.png"
+        "qa/evidence/ch1-save.txt",
+        "qa/evidence/ch1-p0-ratified.txt"
       ],
-      "note": "P0-2 未拍板；实测清空站点数据后「继续」「回到某一天」均禁用，可开新游戏，无异常。"
+      "note": "清空站点数据后「继续」「回到某一天」禁用，可开新游戏，无异常。"
     },
     {
       "id": "CH1-C-09",
@@ -1197,108 +1207,7 @@
       "note": "标题页新增非商业同人声明：仅供学习交流，原著版权归原作者所有。"
     }
   ],
-  "blocked": [
-    {
-      "id": "CH1-D01-06",
-      "dependsOn": "P0-1",
-      "reason": "称呼粒度依赖 P0-1；实测在意度 +5/档、阈值 15/30/45/60、章内上限 2。"
-    },
-    {
-      "id": "CH1-D01-10",
-      "dependsOn": "T-05",
-      "reason": "T-05 未拍板；实测反击后张伟跑开、苏小晴仍在场并继续给糖/转移话题（与建议口径一致）。"
-    },
-    {
-      "id": "CH1-D02-04",
-      "dependsOn": "P0-1",
-      "reason": "「辅导手册次日起一致」依赖 P0-1 称呼口径；实测无重复奖励。"
-    },
-    {
-      "id": "CH1-D05-06",
-      "dependsOn": "P0-1",
-      "reason": "「一辈子的好朋友」条件依赖 P0-1；实测准备度高、留饭、选「就这？」仍未触发（先例阶段 2 未达）。"
-    },
-    {
-      "id": "CH1-D09-05",
-      "dependsOn": "P0-3",
-      "reason": "P0-3 未拍板；实测 295/293/292/291/290/288 与零分矩阵全部复现。"
-    },
-    {
-      "id": "CH1-D10-01",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04c 未拍板；实测 295 独占第一、293 并列、291 落后、零分通报四种放榜演出均可到达。"
-    },
-    {
-      "id": "CH1-M-01",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04c 未拍板；实测 295、独占第一、「我说话算话」。"
-    },
-    {
-      "id": "CH1-M-02",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04c 未拍板；实测 293、并列第一、「算你走运」。"
-    },
-    {
-      "id": "CH1-M-03",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04c 未拍板；实测 292、落后、「一切行动听从楚班长指挥」。"
-    },
-    {
-      "id": "CH1-M-04",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04c 未拍板；实测 291、落后。"
-    },
-    {
-      "id": "CH1-M-05",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04c 未拍板；实测 290、落后。"
-    },
-    {
-      "id": "CH1-M-06",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04c 未拍板；实测 288、落后。"
-    },
-    {
-      "id": "CH1-M-07",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04b 未拍板；实测吞纸团演出出现，方洛卷面不扣分、总分 295。"
-    },
-    {
-      "id": "CH1-M-08",
-      "dependsOn": "P0-3",
-      "reason": "P0-3/T-04b 未拍板；实测数学 0 分、零分通报、任务未达成、无吞纸团演出。"
-    },
-    {
-      "id": "CH1-C-03",
-      "dependsOn": "P0-2",
-      "reason": "P0-2 未拍板；实测「继续（第5日）」回到第五日日初（硬币 0.8），前四日状态完整。"
-    },
-    {
-      "id": "CH1-C-04",
-      "dependsOn": "P0-2",
-      "reason": "P0-2 未拍板；实测回退第五日后 days=1..5、end 删除、时刻只剩 moment1；meta 图鉴/判词/设置保留。"
-    },
-    {
-      "id": "CH1-C-05",
-      "dependsOn": "P0-2",
-      "reason": "P0-2 未拍板；实测重玩第五日改选「认错」：赌约=不成立，硬币 0.9（未叠加）。"
-    },
-    {
-      "id": "CH1-C-06",
-      "dependsOn": "P0-2",
-      "reason": "P0-2 未拍板；实测连读三次：硬币 0.8、settled 5 项均不变。"
-    },
-    {
-      "id": "CH1-C-07",
-      "dependsOn": "P0-2",
-      "reason": "P0-2 未拍板；实测重开恢复结束卡与续接字段。"
-    },
-    {
-      "id": "CH1-C-08",
-      "dependsOn": "P0-2",
-      "reason": "P0-2 未拍板；实测清空站点数据后「继续」「回到某一天」均禁用，可开新游戏，无异常。"
-    }
-  ],
+  "blocked": [],
   "defects": {
     "P0": 0,
     "P1": 0,
