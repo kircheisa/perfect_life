@@ -589,7 +589,107 @@ var SceneArt = (function () {
   }
 
   var BUILDERS = { classroom: classroom, home: home, street: street };
-  var CACHE = {};
+
+  /* ---------- 医务室与门口长廊（第三章唯一新底图，CHAPTER3_DESIGN 5.1） ----------
+     门框在 x=336–344，左为室内（病床、药柜、搪瓷弯盘），右为门外长廊（长椅）。
+     资产替换点：出图后把 scene-infirmary-layer-{far,mid,floor,fore}.png 放进
+     assets/scenes/，在 sceneassets.js 的 PREFIX 里加 infirmary: 'infirmary' 即顶掉本占位。 */  function infirmary(variant) {
+    var evening = variant === 'evening' || variant === 'dusk' || variant === 'sunset';
+    var far = layer();
+    var mid = layer();
+    var floor = layer();
+    var fore = layer();
+    var emit = layer();
+
+    /* 远景：长廊尽头的窗与树影 */
+    var fg = far.g;
+    rect(fg, 0, 0, 480, 270, C.glass1);
+    rect(fg, 376, 26, 96, 96, C.white2);
+    rect(fg, 376, 26, 96, 10, C.white3);
+    rect(fg, 376, 74, 96, 48, C.green1);
+    rect(fg, 392, 60, 28, 20, C.green2);
+    rect(fg, 428, 54, 30, 26, C.green3);
+    dither(fg, 376, 26, 96, 96, C.glass0, 4);
+
+    /* 中景：室内墙、卫生墙、红十字、门框、长廊墙 */
+    var mg = mid.g;
+    rect(mg, 0, 0, 480, 182, C.wallS2);
+    dither(mg, 0, 0, 480, 60, C.wallS1, 6);
+    rect(mg, 0, 150, 480, 32, C.board2);
+    rect(mg, 0, 148, 480, 2, C.board1);
+    dither(mg, 0, 152, 480, 28, C.board1, 4);
+    /* 室内顶灯 */
+    rect(mg, 88, 10, 72, 5, C.white2);
+    rect(mg, 92, 15, 64, 2, C.sys2);
+    /* 白大褂挂钩与红十字牌 */
+    rect(mg, 52, 46, 40, 40, C.white2);
+    rect(mg, 54, 48, 36, 36, C.white3);
+    rect(mg, 70, 54, 6, 24, C.red1);
+    rect(mg, 61, 63, 24, 6, C.red1);
+    rect(mg, 52, 86, 40, 2, C.sys1);
+    /* 输液架 */
+    rect(mg, 296, 40, 2, 120, C.metal1);
+    rect(mg, 288, 40, 18, 2, C.metal2);
+    rect(mg, 290, 42, 6, 12, C.white3);
+    /* 室内外分界的门框（336–344） */
+    rect(mg, 332, 22, 12, 160, C.wood2);
+    rect(mg, 332, 22, 12, 3, C.wood4);
+    rect(mg, 336, 24, 4, 154, C.wood0);
+    /* 门外长廊：墙裙与长窗 */
+    rect(mg, 344, 0, 136, 182, C.wallS1);
+    dither(mg, 344, 30, 136, 50, C.wallS2, 4);
+    rect(mg, 344, 150, 136, 32, C.board1);
+    mg.clearRect(376, 26, 96, 96);
+    rect(mg, 370, 20, 108, 4, C.wood3);
+    rect(mg, 370, 122, 108, 4, C.wood3);
+    rect(mg, 370, 20, 4, 106, C.wood2);
+    rect(mg, 474, 20, 4, 106, C.wood2);
+    rect(mg, 402, 24, 3, 98, C.wood2);
+    rect(mg, 448, 24, 3, 98, C.wood2);
+    /* 走廊尽头那扇门 */
+    rect(mg, 424, 54, 24, 96, C.wood2);
+    rect(mg, 426, 56, 20, 92, C.wood3);
+    rect(mg, 430, 58, 12, 50, C.glass1);
+    rect(mg, 442, 104, 3, 3, C.gold2);
+
+    /* 地面：室内浅色地胶，门外水泥长廊 */
+    var gg = floor.g;
+    rect(gg, 0, 182, 480, 88, C.stone2);
+    rect(gg, 0, 182, 480, 2, C.stone3);
+    for (var gy = 196; gy < 270; gy += 22) rect(gg, 0, gy, 336, 1, C.stone1);
+    for (var gx = 24; gx < 336; gx += 48) rect(gg, gx, 182, 1, 88, C.stone1);
+    dither(gg, 0, 182, 336, 24, C.stone3, 2);
+    rect(gg, 336, 182, 144, 88, C.stone1);
+    for (var cx = 344; cx < 480; cx += 24) rect(gg, cx, 182, 1, 88, C.stone0);
+    rect(gg, 336, 182, 4, 88, C.stone0);
+
+    /* 前景：门框遮挡与墙角 */
+    var og = fore.g;
+    rect(og, -10, 236, 60, 34, C.wallS1);
+    rect(og, -10, 236, 60, 3, C.wallS2);
+
+    var eg = emit.g;
+    rect(eg, 376, 26, 96, 96, evening ? C.sun2 : C.white3);
+    if (evening) dither(eg, 376, 26, 96, 96, C.sun3, 4);
+    rect(eg, 88, 10, 72, 5, C.sys3);
+
+    if (evening) {
+      mg.fillStyle = 'rgba(242,179,91,.14)';
+      mg.fillRect(0, 0, 480, 182);
+      gg.fillStyle = 'rgba(242,179,91,.10)';
+      gg.fillRect(0, 182, 480, 88);
+    }
+
+    return {
+      far: far.cv, mid: mid.cv, floor: floor.cv, fore: fore.cv, emit: emit.cv,
+      beams: [{ x: 376, y: 26, w: 96, h: 96, dx: -92, dy: 150, a: 0.10 }],
+      dust: true,
+      vignette: 0.20,
+      bloom: 0.30
+    };
+  }
+
+  BUILDERS.infirmary = infirmary;  var CACHE = {};
 
   /* 辉光亮度阈值 0.66（AD-15.4.1）：自发光层只留真正发亮的部分 */
   function thresholdEmit(cv, cut) {

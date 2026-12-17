@@ -285,6 +285,123 @@ var SCENES = {
       { id: 'redlist', label: '红纸名单', x: 600, y: 368, drawY: 280, look: '红纸上的名字按笔画排，方洛在第三个。' },
       { id: 'desk', label: '课桌', x: 400, y: 488, ghost: true, look: '三人桌拼在一起，过道留得很宽。' }
     ]
+  },
+
+  /* ---------------- 第三章场景（第 19–27 日 · design/CHAPTER3_DESIGN.md 2.7） ----------------
+     坐标口径：设计稿 480×270 的脚点与交互点 ×2 即玩法 960×540；
+     底图沿用 ART_DIRECTION 四层 PNG（操场／河堤／上学路／走廊校门／家／深秋教室），
+     医务室为本作唯一新底图，暂用程序化占位（scenes.js），PNG 到位后按替换点接回。 */
+  classroom3: {
+    name: '三年级一班教室',
+    art: 'classroom2',
+    artVariant: 'autumn',
+    floor: { x0: 96, x1: 866, y0: 368, y1: 504 },
+    spawn: { x: 300, y: 478 },
+    props: [
+      { id: 'podium', label: '讲台', x: 104, y: 464, ghost: true, look: '讲台上摊着运动会报名册。' },
+      { id: 'signup', label: '报名册', x: 128, y: 470, look: '报名册用粉笔在黑板角记过一遍，字迹潦草。' },
+      { id: 'notice2', label: '公告栏', x: 800, y: 444, ghost: true, look: '公告栏贴着运动会报名表。' },
+      { id: 'backwindow', label: '后窗', x: 856, y: 412, look: '后窗外是操场，跑道被晒得发白。' },
+      { id: 'seatmap', label: '座位表', x: 620, y: 352, ghost: true, look: '座位表是第十八日换座后的那一版。' }
+    ]
+  },
+  classroom3e: {
+    name: '三年级一班教室 · 空',
+    art: 'classroom2',
+    artVariant: 'autumn',
+    floor: { x0: 96, x1: 866, y0: 368, y1: 504 },
+    spawn: { x: 300, y: 478 },
+    props: [
+      { id: 'podium', label: '讲台', x: 104, y: 464, ghost: true, look: '课桌都搬去操场了，讲台还留在原处。' },
+      { id: 'camp', label: '大本营道具', x: 300, y: 486, look: '两顶班牌靠在墙角，蓝白与红白。' },
+      { id: 'notice2', label: '公告栏', x: 800, y: 444, ghost: true, look: '公告栏只剩一圈钉孔。' },
+      { id: 'backdoor', label: '后门', x: 920, y: 430, ghost: true, look: '后门开着，走廊里有人来回跑。' }
+    ]
+  },
+  gate3: {
+    name: '走廊与校门',
+    art: 'corridor',
+    artVariant: 'morning',
+    floor: { x0: 40, x1: 920, y0: 368, y1: 504 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'notice2', label: '宣传栏', x: 576, y: 340, ghost: true, look: '宣传栏右下角贴着运动会名单。' },
+      { id: 'gate', label: '传达室窗口', x: 742, y: 476, look: '传达室窗口开着一半，里面摊着一本记录本。' },
+      { id: 'sign501', label: '校牌', x: 748, y: 408, ghost: true, look: '校牌上的字被雨洗得发白。' },
+      { id: 'gatepost', label: '砖柱', x: 804, y: 462, look: '砖柱上历届学生刻的字只剩横竖。' },
+      { id: 'fenceparent', label: '栅栏外家长', x: 856, y: 470, look: '栅栏外的家长把水壶从缝里递进来。' }
+    ]
+  },
+  field3: {
+    name: '操场',
+    art: 'playground',
+    artVariant: 'day',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 512 },
+    spawn: { x: 300, y: 478 },
+    props: [
+      { id: 'scoreboard', label: '记分牌', x: 700, y: 472, look: '记分牌上的粉笔字被擦过又写，留下灰影。' },
+      { id: 'rostrum', label: '主席台', x: 300, y: 448, look: '主席台上挂着红横幅，保温杯放在台角。' },
+      { id: 'bench', label: '沙坑', x: 120, y: 476, look: '沙坑边散着几颗碎石。' },
+      { id: 'gate', label: '检录口', x: 860, y: 488, look: '检录口支着一张长桌，报名表压在桌角。' },
+      { id: 'startline', label: '起跑线', x: 240, y: 500, look: '起跑线被鞋底磨得发白。' },
+      { id: 'camp', label: '大本营', x: 192, y: 492, look: '一班的大本营，蓝白班牌靠在桌边。' },
+      { id: 'rope', label: '拔河区', x: 208, y: 488, look: '粗麻绳上有一处补过的接头，用红布条缠着。' },
+      { id: 'baton', label: '接力区', x: 776, y: 484, look: '接力区的白线被踩得很脏。' }
+    ]
+  },
+  infirmary: {
+    name: '医务室与门口长廊',
+    art: 'infirmary',
+    artVariant: 'morning',
+    floor: { x0: 60, x1: 920, y0: 380, y1: 492 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'sickbed', label: '病床', x: 240, y: 472, look: '病床铺着白单，床沿有一道压痕。' },
+      { id: 'cabinet', label: '药柜', x: 608, y: 448, ghost: true, look: '药柜上并排放着碘伏、酒精、双氧水。' },
+      { id: 'tray', label: '搪瓷弯盘', x: 680, y: 476, look: '弯盘里泡着棉签，水面浮着一层。' },
+      { id: 'backdoor', label: '门', x: 864, y: 464, ghost: true, look: '门半开着，长廊上的声音听得见。' },
+      { id: 'bench3', label: '长椅', x: 896, y: 480, look: '长椅上有一道被坐得发亮的痕。' }
+    ]
+  },
+  home3: {
+    name: '家 · 客厅',
+    art: 'home',
+    floor: { x0: 84, x1: 878, y0: 376, y1: 504 },
+    spawn: { x: 470, y: 480 },
+    props: [
+      { id: 'door', label: '门', x: 40, y: 464, look: '楼道里的声控灯亮了一下。' },
+      { id: 'table', label: '饭桌', x: 260, y: 472, look: '饭桌上摊着胶卷相机的背带。' },
+      { id: 'calendar', label: '挂历', x: 400, y: 452, look: '挂历翻到十一月，27 日被红笔圈上，期末那格还空着。' },
+      { id: 'tv', label: '电视', x: 552, y: 476, look: '电视上在放天气预报。' },
+      { id: 'desk', label: '书桌', x: 660, y: 480, look: '书桌抽屉最里面放着一颗棒棒糖。' },
+      { id: 'camera', label: '相机', x: 420, y: 470, look: '胶卷相机的背带磨白了一段，被线缠过。' }
+    ]
+  },
+  river3: {
+    name: '河堤',
+    art: 'river',
+    artVariant: 'morning',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 512 },
+    spawn: { x: 300, y: 478 },
+    props: [
+      { id: 'willow', label: '老柳树', x: 144, y: 476, look: '柳枝垂到水面上，雾还没散。' },
+      { id: 'slope', label: '堤坡', x: 432, y: 488, look: '草被踩出一条窄道，露水打湿鞋尖。' },
+      { id: 'railing', label: '水泥栏杆', x: 784, y: 464, look: '栏杆上有人用粉笔写了日期，被雨冲淡。' }
+    ]
+  },
+  route3: {
+    name: '上学路',
+    art: 'schoolroute',
+    artVariant: 'morning',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 486 },
+    spawn: { x: 300, y: 466 },
+    props: [
+      { id: 'counter', label: '富景花园门禁', x: 176, y: 472, look: '保安室记录本翻开着，笔用绳拴着。' },
+      { id: 'records', label: '记录本', x: 150, y: 470, look: '记录本上记着时间与名字。' },
+      { id: 'willow', label: '林荫道', x: 432, y: 470, look: '树影落在路面上，一段一段。' },
+      { id: 'stall', label: '早点摊', x: 624, y: 476, look: '蒸笼冒着白汽，摊主的眼镜被糊白。' },
+      { id: 'backdoor', label: '校门', x: 904, y: 464, ghost: true, look: '校门在路尽头，值日生已经站好了。' }
+    ]
   }
 };
 
@@ -307,6 +424,16 @@ SCENES.corridor2.exits = [{ x: 40, y: 450, label: '教室' }, { x: 920, y: 450, 
 SCENES.contest2.exits = [{ x: 40, y: 470, label: '上场' }, { x: 920, y: 490, label: '下场' }];
 SCENES.classroom2.exits = [{ x: 40, y: 460, label: '走廊' }, { x: 920, y: 440, label: '后门' }];
 SCENES.room501.exits = [{ x: 40, y: 460, label: '回走廊' }];
+
+/* 第三章场景出口（脚点带边缘，I-03 出口高亮） */
+SCENES.classroom3.exits = [{ x: 40, y: 460, label: '走廊' }, { x: 920, y: 440, label: '后门' }];
+SCENES.classroom3e.exits = [{ x: 40, y: 460, label: '走廊' }, { x: 920, y: 440, label: '后门' }];
+SCENES.gate3.exits = [{ x: 40, y: 450, label: '教室' }, { x: 920, y: 450, label: '校门' }];
+SCENES.field3.exits = [{ x: 60, y: 470, label: '医务室' }, { x: 920, y: 470, label: '检录口' }];
+SCENES.infirmary.exits = [{ x: 900, y: 452, label: '长廊' }];
+SCENES.home3.exits = [{ x: 40, y: 460, label: '门' }];
+SCENES.river3.exits = [{ x: 40, y: 470, label: '滨河路' }, { x: 920, y: 470, label: '堤尾' }];
+SCENES.route3.exits = [{ x: 60, y: 460, label: '小区' }, { x: 920, y: 460, label: '校门' }];
 
 /* 称呼阶段（P0-1 A，2026-12-17 已拍板）：阶段整数 0–3 是唯一状态；
    ±1 表示升/降一档，升档单次不越过事件目标档位，第一章封顶 2。
@@ -361,9 +488,23 @@ var CHAPTER2_DAYS = {
   18: { date: '10 月 29 日', week: '五', skip: 1 }
 };
 
-/* 第一、二章共用取日接口：main.js 的续玩与「回到某一天」都走这里 */
+/* 第三章日历（design/CHAPTER3_DESIGN.md 1.2；skip 为距上一次上课日的过场上课日数）。
+   第 26、27 日是同一个运动会日：按故事日各建一个键，日期相同（2.2）。 */
+var CHAPTER3_DAYS = {
+  19: { date: '11 月 1 日',  week: '一', skip: 0 },
+  20: { date: '11 月 2 日',  week: '二', skip: 0 },
+  21: { date: '11 月 6 日',  week: '六', skip: 3 },
+  22: { date: '11 月 8 日',  week: '一', skip: 0 },
+  23: { date: '11 月 16 日', week: '二', skip: 5 },
+  24: { date: '11 月 17 日', week: '三', skip: 0 },
+  25: { date: '11 月 26 日', week: '五', skip: 6 },
+  26: { date: '11 月 27 日', week: '六', skip: 0 },
+  27: { date: '11 月 27 日', week: '六', skip: 0 }
+};
+
+/* 第一、二、三章共用取日接口：main.js 的续玩与「回到某一天」都走这里 */
 function dayDef(d) {
-  return CHAPTER_DAYS[d] || CHAPTER2_DAYS[d] || null;
+  return CHAPTER_DAYS[d] || CHAPTER2_DAYS[d] || CHAPTER3_DAYS[d] || null;
 }
 
 function makeState() {

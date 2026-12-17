@@ -310,6 +310,72 @@ var PIX = (function () {
       pants: 'dusk1', pants1: 'dusk0', pants0: 'ink',
       shoe: 'wood0', shoe0: 'ink',
       hair: 'short', scarf: false, build: 'broad'
+    },
+    /* 第三章新增：程序化占位（四向 6 走 + 4 待机、64×64 胸像同源），
+       外形抓手取自 design/CHARACTERS.md 2、3 节。资产替换点：
+       出图后把 320×192 行走图挂到 sceneassets.js 的 CHAR3，胸像挂到 ch3 图集即可。 */
+    liuhuaijin: {
+      name: '刘怀瑾', skin: SKIN_LIGHT, headW: 15, tw: 12,
+      top2: 'navy2', top3: 'navy3', top1: 'navy1', top0: 'navy0',
+      pants: 'navy2', pants1: 'navy1', pants0: 'navy0',
+      shoe: 'wood0', shoe0: 'ink',
+      hair: 'short', scarf: false, glasses: true, build: 'slim'
+    },
+    wangyi: {
+      name: '王姨', skin: SKIN_LIGHT, headW: 16, tw: 15,
+      top2: 'brick2', top3: 'brick3', top1: 'brick1', top0: 'brick0',
+      pants: 'dusk1', pants1: 'dusk0', pants0: 'ink',
+      shoe: 'wood0', shoe0: 'ink',
+      hair: 'bun', scarf: false, build: 'round'
+    },
+    tiyu: {
+      name: '体育老师', skin: SKIN_TAN, headW: 18, tw: 19,
+      top2: 'metal1', top3: 'metal2', top1: 'metal0', top0: 'ink',
+      pants: 'navy2', pants1: 'navy1', pants0: 'navy0',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'buzz', scarf: false, build: 'broad'
+    },
+    xiaoyi: {
+      name: '校医李老师', skin: SKIN_LIGHT, headW: 16, tw: 13,
+      top2: 'white2', top3: 'white3', top1: 'white1', top0: 'white0',
+      pants: 'dusk1', pants1: 'dusk0', pants0: 'ink',
+      shoe: 'wood0', shoe0: 'ink',
+      hair: 'bun', scarf: false, glasses: true, build: 'slim'
+    },
+    zhaofeiyang: {
+      name: '赵飞扬', skin: SKIN_TAN, headW: 17, tw: 16,
+      top2: 'red1', top3: 'red2', top1: 'red0', top0: 'ink',
+      pants: 'white1', pants1: 'white0', pants0: 'metal1',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'buzz', scarf: false, build: 'broad'
+    },
+    yuzejin: {
+      name: '于泽禁', skin: SKIN_TAN, headW: 18, tw: 18,
+      top2: 'blue2', top3: 'blue3', top1: 'blue1', top0: 'blue0',
+      pants: 'wood2', pants1: 'wood1', pants0: 'wood0',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'buzz', scarf: false, build: 'broad'
+    },
+    dongdali: {
+      name: '董大力', skin: SKIN_TAN, headW: 19, tw: 21,
+      top2: 'red1', top3: 'red2', top1: 'red0', top0: 'ink',
+      pants: 'white1', pants1: 'white0', pants0: 'metal1',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'buzz', scarf: false, build: 'broad'
+    },
+    zhouxiaohu: {
+      name: '周小虎', skin: SKIN_TAN, headW: 18, tw: 18,
+      top2: 'red1', top3: 'red2', top1: 'red0', top0: 'ink',
+      pants: 'white1', pants1: 'white0', pants0: 'metal1',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'buzz', scarf: false, build: 'round'
+    },
+    sunhao: {
+      name: '孙浩', skin: SKIN_TAN, headW: 17, tw: 16,
+      top2: 'red1', top3: 'red2', top1: 'red0', top0: 'ink',
+      pants: 'white1', pants1: 'white0', pants0: 'metal1',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'short', scarf: false, build: 'broad'
     }
   };
 
@@ -1238,9 +1304,212 @@ var PIX = (function () {
     return cv;
   }
 
+  /* 第三章新增道具（CHAPTER3_DESIGN 5.3 的 16 件 + 场景件）：一律小尺寸程序化占位。
+     资产替换点：出图后按 48×48 等格入 assets/ch3/prop-ch3-sheet.png，
+     在 PROP_SHEET 里登记 [格号, 宽, 高] 即可顶掉这里的占位。 */
+  var NEW_PROP = {
+    signup:      { w: 18, h: 14, s: 'paper', a: 'white2', b: 'sys2' },
+    backwindow:  { w: 40, h: 44, s: 'window', a: 'glass0', b: 'wood2' },
+    egg:         { w: 12, h: 10, s: 'dome', a: 'white2', b: 'white3' },
+    bao:         { w: 16, h: 10, s: 'dome', a: 'white1', b: 'white3' },
+    wrist:       { w: 12, h: 6, s: 'band', a: 'blue1', b: 'blue3' },
+    shoes:       { w: 18, h: 12, s: 'shoe', a: 'blue2', b: 'white1' },
+    tissue:      { w: 10, h: 8, s: 'paper', a: 'white3', b: 'white1' },
+    money:       { w: 14, h: 6, s: 'paper', a: 'green3', b: 'green1' },
+    soymilk:     { w: 10, h: 16, s: 'bag', a: 'white1', b: 'white3' },
+    stopwatch:   { w: 10, h: 12, s: 'watch', a: 'metal1', b: 'white2' },
+    flag:        { w: 14, h: 12, s: 'flag', a: 'red2', b: 'wood2' },
+    iodine:      { w: 8, h: 14, s: 'bottle', a: 'brick1', b: 'white2' },
+    gauze:       { w: 14, h: 8, s: 'paper', a: 'white3', b: 'white0' },
+    cheerpaper:  { w: 16, h: 14, s: 'paper', a: 'white1', b: 'red2' },
+    plum:        { w: 8, h: 8, s: 'dome', a: 'dusk0', b: 'dusk2' },
+    baton:       { w: 18, h: 4, s: 'stick', a: 'wood3', b: 'gold2' },
+    rope:        { w: 48, h: 6, s: 'rope', a: 'khaki1', b: 'red2' },
+    scoreboard:  { w: 34, h: 22, s: 'board', a: 'board1', b: 'chalk1' },
+    rostrum:     { w: 44, h: 22, s: 'rostrum', a: 'wood3', b: 'red1' },
+    startline:   { w: 22, h: 4, s: 'stick', a: 'white2', b: 'white0' },
+    camp:        { w: 48, h: 30, s: 'tent', a: 'blue2', b: 'white2' },
+    bench3:      { w: 44, h: 14, s: 'bench', a: 'wood3', b: 'wood1' },
+    cabinet:     { w: 40, h: 44, s: 'cabinet', a: 'white2', b: 'glass0' },
+    tray:        { w: 18, h: 8, s: 'tray', a: 'white3', b: 'metal1' },
+    sickbed:     { w: 56, h: 18, s: 'bed', a: 'white2', b: 'sys2' },
+    gatepost:    { w: 16, h: 44, s: 'post', a: 'brick2', b: 'brick0' },
+    fenceparent: { w: 16, h: 30, s: 'post', a: 'metal1', b: 'metal0' },
+    willow:      { w: 40, h: 62, s: 'tree', a: 'green1', b: 'wood1' },
+    slope:       { w: 60, h: 10, s: 'slope', a: 'green2', b: 'green0' },
+    railing:     { w: 48, h: 14, s: 'fence', a: 'metal1', b: 'metal2' },
+    stall:       { w: 44, h: 30, s: 'stall', a: 'wood3', b: 'white2' },
+    records:     { w: 16, h: 10, s: 'paper', a: 'white1', b: 'sys0' }
+  };
+
+  function newProp(id) {
+    var d = NEW_PROP[id];
+    var W = d.w;
+    var H = d.h;
+    var cv = newCanvas(W + 8, H + 8);
+    var g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.translate(4 + W / 2, H + 4);
+    var a = C[d.a] || C.sys1;
+    var b = C[d.b] || C.ink;
+    function r(x, y, w, h, c) { rect(g, x, y, w, h, c); }
+
+    if (d.s === 'paper') {
+      r(-W / 2, -H, W, H, a);
+      r(-W / 2, -H, W, 1, b);
+      r(-W / 2 + 2, -H + 3, W - 4, 1, b);
+      r(-W / 2 + 2, -H + 6, W - 7, 1, b);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'dome') {
+      var rows = Math.max(3, H);
+      for (var i = 0; i < rows; i++) {
+        var wdt = Math.round(W * Math.sqrt((i + 1) / rows));
+        r(-wdt / 2, -H + i, wdt, 1, i < 2 ? b : a);
+      }
+      r(-W / 2 + 1, -1, W - 2, 1, C.ink);
+    } else if (d.s === 'band') {
+      r(-W / 2, -H, W, H, a);
+      r(-W / 2, -H, W, 1, b);
+      r(-W / 2, -2, W, 1, C.ink);
+      for (var bx = -W / 2 + 2; bx < W / 2 - 1; bx += 3) r(bx, -H + 2, 1, H - 3, b);
+    } else if (d.s === 'shoe') {
+      r(-W / 2 + 1, -H + 2, W - 3, H - 4, a);
+      r(-W / 2 + 3, -H + 4, W - 8, H - 9, b);
+      r(-W / 2, -3, W, 3, C.white2);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'bag') {
+      r(-W / 2 + 1, -H + 6, W - 2, H - 7, a);
+      r(-W / 2 + 1, -H + 6, W - 2, 1, b);
+      r(-W / 2 + 2, -H + 1, 2, 5, b);
+      r(W / 2 - 4, -H + 1, 2, 5, b);
+      r(-W / 2 + 1, -2, W - 2, 1, C.ink);
+    } else if (d.s === 'watch') {
+      r(-W / 2, -H, W, H, a);
+      r(-W / 2 + 1, -H + 2, W - 2, H - 4, b);
+      r(-W / 2 + 1, -H + 2, W - 2, 1, C.ink);
+      r(-1, -H + 4, 1, 4, C.ink);
+      r(W / 2 - 2, -H, 2, 2, C.metal0);
+      r(-W / 2 + 1, -1, W - 2, 1, C.ink);
+    } else if (d.s === 'flag') {
+      r(-W / 2 + 1, -H, 2, H, b);
+      r(-W / 2 + 3, -H + 1, W - 5, 7, a);
+      r(-W / 2 + 3, -H + 1, W - 5, 1, C.gold2);
+      r(-W / 2 + 3, -H + 1, 1, 7, C.gold2);
+    } else if (d.s === 'bottle') {
+      r(-2, -H, 4, 5, b);
+      r(-W / 2, -H + 4, W, H - 5, a);
+      r(-W / 2, -H + 7, W, 4, b);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'stick') {
+      r(-W / 2, -H, W, H, a);
+      r(-W / 2, -H, 2, H, b);
+      r(W / 2 - 2, -H, 2, H, b);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'rope') {
+      r(-W / 2, -3, W, 3, a);
+      r(-W / 2, -3, W, 1, C.khaki3);
+      r(-W / 2, -1, W, 1, C.ink);
+      r(-4, -4, 8, 5, b);
+    } else if (d.s === 'board') {
+      r(-W / 2, -H, W, H, C.wood2);
+      r(-W / 2 + 1, -H + 1, W - 2, H - 2, a);
+      r(-W / 2 + 3, -H + 4, 8, 1, b);
+      r(-W / 2 + 3, -H + 7, 5, 1, b);
+      r(-W / 2 + 3, -H + 10, 8, 1, b);
+      r(6, -H + 4, 6, 1, b);
+      r(6, -H + 7, 4, 1, b);
+      r(-W / 2 - 2, -4, 2, 4, C.wood1);
+      r(W / 2, -4, 2, 4, C.wood1);
+    } else if (d.s === 'rostrum') {
+      r(-W / 2, -H + 6, W, 6, C.wood3);
+      r(-W / 2, -H + 12, W, 2, C.wood1);
+      r(-W / 2 + 4, -H + 14, 4, 8, C.wood2);
+      r(W / 2 - 8, -H + 14, 4, 8, C.wood2);
+      r(-W / 2 + 2, -H, W - 4, 6, b);
+      r(-W / 2 + 4, -H + 2, 8, 2, C.gold3);
+      r(W / 2 - 8, -H + 1, 6, 5, C.metal2);
+    } else if (d.s === 'tent') {
+      for (var ty = 0; ty < H - 6; ty++) {
+        var tw = Math.round(W * (ty + 1) / (H - 6));
+        r(-tw / 2, -H + ty, tw, 1, (ty % 6 < 3) ? a : b);
+      }
+      r(-W / 2, -7, 2, 7, C.wood1);
+      r(W / 2 - 2, -7, 2, 7, C.wood1);
+    } else if (d.s === 'bench') {
+      r(-W / 2, -H, W, 4, a);
+      r(-W / 2, -H, W, 1, C.wood4);
+      r(-W / 2 + 2, -H + 4, 2, H - 4, b);
+      r(W / 2 - 4, -H + 4, 2, H - 4, b);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'cabinet') {
+      r(-W / 2, -H, W, H, C.wood2);
+      r(-W / 2 + 2, -H + 2, W - 4, H - 4, a);
+      r(-W / 2 + 2, -H + 14, W - 4, 3, C.wood3);
+      r(-W / 2 + 2, -H + 27, W - 4, 3, C.wood3);
+      r(-W / 2 + 5, -H + 6, 4, 8, C.brick2);
+      r(-W / 2 + 11, -H + 6, 4, 8, C.white3);
+      r(-W / 2 + 17, -H + 6, 4, 8, C.glass1);
+      r(-W / 2 + 5, -H + 19, 6, 6, b);
+    } else if (d.s === 'tray') {
+      r(-W / 2, -H + 3, W, H - 4, a);
+      r(-W / 2, -H + 3, W, 1, b);
+      r(-W / 2 + 2, -H + 5, W - 4, 2, C.glass1);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'bed') {
+      r(-W / 2, -H + 6, W, 6, a);
+      r(-W / 2, -H + 6, W, 1, C.white3);
+      r(-W / 2 + 2, -H + 1, 14, 5, C.white3);
+      r(-W / 2 + 2, -H + 12, 3, 6, C.metal1);
+      r(W / 2 - 5, -H + 12, 3, 6, C.metal1);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'post') {
+      r(-W / 2, -H, W, H, a);
+      r(-W / 2, -H, 1, H, b);
+      r(W / 2 - 1, -H, 1, H, b);
+      for (var py = -H + 4; py < -4; py += 6) r(-W / 2 + 2, py, W - 4, 1, b);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'tree') {
+      r(-3, -H + 26, 6, H - 26, b);
+      r(-3, -H + 26, 2, H - 26, C.wood2);
+      r(-W / 2 + 4, -H, W - 8, 22, a);
+      r(-W / 2 + 10, -H - 4, W - 20, 8, C.green2);
+      r(-W / 2 + 8, -H + 18, W - 16, 6, C.green0);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'slope') {
+      for (var sy = 0; sy < H; sy++) {
+        var sw = Math.round(W * (sy + 1) / H);
+        r(-sw / 2, -H + sy, sw, 1, sy < 2 ? b : a);
+      }
+      r(-W / 2, -1, W, 1, C.green0);
+    } else if (d.s === 'fence') {
+      r(-W / 2, -H, W, 2, b);
+      r(-W / 2, -H + 5, W, 2, a);
+      for (var fx = -W / 2; fx < W / 2; fx += 8) r(fx, -H, 2, H, a);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'stall') {
+      r(-W / 2, -H + 8, W, 4, a);
+      r(-W / 2, -H + 8, W, 1, C.wood4);
+      r(-W / 2 + 2, -H + 12, 3, H - 12, C.wood1);
+      r(W / 2 - 5, -H + 12, 3, H - 12, C.wood1);
+      r(-W / 2 + 4, -H + 2, W - 8, 6, b);
+      r(-W / 2 + 8, -H - 3, 6, 5, C.white3);
+      r(-W / 2 + 16, -H - 5, 6, 7, C.white2);
+      r(-W / 2, -1, W, 1, C.ink);
+    } else if (d.s === 'window') {
+      r(-W / 2, -H, W, H, b);
+      r(-W / 2 + 3, -H + 3, W - 6, H - 6, a);
+      r(-1, -H + 3, 2, H - 6, b);
+      r(-W / 2 + 3, -H + H / 2, W - 6, 2, b);
+    } else {
+      r(-W / 2, -H, W, H, a);
+    }
+    return cv;
+  }
+
   function prop(id, variant) {
     var assetProp = propSprite(id);
     if (assetProp) return assetProp;
+    if (NEW_PROP[id]) return newProp(id);
     var W = { podium: 80, table: 84, desk: 76, counter: 140, lamp: 40, chart: 40, backdoor: 60, hoop: 76, bench: 76, shelf: 96, bed: 88,
       tv: 36, centerline: 24, watermelon: 26, duty: 26, trash: 18, seatmap: 20, notice2: 38, sign501: 18, gate: 60 }[id] || 64;
     var H = { podium: 46, table: 40, desk: 40, counter: 96, lamp: 100, chart: 46, backdoor: 84, hoop: 96, bench: 24, shelf: 104, bed: 36,

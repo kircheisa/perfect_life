@@ -3,7 +3,7 @@
   "status": "PASS",
   "generatedAt": "2026-12-17T19:15:00+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。",
+  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。",
   "build": {
     "commit": "6bcfba7",
     "path": "build/app/",
@@ -2056,6 +2056,862 @@
         },
         "replaces": "16 名角色：11 张修正版（左向列）＋ baba／mama／wangjianguo／laodaye／tongxue 5 张新增；不再回退程序化 6+4"
       }
+    }
+  },
+  "chapter3": {
+    "chapter": 3,
+    "status": "BLOCKED",
+    "generatedAt": "2026-12-17T22:10:00+08:00",
+    "acceptance": "design/CHAPTER3_DESIGN.md",
+    "note": "第三章第 19–27 日灰盒：61 个主干节点、36 条增补节拍、16 处关键抉择、两处 immutable 完美时刻、四个小游戏与十一月月结全部接入。四轮自动跑通（原著 55.2 硬币／62 公里／时刻 4/4；逆向 37.2／34／2-4；第三支 40.2／62／4-4 且拔河负；知书达理轮跑到第 20 日），另加无契约轮（第 24 日泛泛批评跳过）与同组选择两次一致性、存档回退三例、七屏走位、四视口与性能取证。医务室底图为程序化占位，8 名新角色与 16 件道具为程序化占位并保留替换点。T-CH3-01～10 仍未拍板，所涉 11 条用例按设计 7 章规则标 BLOCKED，未标 PASS。",
+    "build": {
+      "commit": "973578b",
+      "path": "build/app/",
+      "bundleBytes": 767125,
+      "byteBasis": "raw（gzip 328450）"
+    },
+    "runtime": {
+      "browsers": [
+        {
+          "name": "Chrome",
+          "version": "157.0.8103.38"
+        }
+      ],
+      "viewports": [
+        "1366x768",
+        "1920x1080",
+        "844x390",
+        "390x844"
+      ],
+      "inputs": [
+        "keyboard"
+      ]
+    },
+    "cases": [
+      {
+        "id": "CH3-SM-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt",
+          "qa/shots/CH3-D27-11-chrome-1366x768-keyboard.png"
+        ],
+        "note": "用第二章结束卡续接，从第 19 日按原著路线连走 9 个故事日到第 27 日月结；三次全程（原著／逆向／第三支）均无跳日、无重复日、无白屏，第 26→27 日同日衔接无「第二天」，结束卡出现。终点 55.2 硬币、62 公里、时刻 4/4、任务达成。"
+      },
+      {
+        "id": "CH3-SM-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-save.txt"
+        ],
+        "note": "第 27 日中段按日初快照还原复现重开：day=27、围堵标记「找老王」在、决赛与拔河尚未发生、26 与 27 日两个键同日（11 月 27 日），未回到 26 日、未丢围堵结果。"
+      },
+      {
+        "id": "CH3-SM-03",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "仅键盘实测；触屏完成第 23 日未跑（headless 未注入触控）。I-06／I-07 类留待真机触屏。"
+      },
+      {
+        "id": "CH3-SM-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-perf.txt"
+        ],
+        "note": "首包 raw 767,125 B（gzip 328,450 B，113 个文件，无新增 PNG），远低于 15 MB；本地冷启动 134 ms（素材就绪并出第一帧），可交互 << 5 s。"
+      },
+      {
+        "id": "CH3-D19-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "三条分支各跑到：应赌（原著）／加注（第三支）／不赌（逆向）。分别写 赌约＝应赌／加注／不赌；不赌时楚 −1，且演出保留「把本子收进书包，收得很慢」。"
+      },
+      {
+        "id": "CH3-D19-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "赌注两个方向都在：赢则记名本永不写你、输则一切行动听指挥；全文无金额，未写成主仆或服从游戏。"
+      },
+      {
+        "id": "CH3-D19-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "走廊（楚 +1、目标 2）／边吃（−1）／收起（0）三条各跑到；无气味描写，用「皱着眉把课本立起来挡着」处理。"
+      },
+      {
+        "id": "CH3-D19-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "动员为点名式排布：向文杰（一百米、立定跳远）、楚涵雅（女子一百米、接力末棒）、张伟（拔河殿后）、于泽禁（拔河打头）、苏小晴（女子两百米、接力首棒）五项各有项目；无演讲式长句。"
+      },
+      {
+        "id": "CH3-D20-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "带早餐（晴 +1）／不管（−1、改口「方洛」＋绝交一天）／给五毛钱（0、钢镚 −5 角）三条各跑到。"
+      },
+      {
+        "id": "CH3-D20-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "「没吃早饭」只有一句「她十多天没吃早饭了」，无干粮特写、无家境猎奇；用「我吃不完」处理。"
+      },
+      {
+        "id": "CH3-D20-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt"
+        ],
+        "note": "围观得两条情报（四大金刚、接力定胜负）；走开不得。第 26 日围堵选项文案随情报变化（有情报显示「四大金刚都到齐了」）。"
+      },
+      {
+        "id": "CH3-D20-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-books-flow.txt",
+          "qa/shots/CH3-D20-04-chrome-1366x768-keyboard.png"
+        ],
+        "note": "三种月目标各选一次并写入存档：body／arts／books；辅导手册「月目标」与「目标进度」随目标变化（books 轮截图），过场日结算按目标分岔（body 自动公里、arts 自动练琴、books 不累加）。"
+      },
+      {
+        "id": "CH3-D20-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "百米／跳远／千米三种自选项目各跑到；接力均自动补为第二项（「接力我把你排进去。凑两项」），任务「至少两项」满足。"
+      },
+      {
+        "id": "CH3-D20-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "不买：货架保留倒计时，11 月 26 日变灰格「已下架」；买（第三支）：硬币 −15，第 23 日测试由 A- 14 秒 3 变为 13 秒 8（升半档），并记「飞毛腿＝用掉」。"
+      },
+      {
+        "id": "CH3-D21-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "劝停／陪跑／递水三条各跑到，只改第 21 日第 4 节点前置演出与一句反应（「你凭什么管我」），不改她的称呼阶段。"
+      },
+      {
+        "id": "CH3-D21-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "结伴（楚 +1、约定「七点十分」）／别空腹（+1、无约定）／送回家（0、无约定）三条各跑到。"
+      },
+      {
+        "id": "CH3-D21-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "河堤台词只说「空腹跑，跑两百米就喘」与「早晚各一公里」，不报当天总里程；60 公里只在辅导手册与月结出现。"
+      },
+      {
+        "id": "CH3-D21-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "身体描写检索：汗湿／气味／体香／体重／身体线条均无；无搀扶、扶肩、拉手（递水壶只写放在栏杆上）。"
+      },
+      {
+        "id": "CH3-D22-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/shots/CH3-D22-01-chrome-1366x768-keyboard.png"
+        ],
+        "note": "递纸巾（原著／第三支）：时刻三定格 + 硬币 +2 + 经验 +200；不递（逆向）：无时刻、无替代奖励，月结 2/4。"
+      },
+      {
+        "id": "CH3-D22-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-save.txt",
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "时刻三走 State.moment 幂等守卫，同一日重进不叠发；回退第 19 日后 moments 只剩时刻一、二。"
+      },
+      {
+        "id": "CH3-D22-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "找零（净 +5 角）／不收（0）／不找（+20 角）三条各跑到；找零时硬币逐枚数清（「一枚一枚数进她手心」），终值 7 元／7 元／8 元与增量一致。"
+      },
+      {
+        "id": "CH3-D22-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "王姨三条放行方式：路线安全说服／搬出楚涵雅（记下「楚班长」回头再问）／含糊其辞（跟了一段）；无阶级审查式台词。"
+      },
+      {
+        "id": "CH3-D22-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "检索「间接接吻」「同吸管」「共饮」均无；豆浆只写「一把塞过来」与「接下／婉拒」，楚涵雅只失笑一声就收住。"
+      },
+      {
+        "id": "CH3-D23-01",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt",
+          "qa/shots/CH3-D23-01-chrome-1366x768-keyboard.png"
+        ],
+        "note": "A- 档实测报 14 秒 3、全班第一，无「天才」「碾压」旁白；B+ 档报 14 秒 4。判定受 T-CH3-04（公里示例数字）待确认，按 7 章规则标 BLOCKED。"
+      },
+      {
+        "id": "CH3-D23-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "背（楚 +1）／喊校医（0）／女生扶（0）三条各跑到；只有「蹲下、背起、走、放下」，无体重、气味、呼吸描写。"
+      },
+      {
+        "id": "CH3-D23-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "碘伏（楚 +1，只皱眉）／酒精（疼得叫出声）／双氧水（盯着纱布不说话）三条各跑到。"
+      },
+      {
+        "id": "CH3-D23-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt",
+          "qa/shots/CH3-D23-01-chrome-1366x768-keyboard.png"
+        ],
+        "note": "伤口只写「淡红的擦伤」与纱布，无血、无清创步骤特写、无操作教学。"
+      },
+      {
+        "id": "CH3-D23-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "最后一棒（+1）／尽力就好（+1）／不行就退出（−1）三条各跑到；「虚伪」全文一次，落在第一条分支。"
+      },
+      {
+        "id": "CH3-D23-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "槐树（晴 +1）／到家（+1）／拒绝（−1）三条各跑到。"
+      },
+      {
+        "id": "CH3-D24-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-nocon-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "楚阶段 ≥2（原著轮／无契约轮）：并肩进门；<2（逆向轮，第 21 日只到「别空腹」）：独自进门。两次刘怀瑾的失败都是「没有人理他」＋自嘲「我又输了吗」。"
+      },
+      {
+        "id": "CH3-D24-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-nocon-flow.txt"
+        ],
+        "note": "契约成立（双人）：出现泛泛批评抄作业；未成立（无契约轮，lastRoutine 练琴）：只讲值日两句，泛泛批评＝跳过。"
+      },
+      {
+        "id": "CH3-D24-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "批评台词「给人抄作业，就是害了别人」不点名、不影射苏小晴与张伟、不提契约与作业外包。"
+      },
+      {
+        "id": "CH3-D24-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "校门只有「站人」对峙与一句自嘲，无堵人、推搡、威胁；刘怀瑾两次「我又输了吗」均无身体接触。"
+      },
+      {
+        "id": "CH3-D25-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "相机演出只写「胶卷相机」「拉上窗帘才开后盖，妈妈在旁边挡光」，无品牌、无胶卷型号。"
+      },
+      {
+        "id": "CH3-D25-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "系统小卖部：飞毛腿为灰格「已下架（灰格）」，赛前提神的棒棒糖在售 1 硬币。"
+      },
+      {
+        "id": "CH3-D25-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "买（原著轮）：硬币 −1，决赛 13 秒 2 第一；不买（第三支）：A- 档 13 秒 6 仍以 0.1 秒赢 13 秒 7，任务可达成。"
+      },
+      {
+        "id": "CH3-D25-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "提神糖不写成药物或外挂，货架只写「一场比赛有效，不改属性」；副作用改为决赛后一句「糖化开以后，舌根有一点苦」。"
+      },
+      {
+        "id": "CH3-D26-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt"
+        ],
+        "note": "家长被拦在栅栏外，只有递水壶（接／不接两种），无冲突、保安不推人。"
+      },
+      {
+        "id": "CH3-D26-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "让座（周 +1，她「先看椅子，再看你」）／不让（0，自己挪到边上）；未写成欺负。"
+      },
+      {
+        "id": "CH3-D26-03",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "送稿（温 +1、广播念「一班来稿」+1 分）／自写（+2 分、温 0）／不管（温 −1）三条各跑到。数值口径受 T-CH3-06 待确认，按 7 章规则标 BLOCKED。"
+      },
+      {
+        "id": "CH3-D26-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "吃（晴 +1，露虎牙）／婉拒（0，「挑食」）两条各跑到。"
+      },
+      {
+        "id": "CH3-D26-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt",
+          "qa/shots/CH3-D26-05-chrome-1366x768-keyboard.png"
+        ],
+        "note": "围堵三条（嘴炮／喊人／找老王）各跑到，全部收在「榜上见真章」；喊人时温 +1。无斗殴、推搡、堵门，只有「站人」的对峙。"
+      },
+      {
+        "id": "CH3-D26-06",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "第 26 日结束时不弹「今晚」例行、不写当晚作业，直接淡入第 27 日「午后 · 操场」。日末口径受 T-CH3-07 待确认，按 7 章规则标 BLOCKED。"
+      },
+      {
+        "id": "CH3-D27-01",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "胜（三次抓住两次，原著轮／第三支未命中两次为负）：追回 3 分、分差 −7；负：分差 −10 不变。三分口径受 T-CH3-03 待确认，标 BLOCKED。"
+      },
+      {
+        "id": "CH3-D27-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "A- 档 + 提神糖：13 秒 2 第一，任务「少年意气强体魄」达成（+10 硬币／+1000 经验）；无「完美通关」类演出等级。"
+      },
+      {
+        "id": "CH3-D27-03",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-third-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt"
+        ],
+        "note": "不带糖 A- 档 13 秒 6 仍第一（第三支，报项为千米）；B+ 档不带道具 14 秒 4 输给 13 秒 7，任务未达成并月结记。跳远／千米同一成绩表受 T-CH3-10 待确认，标 BLOCKED。"
+      },
+      {
+        "id": "CH3-D27-04",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "给楚（楚 +1、晴 +1，苏小晴掰成三块各吃各的）／给苏（晴 +1）／收起（0）三条各跑到。数值层级受 T-CH3-06 待确认，标 BLOCKED。"
+      },
+      {
+        "id": "CH3-D27-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "追平（原著轮／第三支）：发生撞人段；未追平（逆向轮，B+ 档）：撞人段不发生，长廊安慰照常。"
+      },
+      {
+        "id": "CH3-D27-06",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "实测挡（楚 +1、肘上擦伤、苏小晴「当肉盾的大笨蛋」定调）与不管（楚 −1）；「喊一声小心」未跑（逆向轮未追平，该段不触发）。无招式、无血。"
+      },
+      {
+        "id": "CH3-D27-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/shots/CH3-D27-07-chrome-1366x768-keyboard.png"
+        ],
+        "note": "全对：三条证据按序摆出，赵飞扬哭诉「赢了就借我一周作业」，楚在门外；摆错：只认「不小心的」，无人提赌注。"
+      },
+      {
+        "id": "CH3-D27-08",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-third-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/shots/CH3-D27-08-chrome-1366x768-keyboard.png"
+        ],
+        "note": "新约定／陪蹲：时刻四定格 + 硬币 +2 + 经验 +200 + 楚 +1；「下次我帮你跑」：无时刻、楚 −1。"
+      },
+      {
+        "id": "CH3-D27-09",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "只有小指动作与一句「明年，我们再赢二班一次」；无牵手、无告白、无承诺一辈子。"
+      },
+      {
+        "id": "CH3-D27-10",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/shots/CH3-D27-11-chrome-1366x768-keyboard.png"
+        ],
+        "note": "接力名次固定：一班第二、落后半秒、二班总分胜；三处文案一致，未改成夺冠。"
+      },
+      {
+        "id": "CH3-D27-11",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/shots/CH3-D27-11-chrome-1366x768-keyboard.png"
+        ],
+        "note": "月结面板齐全：任务、月目标与进度、百米测试 14 秒 3、决赛第一（提神糖）、接力追平、拔河胜、硬币 55.2、钢镚 7 元、四人称呼、时刻 4/4、评语；结束卡可恢复。德艺双馨「奖励延后」受 T-CH3-02 待确认，标 BLOCKED。"
+      },
+      {
+        "id": "CH3-B-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-determinism.txt"
+        ],
+        "note": "原著轮两次终点均为 55.2 硬币（55±3）：35＋1.4（14 个上课日打卡）＋0.8（8 晚例行）＋2（时刻三）＋10（任务）＋2（时刻四）＋5（月目标）−1（提神糖）。"
+      },
+      {
+        "id": "CH3-B-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-save.txt",
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "时刻三／四与任务、月目标奖励均有幂等守卫；第 21 日反复读档三次硬币、公里、结算标记完全一致；回退后奖励清空。"
+      },
+      {
+        "id": "CH3-B-03",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "楚在三次全程均封顶 3，阶段 3 首次到达后不再变化；苏最低 1（未跌破 0）；温、周随目标档位封顶 3。阶段 3 是否再分档受 T-CH3-01 待确认，标 BLOCKED。"
+      },
+      {
+        "id": "CH3-B-04",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch3-third-flow.txt",
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "放大镜只接了苏小晴一条（显示 运动 S／在意度 60／阶段）；周薇、刘怀瑾、赵飞扬的放大镜未接验证。"
+      },
+      {
+        "id": "CH3-B-05",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/shots/CH3-D20-04-chrome-1366x768-keyboard.png",
+          "qa/shots/CH3-D27-11-chrome-1366x768-keyboard.png"
+        ],
+        "note": "每日辅导手册字段齐全并与 HUD 一致：姓名、学习、运动、相貌、当前任务、成绩、硬币、钢镚、书包、月目标与进度、四人称呼、时刻。公里示例数字受 T-CH3-04 待确认，标 BLOCKED。"
+      },
+      {
+        "id": "CH3-B-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-determinism.txt",
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "同一组选择（原著路线）连跑两次，末状态逐字段一致：硬币 55.2、钢镚 70、公里 62、称呼 {楚 3／苏 3／温 3／周 3}、时刻 4。无随机。"
+      },
+      {
+        "id": "CH3-B-07",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt"
+        ],
+        "note": "百步穿杨：62/60 公里＋决赛第一→达成；德艺双馨：月结只记「练琴 x/8 · 待结课考」，奖励延后；知书达理：固定达成（books 轮跑到第 20 日，未跑到月结）。三分支结算受 T-CH3-02 待确认，标 BLOCKED。"
+      },
+      {
+        "id": "CH3-C-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-save.txt"
+        ],
+        "note": "第 27 日后回退第 19 日：硬币 35、公里 34、时刻只剩一与二、递纸巾／决赛／十一月月目标全部清空，20–27 日快照删除（has20=false、has26=false）。"
+      },
+      {
+        "id": "CH3-C-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch3-alt-flow.txt"
+        ],
+        "note": "「不递纸巾」路径由逆向轮从第 19 日整轮跑出（月结 2/4、无替代奖励），但未从第 27 日回退到第 22 日重玩该段，回退改选未单独跑。"
+      },
+      {
+        "id": "CH3-C-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-save.txt"
+        ],
+        "note": "第 21 日读档三次：硬币 20.5、公里 40、settled c3-day-21=true 三次完全一致，打卡与训练不叠加。"
+      },
+      {
+        "id": "CH3-C-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-save.txt",
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "存档键 19–27 全在；第 26、27 日两键日期同为「11 月 27 日」；回退第 19 日不影响更早状态（第 18 日结束卡字段仍在）。"
+      },
+      {
+        "id": "CH3-C-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/evidence/ch3-third-flow.txt"
+        ],
+        "note": "用第二章结束卡「继续（进入第三章）」直接进第 19 日日初：硬币 35、钢镚 60 角、公里 34、楚 2／苏 3／温 3／周 2、时刻 1–2、任务链三项、十月月目标全部正确继承。"
+      },
+      {
+        "id": "CH3-C-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-save.txt"
+        ],
+        "note": "第 27 日月结后结束卡写入（end=true）；续接所需字段完整：任务、月目标、称呼、物品、硬币钢镚、时刻、标记、19–27 日快照。"
+      },
+      {
+        "id": "CH3-I-01",
+        "result": "BLOCKED",
+        "evidence": [
+          "qa/evidence/ch3-scenes.txt"
+        ],
+        "note": "七屏各走四向 900 ms：脚点均被夹在可走带内（教室 y 368–504、操场 368–512、医务室 380–492 等），无越界；每屏 1–2 个出口。医务室底图仍是程序化占位（T-CH3-05 待出图），按 7 章规则标 BLOCKED。"
+      },
+      {
+        "id": "CH3-I-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch3-scenes.txt"
+        ],
+        "note": "常驻 UI 4 块（日期、钱包、目标、增补开关）；操场按设计稿 5.2 自列 8 个交互点（记分牌／主席台／沙坑／检录口／起跑线／大本营／拔河区／接力区），超出 3–6 的通用口径，待设计确认。"
+      },
+      {
+        "id": "CH3-I-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/shots/CH3-D19-01-chrome-1366x768-keyboard.png",
+          "qa/shots/CH3-D22-01-chrome-1366x768-keyboard.png"
+        ],
+        "note": "心声为灰色斜体（如「还有一个月。」）；带数值的选项在右侧标来源（原著 · 楚 +1 / 晴 −1 等）；条件不足的选项沿用 AD-76「条件不足」态（灰显、编号为 —），不隐藏。"
+      },
+      {
+        "id": "CH3-I-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/shots/CH3-field3-chrome-1920x1080-keyboard.png",
+          "qa/shots/CH3-field3-chrome-844x390-keyboard.png",
+          "qa/shots/CH3-field3-chrome-390x844-keyboard.png"
+        ],
+        "note": "1366×768、1920×1080、844×390、390×844 四视口截图：横屏完整、竖屏不裁对话框与选项、小游戏条在安全区内。"
+      },
+      {
+        "id": "CH3-I-05",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch3-third-flow.txt",
+          "qa/evidence/ch3-main-flow.txt"
+        ],
+        "note": "只对拔河做了故意失败（第三支未命中两次→负、分差 −10，可继续）；百米／接力／推理未做「故意失败」专项，失败路径存在（推理摆错已跑到）。"
+      },
+      {
+        "id": "CH3-P-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-perf.txt"
+        ],
+        "note": "build/app 首包 raw 767,125 B／gzip 328,450 B（113 个文件）；本章增量约 +110 KB（chapter3.js 83.6 KB 为主，无新增 PNG），远低于 3.9 MB 预留（正式美术到位后另计）。"
+      },
+      {
+        "id": "CH3-P-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-perf.txt",
+          "qa/evidence/ch3-books-flow.txt"
+        ],
+        "note": "三次全程 ＋ books 轮均无未捕获异常（books 轮显式 window.onerror／unhandledrejection 钩子记录为 []）；常规 61 FPS，4× CPU 降速采样仍 61 FPS（headless 合成器节流，降速对 RAF 影响有限，如实记录）。"
+      },
+      {
+        "id": "CH3-X-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "检索品牌／动画／歌曲／真实校名与赛事：李宁／耐克／阿迪／Nike／Adidas／柯达／富士／奥特曼／葫芦娃／龙珠／变形金刚／实验小学等一律无命中。"
+      },
+      {
+        "id": "CH3-X-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "检索脏话、成人暗示、身体／气味／肤色评价：无命中。"
+      },
+      {
+        "id": "CH3-X-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-text.txt"
+        ],
+        "note": "必删清单 X-1～X-15 逐条检索：吸管／共饮、血、体重气味、伤口特写、英雄救美、招式推搡、品牌、赌注提前、点名影射、牵手告白、蛋的气味、家境猎奇、加油稿散文、支配快感均无残留；「虚伪」仅一次。"
+      },
+      {
+        "id": "CH3-X-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt"
+        ],
+        "note": "楚涵雅台词不涉作业外包（只有泛泛的「给人抄作业」）；赌注只在推理全对后由赵飞扬说出；长廊前未写她听过外包与赌注。"
+      },
+      {
+        "id": "CH3-X-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch3-main-flow.txt",
+          "qa/evidence/ch3-alt-flow.txt",
+          "qa/shots/CH3-D22-01-chrome-1366x768-keyboard.png",
+          "qa/shots/CH3-D27-08-chrome-1366x768-keyboard.png"
+        ],
+        "note": "两处时刻：触发条件固定（递纸巾／拉勾）、奖励固定（硬币 2、经验 200）、不可规划；本章无第三个时刻，未递纸巾与「我帮你跑」都不补发。"
+      }
+    ],
+    "blocked": [
+      {
+        "id": "T-CH3-01",
+        "status": "待确认",
+        "adopted": "楚涵雅阶段 3 是否再分档：本章口径为「首个到达即封顶 3」。",
+        "dependsOn": [
+          "CH3-B-03"
+        ]
+      },
+      {
+        "id": "T-CH3-02",
+        "status": "待确认",
+        "adopted": "德艺双馨奖励延后：月结只记进度，奖励待第二十八日结课考。",
+        "dependsOn": [
+          "CH3-B-07",
+          "CH3-D27-11"
+        ]
+      },
+      {
+        "id": "T-CH3-03",
+        "status": "待确认",
+        "adopted": "拔河追回三分（终场 −3）而非 STORY 的七分。",
+        "dependsOn": [
+          "CH3-D27-01"
+        ]
+      },
+      {
+        "id": "T-CH3-04",
+        "status": "待确认",
+        "adopted": "公里示例数字按过场表核算（第 21 日 40 公里、第 23 日 50 公里到 A-）。",
+        "dependsOn": [
+          "CH3-B-05",
+          "CH3-D23-01"
+        ]
+      },
+      {
+        "id": "T-CH3-05",
+        "status": "待确认",
+        "adopted": "医务室与门口长廊缺正式底图，现为程序化占位。",
+        "dependsOn": [
+          "CH3-I-01"
+        ]
+      },
+      {
+        "id": "T-CH3-06",
+        "status": "待确认",
+        "adopted": "加油稿与分糖按 STORY 给 +1，素材包的 0 数值降为演出层。",
+        "dependsOn": [
+          "CH3-D26-03",
+          "CH3-D27-04"
+        ]
+      },
+      {
+        "id": "T-CH3-07",
+        "status": "待确认",
+        "adopted": "第 26、27 日为同一运动会日：只在第 27 日结算日末与例行。",
+        "dependsOn": [
+          "CH3-D26-06"
+        ]
+      },
+      {
+        "id": "T-CH3-08",
+        "status": "待确认",
+        "adopted": "父亲误会塞零钱按动线放在第 22 日出门前。",
+        "dependsOn": [
+          "D22-01（无独立用例，随 CH3-SM-01 覆盖）"
+        ]
+      },
+      {
+        "id": "T-CH3-09",
+        "status": "待确认",
+        "adopted": "阶段不足时「并肩进门」不发生且不提示。",
+        "dependsOn": [
+          "CH3-D24-01"
+        ]
+      },
+      {
+        "id": "T-CH3-10",
+        "status": "待确认",
+        "adopted": "跳远／千米用同一成绩表，第一同样追回 3 分。",
+        "dependsOn": [
+          "CH3-D27-03",
+          "CH3-D27-10"
+        ]
+      }
+    ],
+    "defects": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3": 1
+    },
+    "assets": {
+      "notes": "本章未提交位图：医务室（7 屏之一）与 8 名新角色（刘怀瑾／王姨／体育老师／校医李老师／赵飞扬／于泽禁／董大力／周小虎／孙浩）、16 件道具全部程序化占位；替换点写在 scenes.js（infirmary 函数头）、pixel.js（NEW_PROP 与 SPECS）、sceneassets.js（PREFIX／CHAR3）注释中。",
+      "pendingArt": [
+        "scene-infirmary-layer-{far,mid,floor,fore}.png",
+        "8 名角色 320×192 行走图与 64×64 胸像",
+        "16 件道具 48×48 贴件"
+      ]
     }
   }
 }

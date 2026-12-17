@@ -1388,25 +1388,17 @@ var Chapter2 = (function () {
       body:
         '<p class="panel-note">第 11–18 日已接入：家访与任务发布、西瓜、走廊、集训排座、校内选拔与名额让渡、市赛与完美通关、倒垃圾与月目标、期中放榜与换座。</p>' +
         '<p class="panel-note">状态已写入浏览器本地：每日日初快照、任务链、期中成绩、市赛结果、搭档、称呼（含周薇）、硬币与钢镚、月目标、标记。</p>' +
-        '<p class="panel-note">未做：第三章至第四章、501 与深秋教室的正式底图、新增角色与道具的正式美术、音频；回忆录仍不显示。</p>',
+        '<p class="panel-note">未做：第四章、501 与深秋教室的正式底图、新增角色与道具的正式美术、音频；回忆录仍不显示。</p>',
       actions: [
-        { text: '继续（待续）', value: 'continue' },
+        { text: '继续（进入第三章）', value: 'continue' },
         { text: '回到第十八日开头', value: 'replay' },
         { text: '回到标题', value: 'title', ghost: true }
       ]
     });
 
     if (choice === 'continue') {
-      var next = await UI.panel({
-        title: '第三章 · 少年意气',
-        tag: '施工中',
-        body: '<p class="panel-note">第十九日期末赌约、运动会与长廊尚未开工。你的存档会保留在这一章结束处。</p>',
-        actions: [
-          { text: '回到标题', value: 'title' },
-          { text: '重玩第十八日', value: 'replay', ghost: true }
-        ]
-      });
-      return next === 'replay' ? 'replay' : 'title';
+      /* 第二章结束卡「继续」直接进入第三章第 19 日（main.js 负责衔接与清空结束卡） */
+      return 'next';
     }
     return choice;
   }

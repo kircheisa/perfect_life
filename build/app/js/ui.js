@@ -95,7 +95,12 @@ var UI = (function () {
     '向文杰': 'classmate', '李博': 'classmate', '侯建': 'classmate',
     '刘老师': 'wang', '赵永刚': 'wang', '老李': 'laodaye',
     '小林老师': 'xiaolin', '周薇': 'zhouwei', '乐天阳': 'letianyang',
-    '陈子昂': 'chenziang', '苏父': 'sufu', '记者': 'jizhe'
+    '陈子昂': 'chenziang', '苏父': 'sufu', '记者': 'jizhe',
+    /* 第三章 */
+    '刘怀瑾': 'liuhuaijin', '王姨': 'wangyi', '体育老师': 'tiyu', '裁判': 'tiyu',
+    '校医李老师': 'xiaoyi', '赵飞扬': 'zhaofeiyang', '于泽禁': 'yuzejin',
+    '董大力': 'dongdali', '周小虎': 'zhouxiaohu', '孙浩': 'sunhao',
+    '侯建': 'classmate', '向文杰': 'classmate'
   };
 
   var faceCv = null;

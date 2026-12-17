@@ -56,11 +56,20 @@ var Stage = (function () {
 
   var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1, chart: 1, backdoor: 1, hoop: 1, bench: 1, shelf: 1, bed: 1,
     tv: 1, centerline: 1, watermelon: 1, duty: 1, trash: 1, seatmap: 1, notice2: 1, sign501: 1, gate: 1,
-    report: 1, notebook: 1, mug: 1, helmet: 1, melon: 1, newspaper: 1, note: 1, redlist: 1, papers: 1, number: 1, camera: 1 };
+    report: 1, notebook: 1, mug: 1, helmet: 1, melon: 1, newspaper: 1, note: 1, redlist: 1, papers: 1, number: 1, camera: 1,
+    /* 第三章新增道具与场景件（CHAPTER3_DESIGN 5.3） */
+    signup: 1, backwindow: 1, egg: 1, bao: 1, wrist: 1, shoes: 1, tissue: 1, money: 1, soymilk: 1, stopwatch: 1,
+    flag: 1, iodine: 1, gauze: 1, cheerpaper: 1, plum: 1, baton: 1, rope: 1, scoreboard: 1, rostrum: 1, startline: 1,
+    camp: 1, bench3: 1, cabinet: 1, tray: 1, sickbed: 1, gatepost: 1, fenceparent: 1, willow: 1, slope: 1, railing: 1,
+    stall: 1, records: 1 };
   /* 道具标签离脚点的高度（按各自轮廓高度给，避免压住物件本身） */
   var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90, hoop: 86, bench: 34, shelf: 92, bed: 40,
     tv: 56, centerline: 22, watermelon: 26, duty: 42, trash: 40, seatmap: 30, notice2: 50, sign501: 30, gate: 72,
-    report: 30, notebook: 28, mug: 22, helmet: 26, melon: 28, newspaper: 22, note: 20, redlist: 38, papers: 30, number: 22, camera: 26 };
+    report: 30, notebook: 28, mug: 22, helmet: 26, melon: 28, newspaper: 22, note: 20, redlist: 38, papers: 30, number: 22, camera: 26,
+    signup: 26, backwindow: 50, egg: 16, bao: 18, wrist: 14, shoes: 20, tissue: 14, money: 12, soymilk: 24, stopwatch: 20,
+    flag: 24, iodine: 22, gauze: 14, cheerpaper: 26, plum: 14, baton: 12, rope: 14, scoreboard: 34, rostrum: 32, startline: 10,
+    camp: 40, bench3: 22, cabinet: 52, tray: 16, sickbed: 26, gatepost: 50, fenceparent: 40, willow: 70, slope: 16, railing: 26,
+    stall: 38, records: 16 };
 
   /* ---------------- 布局：整数倍缩放 + 高清叠层 ---------------- */
 

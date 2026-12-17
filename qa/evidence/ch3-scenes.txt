@@ -1,0 +1,72 @@
+# 第三章七屏走位与场景取证（CH3-I-01／CH3-I-04 辅助）
+Chromium headless 1366×768；每屏各走左右上下四向，记录脚点是否越出可走带。
+
+## classroom3（autumn）
+脚点带 x 96–866 / y 368–504；出口 2 个
+  right → (454,478) 在带内 x:true y:true
+  left → (303,478) 在带内 x:true y:true
+  up → (303,368) 在带内 x:true y:true
+  down → (303,504) 在带内 x:true y:true
+截图：CH3-V-classroom3-chrome-1366x768-keyboard.png
+
+## gate3（morning）
+脚点带 x 40–920 / y 368–504；出口 2 个
+  right → (451,470) 在带内 x:true y:true
+  left → (300,470) 在带内 x:true y:true
+  up → (300,368) 在带内 x:true y:true
+  down → (300,504) 在带内 x:true y:true
+截图：CH3-V-gate3-chrome-1366x768-keyboard.png
+
+## field3（day）
+脚点带 x 60–900 / y 368–512；出口 2 个
+  right → (451,478) 在带内 x:true y:true
+  left → (300,478) 在带内 x:true y:true
+  up → (300,368) 在带内 x:true y:true
+  down → (300,512) 在带内 x:true y:true
+截图：CH3-V-field3-chrome-1366x768-keyboard.png
+
+## infirmary（morning）
+脚点带 x 60–920 / y 380–492；出口 1 个
+  right → (451,470) 在带内 x:true y:true
+  left → (300,470) 在带内 x:true y:true
+  up → (300,380) 在带内 x:true y:true
+  down → (300,492) 在带内 x:true y:true
+截图：CH3-V-infirmary-chrome-1366x768-keyboard.png
+
+## home3（night）
+脚点带 x 84–878 / y 376–504；出口 1 个
+  right → (621,480) 在带内 x:true y:true
+  left → (470,480) 在带内 x:true y:true
+  up → (470,376) 在带内 x:true y:true
+  down → (470,504) 在带内 x:true y:true
+截图：CH3-V-home3-chrome-1366x768-keyboard.png
+
+## river3（morning）
+脚点带 x 60–900 / y 368–512；出口 2 个
+  right → (451,478) 在带内 x:true y:true
+  left → (300,478) 在带内 x:true y:true
+  up → (300,368) 在带内 x:true y:true
+  down → (300,512) 在带内 x:true y:true
+截图：CH3-V-river3-chrome-1366x768-keyboard.png
+
+## route3（morning）
+脚点带 x 60–900 / y 368–486；出口 2 个
+  right → (451,466) 在带内 x:true y:true
+  left → (300,466) 在带内 x:true y:true
+  up → (300,368) 在带内 x:true y:true
+  down → (300,486) 在带内 x:true y:true
+截图：CH3-V-route3-chrome-1366x768-keyboard.png
+
+## classroom3e（autumn）
+脚点带 x 96–866 / y 368–504；出口 2 个
+  right → (451,478) 在带内 x:true y:true
+  left → (300,478) 在带内 x:true y:true
+  up → (300,368) 在带内 x:true y:true
+  down → (300,504) 在带内 x:true y:true
+截图：CH3-V-classroom3e-chrome-1366x768-keyboard.png
+
+视口 1920x1080 截图：CH3-V-field3-chrome-1920x1080.png
+视口 844x390 截图：CH3-V-field3-chrome-844x390.png
+视口 390x844 截图：CH3-V-field3-chrome-390x844.png
+
+末视口：{"w":390,"h":844,"app":{"x":0,"y":287,"width":390,"height":270,"top":287,"right":390,"bottom":557,"left":0}}
