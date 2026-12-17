@@ -328,6 +328,13 @@ var UI = (function () {
       panelTitle.textContent = opts.title || '系统';
       panelTag.textContent = opts.tag || '系统';
       panelBody.innerHTML = opts.body || '';
+      /* CH4-I-06：需要时可加「怎么收起」的提示行，不改变原有面板文案 */
+      if (opts.hint) {
+        var hint = document.createElement('p');
+        hint.className = 'panel-note';
+        hint.textContent = opts.hint;
+        panelBody.appendChild(hint);
+      }
       panelActions.innerHTML = '';
       /* T-CH2-06：完美通关只是结算演出等级，用金边外环标出，不触发时刻 */
       panelBox.classList.toggle('gold', !!opts.gold);
@@ -348,21 +355,39 @@ var UI = (function () {
 
       panelBox.classList.remove('hidden');
 
+      var idleTimer = null;
+      var lastValue = actions[actions.length - 1].value;
+
+      /* CH4-I-06：闲置 autoClose 毫秒自动收起，收起值同「关闭」按钮 */
+      function bump() {
+        if (!opts.autoClose) return;
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () { close(lastValue); }, opts.autoClose);
+      }
+
       function onKey(ev) {
-        if (ev.key === 'Escape') {
+        if (ev.key === 'Escape' || opts.anyKeyClose) {
           ev.preventDefault();
-          close(actions[actions.length - 1].value);
+          close(lastValue);
         }
       }
 
       function close(value) {
+        if (idleTimer) clearTimeout(idleTimer);
         window.removeEventListener('keydown', onKey, true);
+        panelBox.removeEventListener('pointerdown', bump);
+        panelBox.removeEventListener('pointermove', bump);
         panelBox.classList.add('hidden');
         popModal();
         resolve(value);
       }
 
       window.addEventListener('keydown', onKey, true);
+      if (opts.autoClose) {
+        panelBox.addEventListener('pointerdown', bump);
+        panelBox.addEventListener('pointermove', bump);
+        bump();
+      }
     });
   }
 

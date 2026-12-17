@@ -417,6 +417,9 @@ var Chapter4 = (function () {
         title: '回忆录',
         tag: '完美人生系统 · 解锁',
         body: body,
+        autoClose: 4000,
+        anyKeyClose: true,
+        hint: '按任意键收起；闲置 4 秒自动关闭。',
         actions: [
           { text: '智力瓶', value: 'mind' },
           { text: '体魄瓶', value: 'body' },
@@ -449,6 +452,9 @@ var Chapter4 = (function () {
       title: '回忆录',
       tag: '完美人生系统',
       body: body,
+      autoClose: 4000,
+      anyKeyClose: true,
+      hint: '按任意键收起；闲置 4 秒自动关闭。',
       actions: [
         { text: '翻到空白页', value: 'blank' },
         { text: '关掉', value: 'close', ghost: true }
@@ -466,6 +472,9 @@ var Chapter4 = (function () {
       body: '<div class="mem-grid"><div class="mem-slot empty">空白</div><div class="mem-slot empty">空白</div>' +
         '<div class="mem-slot empty">空白</div><div class="mem-slot empty">空白</div></div>' +
         '<p class="panel-note">纸是白的，什么也没画。</p>',
+      autoClose: 4000,
+      anyKeyClose: true,
+      hint: '按任意键收起；闲置 4 秒自动关闭。',
       actions: [{ text: '合上', value: 'ok' }]
     });
   }
@@ -870,10 +879,35 @@ var Chapter4 = (function () {
     Stage.add({ id: 'zhangwei', kind: 'npc', char: 'zhangwei', label: '张伟', x: 500, y: 486 });
     Stage.add({ id: 'wenshuyao', kind: 'npc', char: 'wenshuyao', label: '温书瑶', x: 320, y: 482 });
     Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 240, y: 470 });
+    /* 周薇只在第 31 日背景出现（CHAPTER4_DESIGN 2.3），不设 look、不可点 */
+    Stage.add({ id: 'zhouwei', kind: 'npc', char: 'zhouwei', label: '周薇', x: 700, y: 488 });
 
     await UI.script([
       { nar: '学生一涌而出，家长在栅栏外等。雪被踩得发黑。' }
     ]);
+
+    /* CH4-B-07 放大镜：在场人物显示阶段名称与在意度映射值（周薇、张伟只有阶段名称） */
+    var lens = await UI.choose('几个人挤在校门口，头顶都浮着淡淡的一层。', [
+      { text: '用放大镜看看', note: '硬币 −1' },
+      { text: '不看' }
+    ]);
+    if (lens === 0 && State.s.wallet.coin >= 1) {
+      State.coin(-1);
+      State.flag('放大镜', '看过');
+      State.log('放大镜：校门口看楚／苏／温／周／张；硬币 −1');
+      await UI.panel({
+        title: '放大镜',
+        tag: '完美人生系统',
+        body: rows([
+          ['楚涵雅', relLine('chu')],
+          ['苏小晴', relLine('qing')],
+          ['温书瑶', relLine('wen')],
+          ['周薇', relLine('zhou')],
+          ['张伟', relLine('zhang')]
+        ]) + '<p class="panel-note">只有你看得见。周薇与张伟只显示阶段名称，不显示在意度。</p>',
+        actions: [{ text: '合上', value: 'ok' }]
+      });
+    }
 
     if (optional() && await Stage.optionalTarget('gate', '看一眼传达室的窗（可跳过）', 9000)) {
       await UI.script([{ nar: '传达室的窗户上贴了一张纸：假期值班。' }]);
