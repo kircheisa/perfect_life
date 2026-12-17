@@ -1,5 +1,6 @@
 第二章主线全流程（CH2-SM-01／CH2-B-01／CH2-B-03／CH2-B-05／CH2-C-05）
-环境：Chrome 143 headless（/opt/google/chrome/chrome），1366×768，键盘驱动；python3 -m http.server 8080 --directory build/app
+构建：f03ec92（含 0004／0005 资产与 AD-119…AD-126）
+环境：Chrome 157 headless（/opt/google/chrome/chrome），1366×768，键盘驱动；python3 -m http.server 8080 --directory build/app
 入口：注入第一章结束卡存档（第 10 日，硬币 9.6、钢镚 6 元 5 角、楚 2／苏 2／温 2／张 2、时刻 2/4、十月目标强健体魄），点「继续」→ 第一章结束卡「继续（待续）」→ 第 11 日。
 
 日期序列（daylabel）：

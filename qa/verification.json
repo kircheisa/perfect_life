@@ -1,13 +1,13 @@
 {
   "chapter": 1,
   "status": "PASS",
-  "generatedAt": "2026-12-17T17:23:07+08:00",
+  "generatedAt": "2026-12-17T18:09:01+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "P0-1 A／P0-2 A／P0-3 ①／P0-4 A 已拍板并落地：称呼改阶段整数 + 事件目标档位封顶（第一章上限 2，在意度只读映射阈值），20 项 P0-BLOCKED 全部复验转 PASS；39 项 SKIP 保留原记录（未逐一构造全部分支）。验收对象 build/app；Chrome 157 headless；全流程 0 console error、0 FAIL、0 BLOCKED。",
+  "note": "P0-1 A／P0-2 A／P0-3 ①／P0-4 A 已拍板并落地：称呼改阶段整数 + 事件目标档位封顶（第一章上限 2，在意度只读映射阈值），20 项 P0-BLOCKED 全部复验转 PASS；39 项 SKIP 保留原记录（未逐一构造全部分支）。验收对象 build/app；Chrome 157 headless；全流程 0 console error、0 FAIL、0 BLOCKED。 2026-12-17 视觉收尾：第二章资产与 AD-119…AD-126 已接入 f03ec92；第一章按 index-0 路线复跑 10 日到结束卡，0 console error。",
   "build": {
-    "commit": "3c1c18f",
+    "commit": "f03ec92",
     "path": "build/app/",
-    "bundleBytes": 474624,
+    "bundleBytes": 596243,
     "byteBasis": "raw"
   },
   "runtime": {
@@ -1205,6 +1205,15 @@
         "qa/evidence/ch1-fixes.txt"
       ],
       "note": "标题页新增非商业同人声明：仅供学习交流，原著版权归原作者所有。"
+    },
+    {
+      "id": "CH1-V-01",
+      "result": "PASS",
+      "evidence": [
+        "qa/evidence/ch1-regression.txt",
+        "qa/shots/CH2-V-07-ch1-classroom-chrome-1366x768-keyboard.png"
+      ],
+      "note": "视觉升级后第一章主线复跑：10 日到结束卡，28 面板、53 抉择、0 console error；该路线数学 0 分、名次零分，仅作回归。"
     }
   ],
   "blocked": [],
@@ -1219,11 +1228,11 @@
     "status": "PASS_WITH_BLOCKED",
     "generatedAt": "2026-12-17T17:45:38+08:00",
     "acceptance": "design/CHAPTER2_DESIGN.md",
-    "note": "基于 main fead712 的第二章灰盒验收：主线第 11–18 日、6 个关键抉择、市赛三分支、月目标与第 18 日月结全部可玩；9 项依赖 T-CH2-xx 待确认项按 6.1 标 BLOCKED，另有 16 项未逐一构造的分支/输入/分辨率标 SKIP。验收对象 build/app；Chrome 157 headless 1366×768 键盘；全流程 0 console error、0 FAIL、0 DEFECT。",
+    "note": "基于 main fead712 的第二章灰盒验收：主线第 11–18 日、6 个关键抉择、市赛三分支、月目标与第 18 日月结全部可玩；资产补丁 0004／0005 已按序应用（efc886c／5a98e49），501 与深秋教室底图、6 套行走、20 张胸像、15 件道具已接入 build/app；AD-119…AD-126 的 6 帧走／4 帧待机含眨眼、10 色、1px 内侧亮边、远景雾点、窗光斑、右上主光、暗角与调色已落地。9 项依赖 T-CH2-xx 的 BLOCKED 保持原状，未自行拍板；另有 16 项未逐一构造的分支/输入/分辨率标 SKIP。验收对象 build/app；Chrome 157 headless 1366×768 键盘；全流程 0 console error、0 FAIL、0 DEFECT。",
     "build": {
-      "commit": "1ae2252",
+      "commit": "f03ec92",
       "path": "build/app/",
-      "bundleBytes": 551774,
+      "bundleBytes": 596243,
       "byteBasis": "raw"
     },
     "runtime": {
@@ -1847,6 +1856,77 @@
           "qa/evidence/ch2-static.txt"
         ],
         "note": "无外包、无排名榜、无楚父施压内容；办公室门口只写半句「座位」。"
+      },
+      {
+        "id": "CH2-V-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt",
+          "qa/shots/CH2-V-01-room501-chrome-1366x768-keyboard.png"
+        ],
+        "note": "501 四层底图入包并接入；讲台／公告栏／门牌／三人桌为底图自带，交互火点标 ghost 只留热区，无重复绘制。"
+      },
+      {
+        "id": "CH2-V-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt",
+          "qa/shots/CH2-V-02-classroom-autumn-chrome-1366x768-keyboard.png"
+        ],
+        "note": "深秋教室四层底图接入；红名单 drawY=280 贴到底图公告栏，交互点仍在走位带；50% 金格窗光斑向地面灰拉近 65%，2× 下不再读成棋盘。"
+      },
+      {
+        "id": "CH2-V-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt",
+          "qa/shots/CH2-V-08-sprite-frames-chrome-1200x700-keyboard.png"
+        ],
+        "note": "行走 0–5、待机 6–9；走循环 12fps／0.5 秒，待机 2.4 秒；第 8 帧只盖眼部 2×2，身体不动。方洛用样张真 6+4，501 六套由 3 帧镜像腿脚区补齐。"
+      },
+      {
+        "id": "CH2-V-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt"
+        ],
+        "note": "实测 8 个角色 × 下／上 × 10 帧，每帧颜色数均为 10；501 六套按整行取前 10 色，方洛与程序化角色同走 10 色合并。"
+      },
+      {
+        "id": "CH2-V-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt",
+          "qa/shots/CH2-V-07-ch1-classroom-chrome-1366x768-keyboard.png"
+        ],
+        "note": "外描边保留，头肩与外侧手臂加 1px 内侧亮边；颜色仍取自 48 色板，未新增基准色。"
+      },
+      {
+        "id": "CH2-V-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt",
+          "qa/shots/CH2-V-03-home-props-chrome-1366x768-keyboard.png",
+          "qa/shots/CH2-V-04-court-props-chrome-1366x768-keyboard.png"
+        ],
+        "note": "15 件道具全部入包并落到家／球场／走廊／501／教室／赛场；棒棒糖、记名本、话筒三件一章已有不重出。"
+      },
+      {
+        "id": "CH2-V-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt",
+          "qa/shots/CH2-V-05-corridor-chrome-1366x768-keyboard.png"
+        ],
+        "note": "远景 1/4 雾点只落在远景已有像素上，整幅墙面自动跳过；501／深秋教室／走廊登记右上主光，左缘压冷、右缘暖边；暗角 0.20–0.26；CSS 饱和 0.94、对比 1.10。"
+      },
+      {
+        "id": "CH2-V-08",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-visual.txt"
+        ],
+        "note": "16 方向不采用；2:1 长身不采用；32×48（1.5:1）仍是唯一行走基准；48 色板与 480×270 未改；毛玻璃/动态光柱仍归后处理。"
       }
     ],
     "blocked": [
@@ -1901,6 +1981,32 @@
       "P1": 0,
       "P2": 0,
       "P3": 0
+    },
+    "assets": {
+      "patches": [
+        {
+          "file": "0004-ch2-assets.patch",
+          "commit": "efc886c",
+          "subject": "美术：产出第二章资产包"
+        },
+        {
+          "file": "0005-ref-video-upgrade.patch",
+          "commit": "5a98e49",
+          "subject": "美术：拆解两条参考片源",
+          "appliedAfter": "efc886c",
+          "note": "本地无 560f321 对象；git am 按上下文在 0004 之后成功应用"
+        }
+      ],
+      "scenes": [
+        "scene-room501-layer-{far,mid,floor,fore}.png",
+        "scene-classroom-autumn-layer-{far,mid,floor,fore}.png"
+      ],
+      "walk": "char-ch2-walk-sheet.png 384×288，6 行 × 12 列；源 3 帧，后 3 帧镜像腿脚区补齐",
+      "bust": "char-ch2-bust-sheet.png 256×320，5 行 × 4 列",
+      "prop": "prop-ch2-sheet.png 192×192，4×4，48px 等格",
+      "fangluo": "char-fangluo-walk6-idle4.png 320×192，4 行 × 10 列（6 走 + 4 待机）",
+      "bundleFiles": 96,
+      "bundleBytes": 596243
     }
   }
 }
