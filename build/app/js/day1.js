@@ -479,8 +479,8 @@ var Day = (function () {
     }
 
     if (State.get('canGoOut')) {
-      await UI.fade('傍晚 · 街道', 620);
-      Stage.loadScene('street', { variant: 'dusk', spawn: { x: 320, y: 478 } });
+      await UI.fade('傍晚 · 小卖部', 620);
+      Stage.loadScene('shop', { variant: 'dusk', spawn: { x: 320, y: 478 } });
       Stage.add({ id: 'laodaye', kind: 'npc', char: 'laodaye', label: '老大爷', x: 566, y: 414 });
 
       await UI.script([
@@ -561,6 +561,8 @@ var Day = (function () {
 
       /* ---------- 街道：张伟与苏小晴 ---------- */
 
+      await UI.fade('傍晚 · 街道', 520);
+      Stage.loadScene('street', { variant: 'dusk', spawn: { x: 420, y: 478 } });
       Stage.add({ id: 'zhangwei2', kind: 'npc', char: 'zhangwei', label: '张伟', x: 150, y: 444 });
       Stage.add({ id: 'suxiaoqing', kind: 'npc', char: 'suxiaoqing', label: '苏小晴', x: 70, y: 460 });
       await Stage.walkTo('zhangwei2', 660, 444, 900);
