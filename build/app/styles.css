@@ -428,6 +428,12 @@ body.touch #hintkey { display: none; }
   animation: panelOpen .12s steps(4, end);
 }
 
+/* T-CH2-06：完美通关的结算等级，只加金边外环，不改面板结构 */
+#panel.gold .panel-box {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 calc(1 * var(--u)) var(--gold-deep), inset calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--paper-hi);
+}
+
 @keyframes panelOpen {
   0% { transform: translateY(calc(4 * var(--u))); outline: calc(2 * var(--u)) solid rgba(232, 195, 90, 0); }
   40% { outline: calc(2 * var(--u)) solid rgba(232, 195, 90, .95); }

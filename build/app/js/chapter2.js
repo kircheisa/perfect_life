@@ -4,8 +4,9 @@
    节点、抉择、数值与验收口径取自 design/CHAPTER2_DESIGN.md；
    台词按 design/CHARACTERS.md 的口吻与红线写，规则只认 design/GAME_DESIGN.md。
    场景沿用第一章引擎：2.5D 舞台、四向走位、脚点 y 排序、HD2D 四层底图与每日日初快照。
-   501／深秋教室底图、20 张胸像、15 件道具已接入 assets/ch2；
-   11 名角色换用 assets/chars 的四向 6 走 + 4 待机源图，缺图时回退到 pixel.js SPECS / prop。 */
+   501／深秋教室底图在 assets/scenes，20 张胸像与 15 件道具在 assets/ch2；
+   16 名角色（含 T-CH2-04 曹子建复用的通用同学）使用 assets/chars 的四向 6 走 + 4 待机源图，
+   缺图时回退到 pixel.js SPECS / prop。 */
 
 var Chapter2 = (function () {
 
@@ -553,6 +554,8 @@ var Chapter2 = (function () {
     Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 700, y: 430 });
     Stage.add({ id: 'letianyang', kind: 'npc', char: 'letianyang', label: '乐天阳', x: 840, y: 452 });
     Stage.add({ id: 'wenshuyao', kind: 'npc', char: 'wenshuyao', label: '温书瑶', x: 160, y: 456 });
+    /* T-CH2-04：初选第四人曹子建，零台词，只在名单与起立时出现，复用通用同学行走图 */
+    Stage.add({ id: 'caozijian', kind: 'npc', char: 'classmate', label: '曹子建', x: 588, y: 452 });
 
     await UI.script([
       { nar: '上午最后一节，小林老师站在讲台上。' },
@@ -674,7 +677,8 @@ var Chapter2 = (function () {
     } else {
       State.flag('排座', '陈子昂');
       State.flag('情报·市赛题型', '有');
-      State.log('排座：与陈子昂坐；情报「市赛题型」');
+      State.flag('陈子昂服气', '是');
+      State.log('排座：与陈子昂坐；陈子昂记「服气」；情报「市赛题型」');
       await UI.script([
         { who: '陈子昂', text: '谢了。' },
         { nar: '他把笔记本推过来，上面记着市赛的题型。' },
@@ -966,6 +970,7 @@ var Chapter2 = (function () {
     await UI.panel({
       title: '市赛结果',
       tag: perfect ? '完美通关' : '任务达成',
+      gold: perfect,
       body: rows([
         ['奖项', result],
         ['搭档', partnerWen ? '温书瑶' : '周薇'],
@@ -1092,8 +1097,8 @@ var Chapter2 = (function () {
       Stage.loadScene('corridor2', { variant: 'day', spawn: { x: 760, y: 470 } });
       Stage.add({ id: 'jizhe', kind: 'npc', char: 'jizhe', label: '记者', x: 860, y: 470, look: '他背着一台相机，站在栅栏外面。' });
       await UI.script([
-        { nar: '校门口有个记者在等。他问了两句，都是关于英语比赛。' },
-        { who: '记者', text: '就两句，拍张照行不行？' }
+        { nar: '校门口有个记者在等。他背着相机，胸前别着证件。' },
+        { who: '记者', text: '就两句。这次比赛最难的是哪一段？' }
       ]);
       var interview = await UI.choose('相机已经举起来了。', [
         { text: '接受采访', note: '月目标达成' },
@@ -1103,7 +1108,10 @@ var Chapter2 = (function () {
         done = true;
         State.flag('晚报采访', '是');
         await UI.script([
-          { nar: '他说了「谢谢」，又补了一句「明天见报」。' },
+          { who: '方洛', text: '接话那一段。台上停了两秒。' },
+          { who: '记者', text: '平时怎么练的？' },
+          { who: '方洛', text: '每天读一段，读给自己听。' },
+          { nar: '他按下快门。闪光灯亮了一下，很快就灭了。' },
           { inner: '县城名人。原来这么容易。' }
         ]);
       } else {
@@ -1136,6 +1144,16 @@ var Chapter2 = (function () {
     Stage.add({ id: 'chuhanya', kind: 'npc', char: 'chuhanya', label: '楚涵雅', x: 640, y: 440 });
     Stage.add({ id: 'letianyang', kind: 'npc', char: 'letianyang', label: '乐天阳', x: 800, y: 456 });
     Stage.add({ id: 'wenshuyao', kind: 'npc', char: 'wenshuyao', label: '温书瑶', x: 160, y: 456 });
+
+    /* T-CH2-07：县城名人线次日报纸，只给 16×12 贴件，不给正文 */
+    if (State.get('晚报采访') === '是') {
+      Stage.add({ id: 'newspaper', kind: 'prop', label: '晚报剪报', x: 412, y: 150 });
+      await UI.script([
+        { nar: '后墙公告栏上多了一张剪报。标题八个字，照片留着白边，正文被裁掉了。' },
+        { inner: '这就是「县城名人」的全部篇幅。' }
+      ]);
+      State.flag('报纸贴件', '是');
+    }
 
     await UI.script([
       { nar: '10 月 29 日，星期五。老王拿着成绩单进来，还是从倒数第一念起。' },

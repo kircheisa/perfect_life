@@ -359,6 +359,8 @@ var UI = (function () {
       panelTag.textContent = opts.tag || '系统';
       panelBody.innerHTML = opts.body || '';
       panelActions.innerHTML = '';
+      /* T-CH2-06：完美通关只是结算演出等级，用金边外环标出，不触发时刻 */
+      panelBox.classList.toggle('gold', !!opts.gold);
 
       var actions = opts.actions || [{ text: '关闭', value: 'close', ghost: true }];
 

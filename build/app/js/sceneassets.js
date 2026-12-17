@@ -34,7 +34,8 @@ var SceneAssets = (function () {
     prop: 'assets/ch2/prop-ch2-sheet.png',
     fangluo: 'assets/ch2/char-fangluo-walk6-idle4.png'
   };
-  /* 19.1：11 名角色各一张 320×192（四向 × 6 走 + 4 待机），按游戏 key 索引 */
+  /* 19.1／19.5：16 名角色各一张 320×192（四向 × 6 走 + 4 待机），按游戏 key 索引。
+     19.6 修正版已覆盖 11 张旧图的左向列；baba／mama／wang／laodaye／classmate 为 19.5 新增。 */
   var CHAR = {
     fangluo: 'assets/chars/char-fangluo-walk6-idle4-320x192.png',
     zhangwei: 'assets/chars/char-zhangwei-walk6-idle4-320x192.png',
@@ -46,7 +47,12 @@ var SceneAssets = (function () {
     letianyang: 'assets/chars/char-letianyang-walk6-idle4-320x192.png',
     chenziang: 'assets/chars/char-chenziang-walk6-idle4-320x192.png',
     sufu: 'assets/chars/char-sufu-walk6-idle4-320x192.png',
-    jizhe: 'assets/chars/char-jizhe-walk6-idle4-320x192.png'
+    jizhe: 'assets/chars/char-jizhe-walk6-idle4-320x192.png',
+    baba: 'assets/chars/char-baba-walk6-idle4-320x192.png',
+    mama: 'assets/chars/char-mama-walk6-idle4-320x192.png',
+    wang: 'assets/chars/char-wangjianguo-walk6-idle4-320x192.png',
+    laodaye: 'assets/chars/char-laodaye-walk6-idle4-320x192.png',
+    classmate: 'assets/chars/char-tongxue-walk6-idle4-320x192.png'
   };
   var LAYERS = ['far', 'mid', 'floor', 'fore'];
   var imgs = {};
