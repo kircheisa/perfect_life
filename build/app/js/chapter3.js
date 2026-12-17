@@ -1999,7 +1999,7 @@ var Chapter3 = (function () {
       actions: [{ text: '合上', value: 'ok' }]
     });
 
-    await UI.panel({
+    var choice = await UI.panel({
       title: '第三章 · 少年意气 · 完',
       tag: '第三章灰盒',
       body:
@@ -2009,14 +2009,16 @@ var Chapter3 = (function () {
         (State.s.monthGoal === 'arts'
           ? '<p class="panel-note">十一月目标「德艺双馨」只记进度（练琴 ' + State.s.piano + ' / 8）：达成与奖励待第二十八日结课考判定。</p>'
           : '') +
-        '<p class="panel-note">未做：第四章（第二十八至三十一日）、音频、回忆录界面（第二十八日解锁）。</p>',
+        '<p class="panel-note">未做：音频、回忆录界面（第二十八日解锁）。第四章第 28–31 日可直接续接。</p>',
       actions: [
-        { text: '回到标题', value: 'title' },
-        { text: '回到第二十七日开头', value: 'replay' }
+        { text: '继续（进入第四章）', value: 'continue' },
+        { text: '回到第二十七日开头', value: 'replay' },
+        { text: '回到标题', value: 'title', ghost: true }
       ]
     });
 
-    return 'title';
+    if (choice === 'continue') return 'next';
+    return choice;
   }
 
   /* ---------------- 入口 ---------------- */

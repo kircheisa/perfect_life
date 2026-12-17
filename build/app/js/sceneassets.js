@@ -68,7 +68,12 @@ var SceneAssets = (function () {
     sunhao: 'assets/chars/char-sunhao-walk6-idle4-320x192.png'
   };
   var LAYERS = ['far', 'mid', 'floor', 'fore'];
+  /* 第四章冬季变体（ART_DIRECTION AD-29／AD-30）：五屏母图派生。
+     正式冬季四层图一旦落到 assets/scenes/scene-<prefix>-winter-layer-*.png，
+     这里自动改用出图版本，坐标与交互点不动（资产替换点）。 */
+  var WINTER = { home: 1, palace: 1, 'classroom-autumn': 1, playground: 1, corridor: 1 };
   var imgs = {};
+  var winterImgs = {};
   var sheets = {};
   var chars = {};
   var pending = 0;
@@ -77,6 +82,10 @@ var SceneAssets = (function () {
 
   function file(prefix, layer) {
     return DIR + 'scene-' + prefix + '-layer-' + layer + '.png';
+  }
+
+  function winterFile(prefix, layer) {
+    return DIR + 'scene-' + prefix + '-winter-layer-' + layer + '.png';
   }
 
   function preload() {
@@ -96,6 +105,24 @@ var SceneAssets = (function () {
           if (pending === 0) resolveReady();
         };
         img.src = file(prefix, layer);
+      });
+    });
+    /* 冬季变体四层图：出图即用，404 时静默回退到程序化派生 */
+    Object.keys(WINTER).forEach(function (prefix) {
+      LAYERS.forEach(function (layer) {
+        var k = prefix + '|' + layer;
+        var img = new Image();
+        pending++;
+        img.onload = function () {
+          winterImgs[k] = img;
+          pending--;
+          if (pending === 0) resolveReady();
+        };
+        img.onerror = function () {
+          pending--;
+          if (pending === 0) resolveReady();
+        };
+        img.src = winterFile(prefix, layer);
       });
     });
     Object.keys(SHEET).forEach(function (key) {
@@ -133,8 +160,8 @@ var SceneAssets = (function () {
     return PREFIX[sceneId] || null;
   }
 
-  function layerCanvas(prefix, layer) {
-    var img = imgs[prefix + '|' + layer];
+  function layerCanvas(prefix, layer, source) {
+    var img = (source || imgs)[prefix + '|' + layer];
     if (!img) return null;
     var cv = document.createElement('canvas');
     cv.width = 480;
@@ -142,6 +169,74 @@ var SceneAssets = (function () {
     var g = cv.getContext('2d');
     g.imageSmoothingEnabled = false;
     g.drawImage(img, 0, 0);
+    return cv;
+  }
+
+  function hasWinterAsset(prefix) {
+    for (var i = 0; i < LAYERS.length; i++) {
+      if (!winterImgs[prefix + '|' + LAYERS[i]]) return false;
+    }
+    return true;
+  }
+
+  /* 冬季派生（AD-29／AD-30 的灰盒代偿）：冷调 LUT + 窗雾/冰花 + 雪覆盖。
+     只改变观感，不动地面带与交互点；正式冬季四层图到位后本函数不再参与。 */
+  function winterize(cv, layer) {
+    var g = cv.getContext('2d');
+    g.save();
+    g.globalCompositeOperation = 'multiply';
+    g.fillStyle = 'rgba(150,172,204,.20)';
+    g.fillRect(0, 0, 480, 270);
+    g.globalCompositeOperation = 'overlay';
+    g.fillStyle = 'rgba(206,226,248,.16)';
+    g.fillRect(0, 0, 480, 270);
+    g.restore();
+
+    var seed = 20261225;
+    function rnd() {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return (seed >> 8) % 10000 / 10000;
+    }
+
+    g.save();
+    if (layer === 'far') {
+      /* 远景落雪：稀疏 1px 白点，只在已有像素上 */
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(247,251,255,.55)';
+      for (var i = 0; i < 260; i++) {
+        g.fillRect((rnd() * 480) | 0, (rnd() * 150) | 0, 1, 1);
+      }
+    } else if (layer === 'mid') {
+      /* 中景：墙脚积雪 1px 线 + 窗上冰花（右上窗区） */
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(244,249,255,.85)';
+      var y0 = 176;
+      for (var x = 0; x < 480; x += 2) {
+        if (rnd() > 0.18) g.fillRect(x, y0 + (rnd() > 0.7 ? 1 : 0), 2, 1);
+      }
+      g.fillStyle = 'rgba(236,244,252,.5)';
+      for (var k = 0; k < 120; k++) {
+        var fx = 300 + Math.floor(rnd() * 170);
+        var fy = 20 + Math.floor(rnd() * 90);
+        g.fillRect(fx, fy, 1, 1);
+      }
+    } else if (layer === 'floor') {
+      /* 地面：靠墙一侧积雪带 + 零星雪斑，不重画地面带颜色 */
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(246,250,255,.70)';
+      for (var yy = 182; yy < 202; yy++) {
+        for (var xx = (yy % 2); xx < 480; xx += 2) {
+          if (rnd() > 0.30) g.fillRect(xx, yy, 1, 1);
+        }
+      }
+      g.fillStyle = 'rgba(246,250,255,.55)';
+      for (var n = 0; n < 90; n++) {
+        var px = (rnd() * 480) | 0;
+        var py = 206 + ((rnd() * 58) | 0);
+        g.fillRect(px, py, 1 + (rnd() > 0.8 ? 1 : 0), 1);
+      }
+    }
+    g.restore();
     return cv;
   }
 
@@ -207,13 +302,21 @@ var SceneAssets = (function () {
     return cv;
   }
 
-  function build(prefix, variant) {
+  function build(prefix, variant, winter) {
     if (!prefix) return null;
-    var far = layerCanvas(prefix, 'far');
-    var mid = layerCanvas(prefix, 'mid');
-    var floor = layerCanvas(prefix, 'floor');
-    var fore = layerCanvas(prefix, 'fore');
+    var useAsset = !!(winter && WINTER[prefix] && hasWinterAsset(prefix));
+    var src = useAsset ? winterImgs : imgs;
+    var far = layerCanvas(prefix, 'far', src);
+    var mid = layerCanvas(prefix, 'mid', src);
+    var floor = layerCanvas(prefix, 'floor', src);
+    var fore = layerCanvas(prefix, 'fore', src);
     if (!far || !mid || !floor || !fore) return null;
+    if (winter && !useAsset) {
+      far = winterize(far, 'far');
+      mid = winterize(mid, 'mid');
+      floor = winterize(floor, 'floor');
+      fore = winterize(fore, 'fore');
+    }
     far = fogFar(tone(far, variant));
     mid = tone(mid, variant);
     floor = tone(floor, variant);
@@ -231,6 +334,7 @@ var SceneAssets = (function () {
       far: far, mid: mid, floor: floor, fore: fore, emit: emit,
       beams: null,
       dust: prefix === 'home' || prefix === 'palace' || prefix === 'library',
+      snow: !!(winter && (prefix === 'playground' || prefix === 'corridor')),
       mainLight: MAIN_LIGHT[prefix] || 'left',
       vignette: VIGNETTE[prefix] === undefined ? 0.18 : VIGNETTE[prefix],
       bloom: prefix === 'room501' || prefix === 'classroom-autumn' ? 0.36 : 0.30

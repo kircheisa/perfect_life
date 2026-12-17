@@ -61,7 +61,11 @@ var Stage = (function () {
     signup: 1, backwindow: 1, egg: 1, bao: 1, wrist: 1, shoes: 1, tissue: 1, money: 1, soymilk: 1, stopwatch: 1,
     flag: 1, iodine: 1, gauze: 1, cheerpaper: 1, plum: 1, baton: 1, rope: 1, scoreboard: 1, rostrum: 1, startline: 1,
     camp: 1, bench3: 1, cabinet: 1, tray: 1, sickbed: 1, gatepost: 1, fenceparent: 1, willow: 1, slope: 1, railing: 1,
-    stall: 1, records: 1 };
+    stall: 1, records: 1,
+    /* 第四章新增场景件与道具（CHAPTER4_DESIGN 5.3） */
+    frostwindow: 1, pianostand: 1, radiator: 1, wisteria: 1, wall: 1, envelope: 1, pencilbox: 1,
+    candybottle: 1, sweetpotato: 1, newsp: 1, mitten: 1, board48: 1, stamp: 1, award: 1,
+    homework: 1, answerpage: 1, gum: 1, snowball: 1, piggy: 1 };
   /* 道具标签离脚点的高度（按各自轮廓高度给，避免压住物件本身） */
   var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90, hoop: 86, bench: 34, shelf: 92, bed: 40,
     tv: 56, centerline: 22, watermelon: 26, duty: 42, trash: 40, seatmap: 30, notice2: 50, sign501: 30, gate: 72,
@@ -69,7 +73,10 @@ var Stage = (function () {
     signup: 26, backwindow: 50, egg: 16, bao: 18, wrist: 14, shoes: 20, tissue: 14, money: 12, soymilk: 24, stopwatch: 20,
     flag: 24, iodine: 22, gauze: 14, cheerpaper: 26, plum: 14, baton: 12, rope: 14, scoreboard: 34, rostrum: 32, startline: 10,
     camp: 40, bench3: 22, cabinet: 52, tray: 16, sickbed: 26, gatepost: 50, fenceparent: 40, willow: 70, slope: 16, railing: 26,
-    stall: 38, records: 16 };
+    stall: 38, records: 16,
+    frostwindow: 56, pianostand: 44, radiator: 20, wisteria: 40, wall: 50, envelope: 16, pencilbox: 18,
+    candybottle: 26, sweetpotato: 18, newsp: 16, mitten: 14, board48: 56, stamp: 16, award: 24,
+    homework: 22, answerpage: 20, gum: 12, snowball: 12, piggy: 20 };
 
   /* ---------------- 布局：整数倍缩放 + 高清叠层 ---------------- */
 
@@ -221,6 +228,31 @@ var Stage = (function () {
       var x = d.x + Math.sin(t * Math.PI * 2 + d.ph) * 6;
       var y = d.y - t * d.sp * 2;
       if (y < 24) y += 168;
+      ctx.fillRect(x | 0, y | 0, 1, 1);
+    }
+  }
+
+  /* 雪天轻粒子：只在操场与校门两屏（AD-30），24 个 1px 点、4 秒一轮 */
+  var SNOW = [];
+  (function initSnow() {
+    var s = 777;
+    for (var i = 0; i < 24; i++) {
+      s = (s * 1103515245 + 12345) & 0x7fffffff;
+      var x = (s >> 7) % 480;
+      s = (s * 1103515245 + 12345) & 0x7fffffff;
+      var ph = (s % 1000) / 1000;
+      SNOW.push({ x: x, ph: ph, sp: 26 + ((s >> 4) % 14) });
+    }
+  })();
+
+  function drawSnow() {
+    if (!art.snow || quality >= 2 || reduced) return;
+    ctx.fillStyle = 'rgba(244,249,255,.72)';
+    for (var i = 0; i < SNOW.length; i++) {
+      var s = SNOW[i];
+      var t = (world.time / 4 + s.ph) % 1;
+      var x = s.x + Math.sin((world.time / 2 + s.ph) * Math.PI * 2) * 4;
+      var y = t * s.sp * 9;
       ctx.fillRect(x | 0, y | 0, 1, 1);
     }
   }
@@ -448,6 +480,7 @@ var Stage = (function () {
     ctx.drawImage(art.foreBlur, 0, 0);
     drawBeams();
     drawDust();
+    drawSnow();
     drawBloom();
     drawGrade();
     drawGrain();
@@ -678,7 +711,7 @@ var Stage = (function () {
     world.sceneId = sceneId;
     world.variant = opts.variant || def.artVariant || 'day';
     /* 第一章新增场景复用现有三张底图（def.art），不改四层结构 */
-    art = SceneArt.build(def.art || sceneId, world.variant);
+    art = SceneArt.build(def.art || sceneId, world.variant, !!def.winter);
     props = {};
     world.entities = def.props.map(function (p) {
       return {

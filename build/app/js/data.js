@@ -402,6 +402,80 @@ var SCENES = {
       { id: 'stall', label: '早点摊', x: 624, y: 476, look: '蒸笼冒着白汽，摊主的眼镜被糊白。' },
       { id: 'backdoor', label: '校门', x: 904, y: 464, ghost: true, look: '校门在路尽头，值日生已经站好了。' }
     ]
+  },
+
+  /* ---------------- 第四章场景（第 28–31 日 · design/CHAPTER4_DESIGN.md 2.7） ----------------
+     五屏全部由既有母图派生：winter 标记让 SceneAssets 走冬季变体（冷调 LUT＋窗雾/冰花＋
+     雪覆盖层）；assets/scenes/scene-<prefix>-winter-layer-*.png 一旦出图即自动顶替，
+     不改任何交互点坐标（资产替换点）。坐标口径仍是设计稿 480×270 的脚点 ×2。 */
+  home4: {
+    name: '家 · 客厅（冬）',
+    art: 'home',
+    winter: true,
+    floor: { x0: 84, x1: 878, y0: 376, y1: 504 },
+    spawn: { x: 470, y: 480 },
+    props: [
+      { id: 'door', label: '门', x: 40, y: 464, look: '门缝里灌进一线白光，楼道结了薄冰。' },
+      { id: 'table', label: '饭桌', x: 260, y: 472, look: '饭桌上放着一只烤红薯，用报纸包着。' },
+      { id: 'calendar', label: '挂历', x: 400, y: 452, look: '挂历翻到十二月，二十五日被红笔圈上，期末那格还空着。' },
+      { id: 'tv', label: '电视', x: 552, y: 476, look: '电视上在放天气预报，说明天还有雪。' },
+      { id: 'desk', label: '书桌', x: 660, y: 480, look: '书桌上摊着琴谱，边角卷了。' },
+      { id: 'frostwindow', label: '窗', x: 500, y: 410, look: '窗玻璃上结了冰花，像谁用针在霜上刻过。' }
+    ]
+  },
+  palace4: {
+    name: '少年宫（冬）',
+    art: 'palace',
+    winter: true,
+    floor: { x0: 100, x1: 880, y0: 368, y1: 504 },
+    spawn: { x: 300, y: 478 },
+    props: [
+      { id: 'bench', label: '中庭长椅', x: 352, y: 480, look: '长椅上落着一层薄雪，没人坐过。' },
+      { id: 'wisteria', label: '紫藤架', x: 192, y: 460, look: '紫藤叶落尽了，只剩架子。' },
+      { id: 'pianostand', label: '琴架', x: 704, y: 476, look: '琴架上的谱子翻在最后一页。' },
+      { id: 'radiator', label: '暖气片', x: 840, y: 464, look: '暖气片上有粉笔写的两个字，被烤得发黄。' }
+    ]
+  },
+  classroom4: {
+    name: '三年级一班教室（冬）',
+    art: 'classroom2',
+    winter: true,
+    floor: { x0: 96, x1: 866, y0: 368, y1: 504 },
+    spawn: { x: 300, y: 478 },
+    props: [
+      { id: 'podium', label: '讲台', x: 104, y: 464, ghost: true, look: '讲台边摞着奖状和寒假作业。' },
+      { id: 'board', label: '后墙板报', x: 704, y: 412, ghost: true, look: '板报还停在上个月，一角翘起来了。' },
+      { id: 'notice2', label: '公告栏', x: 800, y: 444, ghost: true, look: '公告栏空着，只剩几个钉孔。' },
+      { id: 'backwindow', label: '后窗', x: 856, y: 412, look: '后窗玻璃蒙着雾，有人画过又擦过。' },
+      { id: 'seatmap', label: '座位表', x: 620, y: 352, ghost: true, look: '座位表还是第十八日换座后的那一版。' }
+    ]
+  },
+  field4: {
+    name: '操场（雪）',
+    art: 'playground',
+    winter: true,
+    floor: { x0: 60, x1: 900, y0: 368, y1: 512 },
+    spawn: { x: 300, y: 478 },
+    props: [
+      { id: 'hoop', label: '篮架', x: 240, y: 464, look: '篮架上积着一层雪，篮圈底下挂着一条雪。' },
+      { id: 'wall', label: '围墙', x: 860, y: 448, look: '围墙上留着几个白印，很快被新雪盖住。' },
+      { id: 'bench', label: '沙坑', x: 120, y: 476, look: '沙坑被雪盖平了，看不出边。' },
+      { id: 'scoreboard', label: '记分牌', x: 700, y: 472, look: '记分牌上的粉笔字被雪糊住了。' }
+    ]
+  },
+  gate4: {
+    name: '走廊与校门（雪）',
+    art: 'corridor',
+    winter: true,
+    floor: { x0: 40, x1: 920, y0: 368, y1: 504 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'notice2', label: '宣传栏', x: 576, y: 340, ghost: true, look: '宣传栏上还贴着运动会的旧名单。' },
+      { id: 'gate', label: '传达室窗口', x: 742, y: 476, look: '传达室窗户上贴了一张纸：假期值班。' },
+      { id: 'sign501', label: '校牌', x: 748, y: 408, ghost: true, look: '校牌上的字被雪水洗得更白了。' },
+      { id: 'gatepost', label: '砖柱', x: 804, y: 462, look: '砖柱顶上落着一层雪。' },
+      { id: 'fenceparent', label: '栅栏外家长', x: 856, y: 470, look: '栅栏外的家长踩着雪等，手里拎着袋子。' }
+    ]
   }
 };
 
@@ -434,6 +508,13 @@ SCENES.infirmary.exits = [{ x: 900, y: 452, label: '长廊' }];
 SCENES.home3.exits = [{ x: 40, y: 460, label: '门' }];
 SCENES.river3.exits = [{ x: 40, y: 470, label: '滨河路' }, { x: 920, y: 470, label: '堤尾' }];
 SCENES.route3.exits = [{ x: 60, y: 460, label: '小区' }, { x: 920, y: 460, label: '校门' }];
+
+/* 第四章场景出口 */
+SCENES.home4.exits = [{ x: 40, y: 460, label: '门' }];
+SCENES.palace4.exits = [{ x: 60, y: 470, label: '中庭' }, { x: 920, y: 470, label: '琴房' }];
+SCENES.classroom4.exits = [{ x: 40, y: 460, label: '走廊' }, { x: 920, y: 440, label: '后门' }];
+SCENES.field4.exits = [{ x: 60, y: 470, label: '教学楼' }, { x: 920, y: 470, label: '检录口' }];
+SCENES.gate4.exits = [{ x: 40, y: 450, label: '教室' }, { x: 920, y: 450, label: '校门' }];
 
 /* 称呼阶段（P0-1 A，2026-12-17 已拍板）：阶段整数 0–3 是唯一状态；
    ±1 表示升/降一档，升档单次不越过事件目标档位，第一章封顶 2。
@@ -502,9 +583,18 @@ var CHAPTER3_DAYS = {
   27: { date: '11 月 27 日', week: '六', skip: 0 }
 };
 
-/* 第一、二、三章共用取日接口：main.js 的续玩与「回到某一天」都走这里 */
+/* 第四章日历（design/CHAPTER4_DESIGN.md 1.2；skip 为距上一次上课日的过场上课日数）。
+   第 28 日是周六无课，第 31 日散学典礼当天不计上课日。 */
+var CHAPTER4_DAYS = {
+  28: { date: '12 月 25 日', week: '六', skip: 0 },
+  29: { date: '12 月 27 日', week: '一', skip: 0 },
+  30: { date: '1 月 18 日',  week: '二', skip: 0 },
+  31: { date: '1 月 21 日',  week: '五', skip: 0 }
+};
+
+/* 第一至四章共用取日接口：main.js 的续玩与「回到某一天」都走这里 */
 function dayDef(d) {
-  return CHAPTER_DAYS[d] || CHAPTER2_DAYS[d] || CHAPTER3_DAYS[d] || null;
+  return CHAPTER_DAYS[d] || CHAPTER2_DAYS[d] || CHAPTER3_DAYS[d] || CHAPTER4_DAYS[d] || null;
 }
 
 function makeState() {

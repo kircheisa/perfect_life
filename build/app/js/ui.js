@@ -100,7 +100,9 @@ var UI = (function () {
     '刘怀瑾': 'liuhuaijin', '王姨': 'wangyi', '体育老师': 'tiyu', '裁判': 'tiyu',
     '校医李老师': 'xiaoyi', '赵飞扬': 'zhaofeiyang', '于泽禁': 'yuzejin',
     '董大力': 'dongdali', '周小虎': 'zhouxiaohu', '孙浩': 'sunhao',
-    '侯建': 'classmate', '向文杰': 'classmate'
+    '侯建': 'classmate', '向文杰': 'classmate',
+    /* 第四章 */
+    '吉他老师': 'wang', '老师': 'wang'
   };
 
   var faceCv = null;

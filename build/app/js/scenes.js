@@ -716,12 +716,13 @@ var SceneArt = (function () {
     return cv;
   }
 
-  function build(sceneId, variant) {
-    var key = sceneId + '|' + variant;
+  function build(sceneId, variant, winter) {
+    var key = sceneId + '|' + variant + (winter ? '|w' : '');
     if (CACHE[key]) return CACHE[key];
-    /* 16.10–16.12 的四层底图优先；教室与考场仍用程序化底图。 */
+    /* 16.10–16.12 的四层底图优先；教室与考场仍用程序化底图。
+       第四章的冬季变体由 SceneAssets 在母图上派生（有正式冬图时自动顶替）。 */
     var extPrefix = window.SceneAssets && SceneAssets.prefixFor(sceneId);
-    var out = (extPrefix && SceneAssets.build(extPrefix, variant)) || (BUILDERS[sceneId] || classroom)(variant);
+    var out = (extPrefix && SceneAssets.build(extPrefix, variant, winter)) || (BUILDERS[sceneId] || classroom)(variant);
     out.farBlur = PIX.blurCopy(out.far, 1.4);
     out.midBlur = PIX.blurCopy(out.mid, 0.6);
     out.foreBlur = PIX.blurCopy(out.fore, 2.0);

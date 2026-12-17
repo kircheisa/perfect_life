@@ -1366,7 +1366,27 @@ var PIX = (function () {
     slope:       { w: 60, h: 10, s: 'slope', a: 'green2', b: 'green0' },
     railing:     { w: 48, h: 14, s: 'fence', a: 'metal1', b: 'metal2' },
     stall:       { w: 44, h: 30, s: 'stall', a: 'wood3', b: 'white2' },
-    records:     { w: 16, h: 10, s: 'paper', a: 'white1', b: 'sys0' }
+    records:     { w: 16, h: 10, s: 'paper', a: 'white1', b: 'sys0' },
+    /* 第四章道具（CHAPTER4_DESIGN 5.3）：先用程序化占位，出图后按 id 接图集 */
+    frostwindow: { w: 40, h: 44, s: 'window', a: 'glass0', b: 'wood2' },
+    pianostand:  { w: 22, h: 30, s: 'post', a: 'wood3', b: 'wood1' },
+    radiator:    { w: 28, h: 16, s: 'fence', a: 'white2', b: 'metal1' },
+    wisteria:    { w: 40, h: 50, s: 'tree', a: 'khaki2', b: 'wood1' },
+    wall:        { w: 44, h: 34, s: 'post', a: 'brick2', b: 'brick0' },
+    envelope:    { w: 14, h: 10, s: 'paper', a: 'white1', b: 'brick1' },
+    pencilbox:   { w: 18, h: 8, s: 'band', a: 'blue2', b: 'gold2' },
+    candybottle: { w: 10, h: 18, s: 'bottle', a: 'gold2', b: 'wood3' },
+    sweetpotato: { w: 14, h: 8, s: 'dome', a: 'khaki1', b: 'brick1' },
+    newsp:       { w: 18, h: 8, s: 'paper', a: 'white0', b: 'sys1' },
+    mitten:      { w: 10, h: 10, s: 'dome', a: 'red1', b: 'red0' },
+    board48:     { w: 72, h: 44, s: 'board', a: 'board1', b: 'chalk1' },
+    stamp:       { w: 8, h: 10, s: 'band', a: 'wood3', b: 'red1' },
+    award:       { w: 16, h: 12, s: 'paper', a: 'red1', b: 'gold3' },
+    homework:    { w: 16, h: 12, s: 'paper', a: 'white1', b: 'blue1' },
+    answerpage:  { w: 10, h: 14, s: 'paper', a: 'white2', b: 'sys1' },
+    gum:         { w: 6, h: 6, s: 'dome', a: 'pink1', b: 'pink0' },
+    snowball:    { w: 8, h: 8, s: 'dome', a: 'white3', b: 'white1' },
+    piggy:       { w: 12, h: 12, s: 'dome', a: 'pink1', b: 'brick1' }
   };
 
   function newProp(id) {

@@ -1,15 +1,15 @@
 {
   "chapter": 1,
   "status": "PASS",
-  "generatedAt": "2026-12-17T19:15:00+08:00",
+  "generatedAt": "2026-12-17T23:40:00+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。",
+  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。 本轮补齐第四章灰盒：第 28–31 日 22 主干节点／17 节拍／16 抉择／2 小游戏／糖果瓶三选一／期末赌约／一月月结／第一部结算卡与六条判词；第四章 58 PASS／8 SKIP／0 FAIL；第一至四章连跑 3083 步无异常，硬币 60.5，判词夏明翰最强小学生；冬季变体与 19 件道具为程序化占位。",
   "build": {
-    "commit": "6bcfba7",
+    "commit": "a8f6215",
     "path": "build/app/",
-    "bundleBytes": 657735,
+    "bundleBytes": 868723,
     "byteBasis": "raw",
-    "head": "6bcfba7"
+    "head": "a8f6215"
   },
   "runtime": {
     "browsers": [
@@ -2908,6 +2908,678 @@
         "dependsOn": [
           "CH3-D27-03",
           "CH3-D27-10"
+        ]
+      }
+    ]
+  },
+  "chapter4": {
+    "chapter": 4,
+    "status": "PASS",
+    "generatedAt": "2026-12-17T23:40:00+08:00",
+    "acceptance": "design/CHAPTER4_DESIGN.md 第 6 节",
+    "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。验收对象 build/app；Chrome 157.0.8103.38 headless 1366×768 键盘；第一至四章连跑 3083 步到结算卡，硬币 60.5、判词夏明翰最强小学生。冬季变体与新增道具为程序化占位（正式冬图落到 assets/scenes/scene-<prefix>-winter-layer-*.png 即自动顶替）。",
+    "build": {
+      "commit": "a8f6215",
+      "path": "build/app/",
+      "bundleBytes": 868723,
+      "byteBasis": "raw",
+      "head": "a8f6215",
+      "dirty": true
+    },
+    "runtime": {
+      "browsers": [
+        {
+          "name": "Chrome",
+          "version": "157.0.8103.38"
+        }
+      ],
+      "viewports": [
+        "1366x768"
+      ],
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ]
+    },
+    "cases": [
+      {
+        "id": "CH4-SM-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt",
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/shots/CH4-D31-04-chrome-1366x768-keyboard.png"
+        ],
+        "note": "用第三章结束卡续接，按原著路线连走第 28–31 日到结算卡：4 个故事日连续、无跳日、无重复日、无白屏；第 31 日结算卡与判词出现，片尾只有「寒假开始了。」一句。全程 3083 步，无未捕获异常。"
+      },
+      {
+        "id": "CH4-SM-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-save.txt"
+        ],
+        "note": "第 30 日放榜后重载并载入第 30 日日初：结课考＝第三、糖果瓶＝外貌保留，雪仗标记为空；日键 1–30，第 31 日已删。"
+      },
+      {
+        "id": "CH4-SM-03",
+        "result": "SKIP",
+        "evidence": [],
+        "note": "本轮只跑键鼠（1366×768）；触屏第 29 日全节点未单独执行，键帽隐藏沿用第三章实现，未复测。"
+      },
+      {
+        "id": "CH4-SM-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-save.txt"
+        ],
+        "note": "首包 868,723 B（≈0.83 MB）≤15 MB；本地静态服务冷启动 DOMContentLoaded 70 ms、load 146 ms（本机回环，未计网络）。"
+      },
+      {
+        "id": "CH4-D28-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt"
+        ],
+        "note": "练琴 8 次的前置存档进第 28 日：结课考＝第一；老师只写一个字就合上本子；无「天才」类旁白。"
+      },
+      {
+        "id": "CH4-D28-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "全程自动路线练琴 0 次、十一月非德艺双馨：结课考＝第三；演出改为「也不错，第三」；全文检索无「失败」字样、无扣数值、无任务结算。"
+      },
+      {
+        "id": "CH4-D28-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-arts.txt"
+        ],
+        "note": "十一月选德艺双馨：结课考第一且练琴 8/8 → 硬币 +5、经验 +500，月结补行显示「德艺双馨：达成」；偏移前硬币 55.2→60.3→62.1（+5 只一次）。重读当日的叠加由 tasks.monthPaidNov 守卫，未单独跑（C-03 SKIP）。"
+      },
+      {
+        "id": "CH4-D28-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-branch-sign.txt"
+        ],
+        "note": "作罢与「请爸妈去签」各跑一次：只改尾声一段与一句心声，硬币均停在 57.1；文本无金额、无刊物名。"
+      },
+      {
+        "id": "CH4-D28-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-branch-chu-stage.txt"
+        ],
+        "note": "阶段 3／2／≤1 各一次：3 → 铅笔＋「以后，我不记你的名字了」；2 → 只递铅笔盒；≤1 → 只说「明天见」；三档都不改阶段（铅笔送／送／未送，不记名 是／否／否）。"
+      },
+      {
+        "id": "CH4-D28-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-branch-3of4.txt"
+        ],
+        "note": "4/4 → 回忆录面板三瓶三选一（选外貌写入），3/4 → 无三选一、无替代奖励，只有三张画与空白页；结算卡 4/4 显示「外貌瓶」、3/4 显示「未集齐」。"
+      },
+      {
+        "id": "CH4-D28-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "四日全程无任务发布面板、无任务行更新、无任务「叮」；十二月与一月均无月目标面板与奖励。"
+      },
+      {
+        "id": "CH4-D29-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "原著「说清」实测：老师一句「咽下去就没事」收场，李博只捂嘴、站起、看老师；无催吐与渲染。另两条（陪去／看戏）脚本分支未单跑。"
+      },
+      {
+        "id": "CH4-D29-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt"
+        ],
+        "note": "「回一句」实测：她的反应改为把手往袖子里缩、不接话；阶段不变。自嘲分支未单跑。"
+      },
+      {
+        "id": "CH4-D29-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-late.txt"
+        ],
+        "note": "强制小游戏失败（借手套但每次落笔都错过窗口）：抄写＝留堂、放学不出现同吃三项、标记「同吃＝错过」；苏小晴无负分、无埋怨台词。"
+      },
+      {
+        "id": "CH4-D29-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt"
+        ],
+        "note": "借手套后 6 列全中：抄写＝完成，楚 +1 到阶段 3；借的动作只有「褪下左手那只、递过来」；温书瑶自上而下检查后点头。"
+      },
+      {
+        "id": "CH4-D29-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "「同吃」实测：红薯掰开一人一半、各吃各的，晴 +1；不借手套留堂时该三项不出现（见 late）。分她一半／全给她未单跑。"
+      },
+      {
+        "id": "CH4-D29-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-late.txt"
+        ],
+        "note": "留堂后：她把大的那颗放你桌角、自己吃小的；只有「她吃的是小的」一句心声与你的 OS，无委屈、无埋怨、无惩罚她的数值。"
+      },
+      {
+        "id": "CH4-D29-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt"
+        ],
+        "note": "道谢实测：楚 +1（上限 3 时记「已在上限、数值不变」）；手套「先塞左口袋、走两步换到右口袋」的演出在两条分支都保留。不提分支未单跑。"
+      },
+      {
+        "id": "CH4-D30-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "查笔记演出：印戳盖歪不重盖、旁边补一点，红印透到纸背；人人有花、不排名；增补节拍「翻到背面看印痕」可跳过。"
+      },
+      {
+        "id": "CH4-D30-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "原著「推辞」实测：苏小晴把自己的一只手套塞进你手里、推着你出门；文本不写手与体温；楚涵雅在座位收书。去分支未单跑。"
+      },
+      {
+        "id": "CH4-D30-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt",
+          "qa/shots/CH4-D30-03-chrome-1366x768-keyboard.png"
+        ],
+        "note": "雪仗只写雪球与跑动：砸背、砸中就跑，围墙上留白印又不写砸脸、塞雪、受伤；操场屏有 24 粒 1px 雪与地面雪带。"
+      },
+      {
+        "id": "CH4-D30-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-branch-lose.txt"
+        ],
+        "note": "全力做：你第一、她第二、赌约＝赢；无分数、无羞辱旁白。空着不写：你第二、她第一、赌约＝输；不写作弊或放水算计。"
+      },
+      {
+        "id": "CH4-D30-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-lose.txt"
+        ],
+        "note": "空着路径：赌约＝输，放榜演出照常，反应三选一（自嘲／沉默／再赌），无支配与惩罚清单。"
+      },
+      {
+        "id": "CH4-D30-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-nobet.txt"
+        ],
+        "note": "第十九日选「不赌」的前置存档：赌约＝未成立，放榜照常；文本不出现「听指挥」；3/4 时刻判词＝并肩的学期。"
+      },
+      {
+        "id": "CH4-D30-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-3tasks.txt",
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "一月月结面板：无月目标行、无月目标奖励；任务回顾／期末与赌约／四人称呼／钱包与时刻齐全；评语一句（第一／第二两版）。"
+      },
+      {
+        "id": "CH4-D31-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "散学典礼：奖状人人都有、红纸绳捆着发；答案页已撕掉并上交；老王只有「都把嘴闭紧」「假期注意安全」两句叮嘱。"
+      },
+      {
+        "id": "CH4-D31-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "三段尾声分别实现（三人／等她／独走），文本不同；「等她」按楚阶段 ≥2／≤1 分两版。本轮只跑「三人」，另两段未单跑。"
+      },
+      {
+        "id": "CH4-D31-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "温书瑶阶段 3 时在校门口多站一步、说「下学期见呀」；<3 只挥手。本轮为阶段 3，<3 分支未单跑。"
+      },
+      {
+        "id": "CH4-D31-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/shots/CH4-D31-04-chrome-1366x768-keyboard.png",
+          "qa/evidence/ch4-branch-3tasks.txt"
+        ],
+        "note": "结算卡齐全：四个任务、期末名次、赌约、回忆录 n/4、四人称呼、硬币钢镚、糖果瓶、和谁走、判词；「差一口气」点出缺的是「少年意气强体魄」。"
+      },
+      {
+        "id": "CH4-D31-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "片尾只有「寒假开始了。」一句；无毕业、无离别煽情、无第二部预告。"
+      },
+      {
+        "id": "CH4-B-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "第 31 日结算卡硬币 60.5（59±3 内）；逐日增量与 1.3 总账一致：三天例行 +0.3、两天过场打卡 +3.6、月结后到第 28 日共 3.9；德艺双馨分支 62.1（含 +5，起点 55.2 时即 64.1）。"
+      },
+      {
+        "id": "CH4-B-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "全章无任务发布、无任务奖励、无月目标面板、无月目标奖励；任务行四日保持「达成」不变。"
+      },
+      {
+        "id": "CH4-B-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-full-flow.txt",
+          "qa/evidence/ch4-branch-arts.txt"
+        ],
+        "note": "三档前置各跑一次：练琴 ≥8 → 第一；选德艺双馨 → 第一且达成（+5/+500）；其余 → 第三且德艺双馨不适用／未达成。"
+      },
+      {
+        "id": "CH4-B-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-main-flow.txt",
+          "qa/evidence/ch4-save.txt"
+        ],
+        "note": "糖果瓶写入第 28 日快照；结算卡引用一次；无属性变化；回退第 28 日后标签清空，可重选（C-01 同日验证）。"
+      },
+      {
+        "id": "CH4-B-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt",
+          "qa/evidence/ch4-branch-lose.txt",
+          "qa/evidence/ch4-branch-nobet.txt"
+        ],
+        "note": "赢／输／未成立三态分别写入，判词随之变化（夏明翰／听话的同桌／并肩），四人称呼阶段不受影响。"
+      },
+      {
+        "id": "CH4-B-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "两次全程同一组选择：硬币 60.5、名次第一、赌约赢、时刻 4/4、糖果瓶外貌、判词夏明翰，完全一致（无随机）。"
+      },
+      {
+        "id": "CH4-B-07",
+        "result": "SKIP",
+        "evidence": [],
+        "note": "放大镜对楚／苏／温／张未在本章单独执行；沿用第二章映射，代码路径未改。"
+      },
+      {
+        "id": "CH4-J-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt",
+          "qa/evidence/ch4-main-flow.txt"
+        ],
+        "note": "4 任务 + 赌约赢 + 4/4 → 夏明翰最强小学生；糖果瓶有、回忆录 4/4。"
+      },
+      {
+        "id": "CH4-J-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt",
+          "qa/evidence/ch4-branch-3of4.txt"
+        ],
+        "note": "4 任务 + 赢 + 3/4 → 并肩的学期；糖果瓶无。"
+      },
+      {
+        "id": "CH4-J-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt"
+        ],
+        "note": "4 任务 + 赢 + 1/4 → 一个人的第一名；判词无「孤独」类抒情。"
+      },
+      {
+        "id": "CH4-J-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt",
+          "qa/evidence/ch4-branch-3tasks.txt"
+        ],
+        "note": "3 任务 + 赢 → 差一口气；结算卡点出缺的是「少年意气强体魄」，不串其他判词。"
+      },
+      {
+        "id": "CH4-J-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt",
+          "qa/evidence/ch4-branch-lose.txt"
+        ],
+        "note": "4 任务 + 赌约输 + 4/4 → 听话的同桌；不写支配与惩罚清单。"
+      },
+      {
+        "id": "CH4-J-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt"
+        ],
+        "note": "2 任务 → 平凡的完美人生；不出现激励式补语。"
+      },
+      {
+        "id": "CH4-J-07",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt",
+          "qa/evidence/ch4-branch-nobet.txt"
+        ],
+        "note": "4 任务 + 未成立 + 3/4 → 并肩的学期（不赌按「未输」处理）。"
+      },
+      {
+        "id": "CH4-J-08",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt"
+        ],
+        "note": "4 任务 + 未成立 + 4/4 → 夏明翰最强小学生；糖果瓶有。"
+      },
+      {
+        "id": "CH4-J-09",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-verdict-matrix.txt",
+          "qa/evidence/ch4-branch-lose.txt",
+          "qa/shots/CH4-J-09-chrome-1366x768-keyboard.png"
+        ],
+        "note": "4 任务 + 输 + 1/4 → 听话的同桌（赌约优先），不写成第一名。"
+      },
+      {
+        "id": "CH4-C-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-save.txt"
+        ],
+        "note": "结算卡后从标题页回退第 28 日：日初完全还原（硬币 58.6、练琴 0、时刻 4/4），29–31 日的结课考、补发、手套、赌约、名次、糖果瓶、尾声全部为空；日键 1–28；meta.seenVerdicts 保留四条。"
+      },
+      {
+        "id": "CH4-C-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-3of4.txt"
+        ],
+        "note": "以 3/4 时刻前置存档等价验证：糖果瓶不再出现，结算卡「糖果瓶：未集齐」，判词变为并肩的学期，无替代奖励；未做「回溯后再玩到第 31 日」的全程重玩。"
+      },
+      {
+        "id": "CH4-C-03",
+        "result": "SKIP",
+        "evidence": [],
+        "note": "同一过场日反复读档三次未单独执行；打卡与补发各由 settled[c4-day-*] 与 tasks.monthPaidNov 守卫。"
+      },
+      {
+        "id": "CH4-C-04",
+        "result": "SKIP",
+        "evidence": [],
+        "note": "雪仗中途关闭未单独执行；雪仗无写入，第 30 日快照在查笔记之前，重开会回到日初。"
+      },
+      {
+        "id": "CH4-C-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "第三章结束卡「继续（进入第四章）」直接进第 28 日日初；四项任务、十一月目标、称呼、硬币钢镚、时刻 4/4、练琴 0、赌约全部继承（结课考＝第三即练琴 0 的直接结果）。"
+      },
+      {
+        "id": "CH4-C-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-c06.txt"
+        ],
+        "note": "结算卡后关闭重开：标题页显示「继续（第一部结束）」，结束卡可恢复，「重看结算卡」可再开且判词不重算，「回到标题」正常。"
+      },
+      {
+        "id": "CH4-I-01",
+        "result": "SKIP",
+        "evidence": [],
+        "note": "五屏四角与出口未逐屏走位复测；脚点带与出口沿用既有 Stage，坐标同设计稿 ×2。"
+      },
+      {
+        "id": "CH4-I-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "交互点（含常驻 NPC）：家 6+2、少年宫 4+1、教室 5+4、操场 4+2、走廊 5+4，均 3–6；常驻 UI 为任务条／日条／提示行／「F 交互」临时提示，≤4 块。"
+      },
+      {
+        "id": "CH4-I-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-late.txt"
+        ],
+        "note": "心声走灰色斜体；条件选项带「原著」「晴 +1」等来源标记；留堂时同吃三项不出现（late 仅 9 个抉择）。"
+      },
+      {
+        "id": "CH4-I-04",
+        "result": "SKIP",
+        "evidence": [],
+        "note": "只跑 1366×768；844×390、390×844、1920×1080 未截图。"
+      },
+      {
+        "id": "CH4-I-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-branch-late.txt"
+        ],
+        "note": "限时抄写有开始、倒计时窗口与判定；留堂后第 31 日仍可正常推进到结算卡，无无法退出的状态。"
+      },
+      {
+        "id": "CH4-I-06",
+        "result": "SKIP",
+        "evidence": [],
+        "note": "回忆录在楚涵雅离开后打开，未做「同学走近时自动收起」的单独构造（本章 NPC 为固定站位）。"
+      },
+      {
+        "id": "CH4-P-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-save.txt"
+        ],
+        "note": "首包 868,723 B（含图）≤15 MB；本章增量 chapter4.js 42,395 B，冬季变体为运行时派生、无新增图片，远小于 3.8 MB。"
+      },
+      {
+        "id": "CH4-P-02",
+        "result": "SKIP",
+        "evidence": [
+          "qa/evidence/ch4-full-flow.txt"
+        ],
+        "note": "全程 3083 步无未捕获异常；FPS ≥30 的 4× CPU 降速测量未做。"
+      },
+      {
+        "id": "CH4-X-01",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-text-check.txt"
+        ],
+        "note": "品牌／动画／歌曲／刊物检索全 0；彩色铅笔、红薯、手套、泡泡糖、刊物全部泛化。"
+      },
+      {
+        "id": "CH4-X-02",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-text-check.txt"
+        ],
+        "note": "脏话、成人暗示、身体／气味／肤色评价检索全 0（「口吻」为注释用词）。"
+      },
+      {
+        "id": "CH4-X-03",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-text-check.txt"
+        ],
+        "note": "按 2.8 必删清单逐条检索：体温、拥抱、牵手、表白、心动、脸红、心跳、眼泪、哭等全 0。"
+      },
+      {
+        "id": "CH4-X-04",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-text-check.txt"
+        ],
+        "note": "手套只有「褪下／递／接／塞／收进口袋」；雪仗只有雪球与跑动；无体温、无手、无触碰、无砸脸、无塞雪。"
+      },
+      {
+        "id": "CH4-X-05",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-text-check.txt"
+        ],
+        "note": "无人议论赌约；无人提作业外包；「不记名」不解释原因；投稿只有方洛与父母知道；糖果瓶不给同学看。"
+      },
+      {
+        "id": "CH4-X-06",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch4-text-check.txt"
+        ],
+        "note": "判词只描述结果、不排名人格、不重复激励；片尾只有一句寒假，不预告第二部。"
+      }
+    ],
+    "blocked": [],
+    "defects": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3": 1
+    },
+    "assets": {
+      "notes": "本章不新增底图：家／少年宫／教室／操场／走廊五屏由既有母图派生冬季变体（冷调 LUT＋窗雾冰花＋雪覆盖＋操场与走廊轻雪粒子），底图与胸像仍为既有资产。新增 19 件道具先用程序化占位（envelope、pencilbox、candybottle、sweetpotato、newsp、mitten、board48、stamp、award、homework、answerpage、gum、snowball、piggy、frostwindow、pianostand、radiator、wisteria、wall），接入点见 PIX.PROP。",
+      "pendingArt": [
+        "scene-home-winter-layer-{far,mid,floor,fore}.png",
+        "scene-palace-winter-layer-{far,mid,floor,fore}.png",
+        "scene-classroom-autumn-winter-layer-{far,mid,floor,fore}.png",
+        "scene-playground-winter-layer-{far,mid,floor,fore}.png",
+        "scene-corridor-winter-layer-{far,mid,floor,fore}.png",
+        "冬装行走 8 套（方洛／楚涵雅／苏小晴／温书瑶／张伟等）",
+        "19 件道具图集 prop-ch4-sheet.png（48×48）"
+      ]
+    },
+    "decisions": [
+      {
+        "id": "T-CH4-01",
+        "status": "已定稿",
+        "adopted": "练琴累计 ≥8 或十一月德艺双馨 → 结课考第一；否则第三且不扣数值。第 28 日清晨练琴为演出、不计次数、不设考前补练。",
+        "dependsOn": [
+          "CH4-D28-01",
+          "CH4-D28-02",
+          "CH4-B-03"
+        ]
+      },
+      {
+        "id": "T-CH4-02",
+        "status": "已定稿",
+        "adopted": "彩色铅笔定在 L6 家门口；12 月 25 日为周六，第 28 日 L1 教室不出现。",
+        "dependsOn": [
+          "CH4-D28-05"
+        ]
+      },
+      {
+        "id": "T-CH4-03",
+        "status": "已定稿",
+        "adopted": "糖果瓶「2 硬币补满」只作面板说明，按钮灰置标「第一部内不可用」；本章不扣硬币、不产生属性变化。",
+        "dependsOn": [
+          "CH4-D28-06",
+          "CH4-B-04"
+        ]
+      },
+      {
+        "id": "T-CH4-04",
+        "status": "已定稿",
+        "adopted": "硬塞手套归苏小晴；只写「塞过来、推着走」，不写手与体温；楚涵雅在窗内／座位收书。",
+        "dependsOn": [
+          "CH4-D30-02",
+          "CH4-X-04"
+        ]
+      },
+      {
+        "id": "T-CH4-05",
+        "status": "已定稿",
+        "adopted": "判词先按任务数分档，第四档先看赌约（输 → 听话的同桌），再按时刻张数取 4／2–3／≤1；「未成立」按未输处理；全不命中兜底平凡的完美人生。",
+        "dependsOn": [
+          "CH4-J-01",
+          "CH4-J-07",
+          "CH4-J-08",
+          "CH4-J-09"
+        ]
+      },
+      {
+        "id": "T-CH4-06",
+        "status": "已定稿",
+        "adopted": "课间讨红薯、放学才吃；抄不完留堂则同吃三项不出现、晴 0，但不惩罚苏小晴。",
+        "dependsOn": [
+          "CH4-D29-03",
+          "CH4-D29-06"
+        ]
+      },
+      {
+        "id": "T-CH4-07",
+        "status": "已定稿",
+        "adopted": "期末只显示名次，不显示分数，不新增分数表。",
+        "dependsOn": [
+          "CH4-D30-04",
+          "CH4-D30-05"
+        ]
+      },
+      {
+        "id": "T-CH4-08",
+        "status": "已定稿",
+        "adopted": "一月月结在第 30 日、结算卡在第 31 日；月结面板无月目标行、不发奖励。",
+        "dependsOn": [
+          "CH4-D30-07",
+          "CH4-B-02"
+        ]
+      },
+      {
+        "id": "T-CH4-09",
+        "status": "已定稿",
+        "adopted": "不改第三章文字、不搬长椅；D31-A04 用一句心声回「长廊」，L5 长椅顺延第二部。",
+        "dependsOn": [
+          "CH4-X-06"
         ]
       }
     ]

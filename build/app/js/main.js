@@ -17,19 +17,19 @@ var Game = (function () {
     readRun: function () {
       try {
         var raw = localStorage.getItem(RUN_KEY);
-        if (!raw) return { v: 3, latest: 0, days: {} };
+        if (!raw) return { v: 4, latest: 0, days: {} };
         var data = JSON.parse(raw);
-        /* v3（第三章）只是把版本号抬到 3，days 结构不变；v2 存档照常读取 */
-        if (!data || (data.v !== 2 && data.v !== 3) || !data.days) return { v: 3, latest: 0, days: {} };
-        data.v = 3;
+        /* v4（第四章）只抬版本号，days 结构不变；v2／v3 存档照常读取 */
+        if (!data || (data.v !== 2 && data.v !== 3 && data.v !== 4) || !data.days) return { v: 4, latest: 0, days: {} };
+        data.v = 4;
         return data;
       } catch (e) {
-        return { v: 3, latest: 0, days: {} };
+        return { v: 4, latest: 0, days: {} };
       }
     },
     writeRun: function (run) {
       try {
-        run.v = 3;
+        run.v = 4;
         localStorage.setItem(RUN_KEY, JSON.stringify(run));
       } catch (e) {
         /* 本地存储不可用时静默降级，游戏照常可玩 */
@@ -89,12 +89,14 @@ var Game = (function () {
 
   function saveMeta() {
     var meta = Save.readMeta();
-    /* P0-2 A／第三章 2.2：meta 抬到 schemaVersion 3，moments／verdicts／settings 结构不变 */
-    meta.schemaVersion = 3;
+    /* P0-2 A／第四章 2.2：meta 抬到 schemaVersion 4，moments／verdicts／settings 结构不变 */
+    meta.schemaVersion = 4;
     meta.moments = meta.moments || {};
     Object.keys(State.s.moments).forEach(function (k) {
       meta.moments[k] = State.s.moments[k];
     });
+    meta.verdicts = meta.verdicts || {};
+    if (State.s.verdictSeen) meta.verdicts[State.s.verdictSeen] = true;
     Save.writeMeta(meta);
   }
 
@@ -102,8 +104,12 @@ var Game = (function () {
     var latest = Save.latest();
     var done = Save.readEnd();
     btnContinue.disabled = latest < 1;
-    var endChapter = done ? ((done.chapter >= 3 || (done.day || 0) >= 19) ? 3 : ((done.chapter >= 2 || (done.day || 0) >= 11) ? 2 : 1)) : 0;
-    var endName = endChapter === 3 ? '第三章' : (endChapter === 2 ? '第二章' : '第一章');
+    var endChapter = done
+      ? ((done.chapter >= 4 || (done.day || 0) >= 28) ? 4
+        : ((done.chapter >= 3 || (done.day || 0) >= 19) ? 3
+          : ((done.chapter >= 2 || (done.day || 0) >= 11) ? 2 : 1)))
+      : 0;
+    var endName = endChapter === 4 ? '第一部' : (endChapter === 3 ? '第三章' : (endChapter === 2 ? '第二章' : '第一章'));
     btnContinue.textContent = done
       ? '继续（' + endName + '结束）'
       : (latest >= 1 ? '继续（第' + latest + '日 · 日初存档）' : '继续（无存档）');
@@ -122,14 +128,16 @@ var Game = (function () {
   }
 
   /* 逐日推进：每日先写日初快照，再播当日流程。
-     第 1–10 日走第一章，第 11–18 日走第二章，第 19–27 日走第三章；三章共用同一份每日快照。 */
+     第 1–10 日走第一章，第 11–18 日走第二章，第 19–27 日走第三章，第 28–31 日走第四章；
+     四章共用同一份每日快照。 */
   async function playRange(fromDay, toDay, restored) {
     for (var d = fromDay; d <= toDay; d++) {
-      State.s.chapter = d <= 10 ? 1 : (d <= 18 ? 2 : 3);
+      State.s.chapter = d <= 10 ? 1 : (d <= 18 ? 2 : (d <= 27 ? 3 : 4));
       if (!(d === fromDay && restored)) {
         if (d <= 10) await Chapter1.preface(d);
         else if (d <= 18) await Chapter2.preface(d);
-        else await Chapter3.preface(d);
+        else if (d <= 27) await Chapter3.preface(d);
+        else await Chapter4.preface(d);
       } else {
         var def = dayDef(d);
         State.s.day = d;
@@ -145,7 +153,8 @@ var Game = (function () {
       if (d === 1) await Day.play();
       else if (d <= 10) await Chapter1.play(d);
       else if (d <= 18) await Chapter2.play(d);
-      else await Chapter3.play(d);
+      else if (d <= 27) await Chapter3.play(d);
+      else await Chapter4.play(d);
     }
   }
 
@@ -185,10 +194,26 @@ var Game = (function () {
       restored = false;
     }
 
-    await playRange(start, 27, restored);
-    var action3 = await Chapter3.chapterEnd();
-    if (action3 === 'replay') {
-      await startAt(27);
+    if (start <= 27) {
+      await playRange(start, 27, restored);
+      var action3 = await Chapter3.chapterEnd();
+      if (action3 === 'replay') {
+        await startAt(27);
+        return;
+      }
+      if (action3 !== 'next') {
+        showTitle();
+        return;
+      }
+      Save.truncate(27);
+      start = 28;
+      restored = false;
+    }
+
+    await playRange(start, 31, restored);
+    var action4 = await Chapter4.chapterEnd();
+    if (action4 === 'replay') {
+      await startAt(28);
       return;
     }
     showTitle();
@@ -225,20 +250,25 @@ var Game = (function () {
     var endSnap = Save.readEnd();
     if (endSnap) {
       State.restore(endSnap);
-      var ch = (endSnap.chapter >= 3 || (endSnap.day || 0) >= 19) ? 3
-        : ((endSnap.chapter >= 2 || (endSnap.day || 0) >= 11) ? 2 : 1);
+      var ch = (endSnap.chapter >= 4 || (endSnap.day || 0) >= 28) ? 4
+        : ((endSnap.chapter >= 3 || (endSnap.day || 0) >= 19) ? 3
+          : ((endSnap.chapter >= 2 || (endSnap.day || 0) >= 11) ? 2 : 1));
       State.s.chapter = ch;
       try {
-        var action = ch === 3 ? await Chapter3.chapterEnd()
-          : (ch === 2 ? await Chapter2.chapterEnd() : await Chapter1.chapterEnd());
-        if (action === 'replay') await startAt(ch === 3 ? 27 : (ch === 2 ? 18 : 10));
+        var action = ch === 4 ? await Chapter4.chapterEnd()
+          : (ch === 3 ? await Chapter3.chapterEnd()
+            : (ch === 2 ? await Chapter2.chapterEnd() : await Chapter1.chapterEnd()));
+        if (action === 'replay') await startAt(ch === 4 ? 28 : (ch === 3 ? 27 : (ch === 2 ? 18 : 10)));
         else if (action === 'next') {
           if (ch === 1) {
             Save.truncate(10);
             await playChapter(11, false);
-          } else {
+          } else if (ch === 2) {
             Save.truncate(18);
             await playChapter(19, false);
+          } else if (ch === 3) {
+            Save.truncate(27);
+            await playChapter(28, false);
           }
         } else showTitle();
       } catch (err) {
