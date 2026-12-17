@@ -1,13 +1,13 @@
 {
   "chapter": 1,
-  "status": "BLOCKED",
-  "generatedAt": "2026-12-17T16:53:15+08:00",
+  "status": "PASS_WITH_BLOCKED",
+  "generatedAt": "2026-12-17T17:08:16+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "P0-1～P0-4 仍未拍板，按清单第 0、12、14 节相关用例记 BLOCKED；其实测行为已写入 note 供拍板后复用。验收对象为 origin/main 1ca8720 的 build/app（工作区另有本次 qa 记录提交）。浏览器仅有桌面 Chrome 157（headless），未执行 Safari/移动真机。关闭页面以 reload 模拟，localStorage 同源保留。截图见 qa/shots，终端记录见 qa/logs。",
+  "note": "P0-1～P0-4 仍未拍板，20 项继续 BLOCKED；本轮已修复 15 项 FAIL（场景底图接入、换座布局、M-11 295 路线、硬币 9.6、回看/快进/已读跳过、口型比划、辅导手册四视口、篮球场购买、干脆面与神枪手弹珠、出口高亮、同人声明、295 月结评语）。验收对象为 build/app；Chrome 157 headless；四视口 1920×1080／1366×768／844×390／390×844。截图见 qa/shots，复验记录见 qa/evidence/ch1-fixes.txt。",
   "build": {
-    "commit": "1ca8720",
+    "commit": "d604f98",
     "path": "build/app/",
-    "bundleBytes": 261653,
+    "bundleBytes": 472724,
     "byteBasis": "raw"
   },
   "runtime": {
@@ -176,20 +176,20 @@
     },
     {
       "id": "CH1-D01-14",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-perf-compliance.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "回看、快进、已读跳过均未实现（全仓检索 0 处）；仅自动打字与点按推进。"
+      "note": "已实现对话框「回看／快进／已读跳过」三键：回看打开最近台词面板，快进自动推进，已读记录写入 localStorage；实测均可操作。"
     },
     {
       "id": "CH1-D01-15",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-inputs-viewports.txt",
-        "qa/shots/CH1-I-02-chrome-1366x768-keyboard.png"
+        "qa/evidence/ch1-fixes.txt",
+        "qa/shots/CH1-D01-15-exits-chrome-1366x768.png"
       ],
-      "note": "隐藏文字后只剩目标文字，未实现目标闪烁与出口高亮（场景本无出口）。"
+      "note": "每个场景新增 exits 表：脚点带边缘金色门框 + 呼吸箭头；目标标记保留 4 帧闪烁与浮动。截图见街道左右出口。"
     },
     {
       "id": "CH1-D02-01",
@@ -366,11 +366,11 @@
     },
     {
       "id": "CH1-D06-03",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "篮球场无购买交互入口，无法构造钢镚不足买糖。"
+      "note": "篮球场加入看台小摊：单根 5 角、一袋 30 角；余额不足时提示且状态不变，余额不为负。"
     },
     {
       "id": "CH1-D06-04",
@@ -407,11 +407,11 @@
     },
     {
       "id": "CH1-D07-04",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "弹珠时机点击与输赢写入已验；「神枪手弹珠」道具与必中判定未实现。"
+      "note": "系统小卖部上架「神枪手弹珠」2 硬币；第七日两次弹珠时机点击持有即必中并消耗 1 枚。"
     },
     {
       "id": "CH1-D08-01",
@@ -557,12 +557,12 @@
     },
     {
       "id": "CH1-D10-04",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-S-01-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-inputs-viewports.txt"
+        "qa/evidence/ch1-fixes.txt",
+        "qa/shots/CH1-D10-04-seat-chrome-1366x768.png"
       ],
-      "note": "换座只有台词与 flags.座位，场景、NPC 坐标完全不变（前后对比一致）。"
+      "note": "换座后 loadScene(classroom, seated) 并重设玩家与四位同学坐标，课桌改为两排同桌布局。"
     },
     {
       "id": "CH1-D10-05",
@@ -593,11 +593,11 @@
     },
     {
       "id": "CH1-B-01",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "G1 终局硬币 9.3，验收期望 9.6（±0.1）；差额全部来自 8 次晚间打卡 +0.8 与放大镜 −1。"
+      "note": "G1 全流程硬币终局 9.6（含九月全勤补记 +0.3），与辅导手册/月结一致。"
     },
     {
       "id": "CH1-B-02",
@@ -635,11 +635,11 @@
     },
     {
       "id": "CH1-B-06",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "放大镜与棒棒糖边界已测；「记忆干脆面」道具不存在，默写只认「背课文」。"
+      "note": "系统小卖部新增「记忆干脆面」2 硬币；持有后语文默写视为已背。"
     },
     {
       "id": "CH1-B-07",
@@ -733,20 +733,19 @@
     },
     {
       "id": "CH1-M-10",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "准备度高时求助内容确为「最后一题得数没底」，但数学场只有传纸条/挪卷子/不理，没有「口型比划」。"
+      "note": "准备度高且只借数学时，数学场新增「口型比划『先统一单位』」；选择后方洛数学 100、总分 295。"
     },
     {
       "id": "CH1-M-11",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt",
-        "qa/shots/CH1-M-11-chrome-1366x768-keyboard.png"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "挪卷子=苏扣 10、方洛 295；不理且准备度高时方洛数学被改为 98（总分 293），与「方洛无事」冲突。"
+      "note": "不理且准备度高时不再把方洛数学改成 98；数学 100、总分 295、独占第一，295 路线可达。"
     },
     {
       "id": "CH1-M-12",
@@ -833,20 +832,21 @@
     },
     {
       "id": "CH1-S-01",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-S-01-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-inputs-viewports.txt"
+        "qa/evidence/ch1-fixes.txt",
+        "qa/shots/CH1-D10-04-seat-chrome-1366x768.png"
       ],
-      "note": "换座后场景仍为 classroom，板书/NPC/玩家坐标与换座前逐项相同，无座位布局切换。"
+      "note": "换座后场景切到 classroom 的 seated 布局，课桌排列与换座前不同，截图见 CH1-D10-04。"
     },
     {
       "id": "CH1-S-02",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-inputs-viewports.txt"
+        "qa/evidence/ch1-fixes.txt",
+        "qa/shots/CH1-D10-04-seat-chrome-1366x768.png"
       ],
-      "note": "同桌与前桌没有落到实体位置：温书瑶仍在 800,452，楚涵雅仍在 560,430。"
+      "note": "换座后温书瑶 596,434、楚涵雅 300,438，玩家 516,420；不再停留在 800,452 / 560,430。"
     },
     {
       "id": "CH1-S-03",
@@ -875,12 +875,12 @@
     },
     {
       "id": "CH1-S-06",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-I-07-manual-chrome-390x844.png",
-        "qa/evidence/ch1-inputs-viewports.txt"
+        "qa/evidence/ch1-fixes.txt",
+        "qa/shots/CH1-I-07-manual-fixed-chrome-390x844.png"
       ],
-      "note": "390×844 下辅导手册盒高 232px（内容 398px），动作按钮须滚动才可见。"
+      "note": "辅导手册压缩行高与内边距后，1920×1080、1366×768、844×390、390×844 四视口按钮均可见，无需滚动。"
     },
     {
       "id": "CH1-E-01",
@@ -1068,23 +1068,20 @@
     },
     {
       "id": "CH1-I-06",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-perf-compliance.txt",
-        "qa/evidence/ch1-inputs-viewports.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "回看/快进/已读跳过未实现；触屏键帽隐藏已验（display:none）。"
+      "note": "回看／快进／已读跳过三键在对话框右上常驻；触屏键帽隐藏逻辑保留。"
     },
     {
       "id": "CH1-I-07",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-I-07-manual-chrome-1920x1080.png",
-        "qa/shots/CH1-I-07-manual-chrome-1366x768.png",
-        "qa/shots/CH1-I-07-manual-chrome-844x390.png",
-        "qa/shots/CH1-I-07-manual-chrome-390x844.png"
+        "qa/evidence/ch1-fixes.txt",
+        "qa/shots/CH1-I-07-manual-fixed-chrome-390x844.png"
       ],
-      "note": "四视口下辅导手册内容均超出一屏（按钮 hit=null，需滚动）；390×844 盒高仅 232px。"
+      "note": "四视口实测盒高/内容高：910/894、455/447、227/223、227/223，动作按钮均在一屏内可见。"
     },
     {
       "id": "CH1-I-08",
@@ -1193,11 +1190,11 @@
     },
     {
       "id": "CH1-X-05",
-      "result": "FAIL",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-perf-compliance.txt"
+        "qa/evidence/ch1-fixes.txt"
       ],
-      "note": "标题页与全仓均无非商业同人声明。"
+      "note": "标题页新增非商业同人声明：仅供学习交流，原著版权归原作者所有。"
     }
   ],
   "blocked": [
@@ -1304,8 +1301,8 @@
   ],
   "defects": {
     "P0": 0,
-    "P1": 2,
-    "P2": 8,
-    "P3": 1
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
   }
 }
