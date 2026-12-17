@@ -869,6 +869,7 @@ var Stage = (function () {
       if (e) interact(e);
       return !!e;
     },
-    qaAwaitId: function () { return world.awaitId; }
+    qaAwaitId: function () { return world.awaitId; },
+    qaScene: function () { return world.sceneId; }
   };
 })();

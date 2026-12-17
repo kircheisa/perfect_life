@@ -181,14 +181,14 @@ var SceneAssets = (function () {
 
   /* 冬季派生（AD-29／AD-30 的灰盒代偿）：冷调 LUT + 窗雾/冰花 + 雪覆盖。
      只改变观感，不动地面带与交互点；正式冬季四层图到位后本函数不再参与。 */
-  function winterize(cv, layer) {
+  function winterize(cv, layer, prefix) {
     var g = cv.getContext('2d');
     g.save();
     g.globalCompositeOperation = 'multiply';
-    g.fillStyle = 'rgba(150,172,204,.20)';
+    g.fillStyle = 'rgba(150,172,204,.14)';
     g.fillRect(0, 0, 480, 270);
     g.globalCompositeOperation = 'overlay';
-    g.fillStyle = 'rgba(206,226,248,.16)';
+    g.fillStyle = 'rgba(206,226,248,.08)';
     g.fillRect(0, 0, 480, 270);
     g.restore();
 
@@ -202,38 +202,54 @@ var SceneAssets = (function () {
     if (layer === 'far') {
       /* 远景落雪：稀疏 1px 白点，只在已有像素上 */
       g.globalCompositeOperation = 'source-atop';
-      g.fillStyle = 'rgba(247,251,255,.55)';
-      for (var i = 0; i < 260; i++) {
+      g.fillStyle = 'rgba(247,251,255,.45)';
+      for (var i = 0; i < 180; i++) {
         g.fillRect((rnd() * 480) | 0, (rnd() * 150) | 0, 1, 1);
       }
     } else if (layer === 'mid') {
-      /* 中景：墙脚积雪 1px 线 + 窗上冰花（右上窗区） */
+      /* 中景：墙脚积雪 1px 断续线 + 窗上冰花（右上窗区） */
       g.globalCompositeOperation = 'source-atop';
       g.fillStyle = 'rgba(244,249,255,.85)';
-      var y0 = 176;
-      for (var x = 0; x < 480; x += 2) {
-        if (rnd() > 0.18) g.fillRect(x, y0 + (rnd() > 0.7 ? 1 : 0), 2, 1);
+      var y0 = 180;
+      for (var x = 0; x < 480; x += 3) {
+        if (rnd() > 0.42) g.fillRect(x, y0 + (rnd() > 0.78 ? 1 : 0), 2, 1);
       }
-      g.fillStyle = 'rgba(236,244,252,.5)';
-      for (var k = 0; k < 120; k++) {
+      g.fillStyle = 'rgba(236,244,252,.42)';
+      for (var k = 0; k < 60; k++) {
         var fx = 300 + Math.floor(rnd() * 170);
         var fy = 20 + Math.floor(rnd() * 90);
         g.fillRect(fx, fy, 1, 1);
       }
     } else if (layer === 'floor') {
-      /* 地面：靠墙一侧积雪带 + 零星雪斑，不重画地面带颜色 */
+      /* 室外两屏整片积雪；室内只留靠墙一条薄雪与零星雪斑 */
+      var outdoor = prefix === 'playground' || prefix === 'corridor';
       g.globalCompositeOperation = 'source-atop';
-      g.fillStyle = 'rgba(246,250,255,.70)';
-      for (var yy = 182; yy < 202; yy++) {
-        for (var xx = (yy % 2); xx < 480; xx += 2) {
-          if (rnd() > 0.30) g.fillRect(xx, yy, 1, 1);
+      if (outdoor) {
+        g.fillStyle = 'rgba(246,250,255,.58)';
+        for (var oy = 181; oy < 236; oy++) {
+          for (var ox = (oy % 2); ox < 480; ox += 2) {
+            if (rnd() > 0.34) g.fillRect(ox, oy, 1, 1);
+          }
         }
-      }
-      g.fillStyle = 'rgba(246,250,255,.55)';
-      for (var n = 0; n < 90; n++) {
-        var px = (rnd() * 480) | 0;
-        var py = 206 + ((rnd() * 58) | 0);
-        g.fillRect(px, py, 1 + (rnd() > 0.8 ? 1 : 0), 1);
+        g.fillStyle = 'rgba(250,253,255,.72)';
+        for (var m = 0; m < 26; m++) {
+          var mx = (rnd() * 470) | 0;
+          var my = 186 + ((rnd() * 44) | 0);
+          g.fillRect(mx, my, 2 + (rnd() > 0.5 ? 2 : 0), 1);
+        }
+      } else {
+        g.fillStyle = 'rgba(246,250,255,.62)';
+        for (var yy = 181; yy < 189; yy++) {
+          for (var xx = (yy % 3); xx < 480; xx += 3) {
+            if (rnd() > 0.46) g.fillRect(xx, yy, 1, 1);
+          }
+        }
+        g.fillStyle = 'rgba(246,250,255,.45)';
+        for (var n = 0; n < 34; n++) {
+          var px = (rnd() * 480) | 0;
+          var py = 206 + ((rnd() * 34) | 0);
+          g.fillRect(px, py, 1, 1);
+        }
       }
     }
     g.restore();
@@ -312,12 +328,13 @@ var SceneAssets = (function () {
     var fore = layerCanvas(prefix, 'fore', src);
     if (!far || !mid || !floor || !fore) return null;
     if (winter && !useAsset) {
-      far = winterize(far, 'far');
-      mid = winterize(mid, 'mid');
-      floor = winterize(floor, 'floor');
-      fore = winterize(fore, 'fore');
+      far = winterize(far, 'far', prefix);
+      mid = winterize(mid, 'mid', prefix);
+      floor = winterize(floor, 'floor', prefix);
+      fore = winterize(fore, 'fore', prefix);
     }
-    far = fogFar(tone(far, variant));
+    /* 冬季远景不再叠雾：冷调与雪带已足够，再叠雾会糊成一片 */
+    far = winter ? tone(far, variant) : fogFar(tone(far, variant));
     mid = tone(mid, variant);
     floor = tone(floor, variant);
     if (prefix === 'classroom-autumn') floor = softenAutumnLight(floor);

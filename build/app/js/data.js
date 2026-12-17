@@ -419,8 +419,7 @@ var SCENES = {
       { id: 'table', label: '饭桌', x: 260, y: 472, look: '饭桌上放着一只烤红薯，用报纸包着。' },
       { id: 'calendar', label: '挂历', x: 400, y: 452, look: '挂历翻到十二月，二十五日被红笔圈上，期末那格还空着。' },
       { id: 'tv', label: '电视', x: 552, y: 476, look: '电视上在放天气预报，说明天还有雪。' },
-      { id: 'desk', label: '书桌', x: 660, y: 480, look: '书桌上摊着琴谱，边角卷了。' },
-      { id: 'frostwindow', label: '窗', x: 500, y: 410, look: '窗玻璃上结了冰花，像谁用针在霜上刻过。' }
+      { id: 'desk', label: '书桌', x: 660, y: 480, look: '书桌上摊着琴谱，边角卷了。' }
     ]
   },
   palace4: {

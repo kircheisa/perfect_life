@@ -5,11 +5,12 @@
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
   "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。 本轮补齐第四章灰盒：第 28–31 日 22 主干节点／17 节拍／16 抉择／2 小游戏／糖果瓶三选一／期末赌约／一月月结／第一部结算卡与六条判词；第四章 58 PASS／8 SKIP／0 FAIL；第一至四章连跑 3083 步无异常，硬币 60.5，判词夏明翰最强小学生；冬季变体与 19 件道具为程序化占位。",
   "build": {
-    "commit": "a8f6215",
+    "commit": "f6737f4",
     "path": "build/app/",
-    "bundleBytes": 868723,
+    "bundleBytes": 869393,
     "byteBasis": "raw",
-    "head": "a8f6215"
+    "head": "f6737f4",
+    "dirty": true
   },
   "runtime": {
     "browsers": [
@@ -2917,13 +2918,13 @@
     "status": "PASS",
     "generatedAt": "2026-12-17T23:40:00+08:00",
     "acceptance": "design/CHAPTER4_DESIGN.md 第 6 节",
-    "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。验收对象 build/app；Chrome 157.0.8103.38 headless 1366×768 键盘；第一至四章连跑 3083 步到结算卡，硬币 60.5、判词夏明翰最强小学生。冬季变体与新增道具为程序化占位（正式冬图落到 assets/scenes/scene-<prefix>-winter-layer-*.png 即自动顶替）。",
+    "note": "第四章灰盒（第 28–31 日）：22 个主干节点、17 条增补节拍、16 个抉择、2 个限时小游戏、糖果瓶三选一、期末赌约三态、一月月结（无月目标行）、第一部结算卡与六条判词。验收对象 build/app；Chrome 157.0.8103.38 headless 1366×768 键盘；第一至四章连跑 3083 步到结算卡，硬币 60.5、判词夏明翰最强小学生。冬季变体与新增道具为程序化占位（正式冬图落到 assets/scenes/scene-<prefix>-winter-layer-*.png 即自动顶替）。 视觉：冬季变体在母图上派生（冷调＋墙脚积雪＋室外整片雪＋两屏轻雪粒子），截图取自同一构建的第 28／30／31 日。",
     "build": {
-      "commit": "a8f6215",
+      "commit": "f6737f4",
       "path": "build/app/",
-      "bundleBytes": 868723,
+      "bundleBytes": 869393,
       "byteBasis": "raw",
-      "head": "a8f6215",
+      "head": "f6737f4",
       "dirty": true
     },
     "runtime": {
@@ -2972,7 +2973,7 @@
         "evidence": [
           "qa/evidence/ch4-save.txt"
         ],
-        "note": "首包 868,723 B（≈0.83 MB）≤15 MB；本地静态服务冷启动 DOMContentLoaded 70 ms、load 146 ms（本机回环，未计网络）。"
+        "note": "首包 869,393 B（≈0.83 MB）≤15 MB；本地静态服务冷启动 DOMContentLoaded 70 ms、load 146 ms（本机回环，未计网络）。"
       },
       {
         "id": "CH4-D28-01",
@@ -3421,7 +3422,7 @@
         "evidence": [
           "qa/evidence/ch4-save.txt"
         ],
-        "note": "首包 868,723 B（含图）≤15 MB；本章增量 chapter4.js 42,395 B，冬季变体为运行时派生、无新增图片，远小于 3.8 MB。"
+        "note": "首包 869,393 B（含图）≤15 MB；本章增量 chapter4.js 42,395 B，冬季变体为运行时派生、无新增图片，远小于 3.8 MB。"
       },
       {
         "id": "CH4-P-02",
