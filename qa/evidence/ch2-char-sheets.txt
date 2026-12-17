@@ -31,4 +31,15 @@
 
 已知不足：
 - 行走腿摆幅只有 1–2px，静态单帧偏「站桩」，动起来才成立（源图 19.4 已注明）。
-- 5 个次要角色仍是程序化帧；正式出图后可沿用同一 `CHAR` 映射替换，不需要改播放器。
+- 5 个次要角色已改用 19.5 源图；胸像（爸爸／妈妈／王建国／老大爷）仍走程序化 `drawBust`，暂无专属胸像。
+
+
+## 16 张源图接入与左向修正（2026-12-17）
+- 接入：references/samples 的 16 张 320×192（11 张修正版 + 新增 baba／mama／wangjianguo／laodaye／tongxue）复制到 build/app/assets/chars；SceneAssets.CHAR 新增映射 baba／mama／wang／laodaye／classmate（通用同学），其余 11 个 key 原位替换。
+- 资源自检：16 个 key 的 Image.naturalWidth×naturalHeight 均为 320×192，preload 无 404。
+- 左向列：逐像素对比 351b824 的 11 张旧图，10 张仅左向行变化 210 px，其余三向逐字节一致；楚涵雅另有整表重绘（每向 692 px），以修正版源图为准。
+- 场景落图：qa/shots/CH2-19.5-bama-mama-chrome-1366x768-keyboard.png、qa/shots/CH2-D14-02-chenziang-501-chrome-1366x768-keyboard.png、qa/shots/CH2-D17-04-newspaper-chrome-1366x768-keyboard.png。
+
+## 本轮回归（16 张源图与 T-CH2 实现后）
+- 第二章全流程：第 11–18 日、28 面板、31 抉择、21 走位交互、0 console error；终态硬币 36.4、公里 34、楚 2／苏 3／温 3／周 0、期中 295 第一、moments 3。
+- 第一章全流程：10 日到结束卡、28 面板、53 抉择、0 console error；终态硬币 4.6、钢镚 60 角、rel 楚 2／苏 2／张 2／温 2、latest=10、end=true（与上一轮一致）。

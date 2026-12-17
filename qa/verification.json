@@ -1,15 +1,15 @@
 {
   "chapter": 1,
   "status": "PASS",
-  "generatedAt": "2026-12-17T19:05:00+08:00",
+  "generatedAt": "2026-12-17T19:15:00+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "本轮在 fead712 应用 QA 分支补丁（498ff91）后修复 5 项 P2：D01-04 第五日赌局口气与第二日速算态度随破书三值变化、D03-02 课程表/蝉壳回收、D04-03 第十日向文杰电玩室喊话/不提、D07-03 绝交=持续在第九日回收、D08-04 下周六=答应在第十日换座时提起。5 项由 FAIL 转 PASS；C-09 仍 SKIP（S-08 未实现，清单允许）。第一章复验 140 PASS / 1 SKIP / 0 FAIL。分支均按日初快照启动、只发送真实键盘/指针事件，复验记录见 qa/evidence/ch1-*branches.txt（构建 1b5a7ed）。验收时仓库 HEAD 为 1b5a7ed；Chrome 157 headless 1366×768，键盘输入。",
+  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。",
   "build": {
-    "commit": "1b5a7ed",
+    "commit": "6bcfba7",
     "path": "build/app/",
-    "bundleBytes": 638054,
+    "bundleBytes": 657735,
     "byteBasis": "raw",
-    "head": "1b5a7ed"
+    "head": "6bcfba7"
   },
   "runtime": {
     "browsers": [
@@ -1255,14 +1255,14 @@
   },
   "chapter2": {
     "chapter": 2,
-    "status": "PASS_WITH_BLOCKED",
-    "generatedAt": "2026-12-17T17:45:38+08:00",
+    "status": "PASS",
+    "generatedAt": "2026-12-17T19:15:00+08:00",
     "acceptance": "design/CHAPTER2_DESIGN.md",
-    "note": "基于 main fead712 的第二章灰盒验收：主线第 11–18 日、6 个关键抉择、市赛三分支、月目标与第 18 日月结全部可玩；资产补丁 0004／0005／0006 已按序应用（efc886c／5a98e49／5f77b4a），501 与深秋教室底图、20 张胸像、15 件道具、11 套四向 6 走 + 4 待机角色源图已接入 build/app；脚点、四向走位、y 排序与待机切换逻辑未改。9 项依赖 T-CH2-xx 的 BLOCKED 保持原状；19 项未逐一构造的分支/输入/分辨率标 SKIP。验收对象 build/app；Chrome 157 headless 1366×768 键盘；全流程 0 console error、0 FAIL、0 DEFECT。",
+    "note": "第二章定稿验收：四份补丁已按序应用（0005 上游措辞 d9c5fcd／0007 次要角色源图 1e0b2fc／T-CH2-01～09 文档 fe19c41／第三章设计 2b579e2），T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零。16 张 320×192 角色源图接入 build/app（11 张修正左向 + 5 张次要角色），SceneAssets.CHAR 新增 baba／mama／wang／laodaye／classmate。第 11–18 日全流程 28 面板、31 抉择、21 走位交互、0 console error，终态硬币 36.4、公里 34、期中 295、moments 3。未做项保留：19 项分支/输入/分辨率 SKIP，T-CH2-04 曹子建无专属资产，次要角色胸像仍程序化。",
     "build": {
-      "commit": "8bae949",
+      "commit": "6bcfba7",
       "path": "build/app/",
-      "bundleBytes": 634939,
+      "bundleBytes": 657735,
       "byteBasis": "raw"
     },
     "runtime": {
@@ -1450,9 +1450,10 @@
         "id": "CH2-D13-05",
         "result": "PASS",
         "evidence": [
-          "qa/evidence/ch2-main-flow.txt"
+          "qa/evidence/ch2-main-flow.txt",
+          "qa/shots/CH2-D13-05-caozijian-chrome-1366x768-keyboard.png"
         ],
-        "note": "初选四人固定为方洛、温书瑶、周薇、曹子建；曹无台词，乐天阳不在名单；不解释周薇原因。"
+        "note": "初选名单含第四人曹子建，四人站起；曹子建复用通用同学行走图，零台词、无专属资产（T-CH2-04 已定）。"
       },
       {
         "id": "CH2-D13-06",
@@ -1497,12 +1498,12 @@
       },
       {
         "id": "CH2-D14-05",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
-          "qa/shots/CH2-D15-05-chrome-1366x768-keyboard.png"
+          "qa/shots/CH2-D15-05-chrome-1366x768-keyboard.png",
+          "qa/shots/CH2-D14-02-chenziang-501-chrome-1366x768-keyboard.png"
         ],
-        "note": "501 现为程序化三人桌变体（门牌、讲台、公告栏、桌型齐全），正式底图未出；按 6.1 标 BLOCKED。",
-        "dependsOn": "T-CH2-09"
+        "note": "501 为独立四层底图 scene-room501-layer-{far,mid,floor,fore}（prefix=room501），三人桌 4 张＋双人桌 2 张、门牌／讲台／公告栏换件齐全，不是 LUT；第 14 日集训场景实测正常渲染（qa/shots/CH2-D14-02-chenziang-501-chrome-1366x768-keyboard.png）。T-CH2-09 已定并复验。"
       },
       {
         "id": "CH2-D15-01",
@@ -1523,12 +1524,11 @@
       },
       {
         "id": "CH2-D15-03",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch2-branches.txt"
         ],
-        "note": "①衡量／②催让／③别让三条均可选并落地（温 3／3／2），但 ③ 与 15-05 的口径依赖 T-CH2-08（04 节让位事件不可变 vs 03 节结果可变），未拍板前不标 PASS。",
-        "dependsOn": "T-CH2-08"
+        "note": "T-CH2-08 已定：immutable 只约束原著路线；分支③「别让」是合法偏离，搭档换温书瑶、周薇仍在班。实测三分支：①衡量（温 3）／②催让（温降 1）／③别让（温 2、搭档温书瑶）；③ 不再标 BLOCKED。"
       },
       {
         "id": "CH2-D15-04",
@@ -1540,12 +1540,11 @@
       },
       {
         "id": "CH2-D15-05",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch2-branches.txt"
         ],
-        "note": "「先思考再让／催让／别让」三结果均实现并实测；同上依赖 T-CH2-08，按 6.1 标 BLOCKED。",
-        "dependsOn": "T-CH2-08"
+        "note": "T-CH2-08 已定后复验：先思考再让／催让／别让三结果均可落地；分支③搭档=温书瑶，第 16 日市赛与第 18 日放榜照常推进；分支①仍按原著路线由周薇替补。"
       },
       {
         "id": "CH2-D15-06",
@@ -1566,12 +1565,12 @@
       },
       {
         "id": "CH2-D16-02",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch2-branches.txt"
+          "qa/evidence/ch2-branches.txt",
+          "qa/shots/CH2-D16-02-perfect-gold-chrome-1366x768-keyboard.png"
         ],
-        "note": "「完美通关」实现为结算等级（金边标签），未触发全屏时刻、moments 不变；T-CH2-06 未定额外奖励，按 6.1 标 BLOCKED。",
-        "dependsOn": "T-CH2-06"
+        "note": "T-CH2-06 已定：完美通关只是任务结算的演出等级——结算面板加金边外环（#panel.gold），月结一句评语；不额外发硬币／经验、不改名次、不写回忆录。实测 moments 3→3，硬币仅任务 +10（10.8→21.1）。"
       },
       {
         "id": "CH2-D16-03",
@@ -1632,12 +1631,12 @@
       },
       {
         "id": "CH2-D17-04",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch2-branches.txt"
+          "qa/evidence/ch2-branches.txt",
+          "qa/shots/CH2-D17-04-newspaper-chrome-1366x768-keyboard.png"
         ],
-        "note": "强健体魄（32/30 达成、10 公里未达成）、县城名人（采访接受）均实测；音乐神童与地区/评奖脚注未验证，依赖 T-CH2-02／T-CH2-07。",
-        "dependsOn": "T-CH2-02"
+        "note": "T-CH2-02／T-CH2-07 已定并复验：国庆七天只计训练不打卡，第 17 日累计 32/30、第 18 日 34；县城名人线为校门口两问两答（最难哪一段／平时怎么练），接受→晚报采访=是、月目标达成=是，次日公告栏出现 16×12 剪报、报纸贴件=是；选「走开」→月目标未达成且无贴件。"
       },
       {
         "id": "CH2-D17-05",
@@ -1650,21 +1649,19 @@
       },
       {
         "id": "CH2-D17-06",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch2-branches.txt"
         ],
-        "note": "月目标奖励只在达成时发放（+5／+500）且只发一次，已实测；「月度汇总条」形式依赖 T-CH2-02。",
-        "dependsOn": "T-CH2-02"
+        "note": "T-CH2-02 已定：过场打卡只按上课日（含 10/28 期中考试日），自动训练按「上课日＋国庆七天」计；第 17 日 32 公里、第 18 日 34 公里，30 公里在第 17 日判定；月目标奖励 +5／+500 只在达成时发一次（monthPaid 守护）。"
       },
       {
         "id": "CH2-D18-01",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch2-main-flow.txt"
         ],
-        "note": "成绩固定 295／291／289、名次第一、刘怀瑾第三，均落地；但「刘怀瑾 289」属 T-CH2-05 未确认值，按 6.1 标 BLOCKED。",
-        "dependsOn": "T-CH2-05"
+        "note": "T-CH2-05 已定：刘怀瑾期中总分 289（设计值，低于楚涵雅 291、高于不点名的第四名）；放榜只念总分「方洛 295 第一／楚涵雅 291／刘怀瑾 289」，不展开单科。"
       },
       {
         "id": "CH2-D18-02",
@@ -1742,12 +1739,12 @@
       },
       {
         "id": "CH2-B-04",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch2-branches.txt"
+          "qa/evidence/ch2-branches.txt",
+          "qa/shots/CH2-B-04-zhou-stage-chrome-1366x768-keyboard.png"
         ],
-        "note": "周薇阈值未定（T-CH2-03），界面只显示阶段名、不显示在意度；阶段名随 +1 事件变化已实测。",
-        "dependsOn": "T-CH2-03"
+        "note": "T-CH2-03 已定：周薇 0–3 四档、本章上限 2、不设在意度阈值，界面只显示阶段名。实测 State.score('zhou')=null，月结与辅导手册周薇行为「一起上台的人」，无括号数值；乐天阳只记「欠你一次」、陈子昂只记「服气」。"
       },
       {
         "id": "CH2-B-05",
@@ -1808,12 +1805,12 @@
       },
       {
         "id": "CH2-I-01",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
-          "qa/shots/CH2-I-01-court-chrome-1366x768-keyboard.png"
+          "qa/shots/CH2-I-01-court-chrome-1366x768-keyboard.png",
+          "qa/shots/CH2-D14-02-chenziang-501-chrome-1366x768-keyboard.png"
         ],
-        "note": "六个场景均能组成并渲染（家／球场／走廊／深秋教室／501／赛场），四向走位与脚点排序可用；501 正式底图仍缺（T-CH2-09），完整体验验收待底图。",
-        "dependsOn": "T-CH2-09"
+        "note": "六个场景（家／球场／走廊／深秋教室／501／赛场）均能组成并渲染，四向走位与脚点排序可用；501 独立四层底图已就位，深秋教室按 T-CH2-09 允许 LUT＋落叶临时顶替并在记录标注。"
       },
       {
         "id": "CH2-I-02",
@@ -1963,7 +1960,8 @@
         "result": "PASS",
         "evidence": [
           "qa/evidence/ch2-char-sheets.txt",
-          "qa/shots/CH2-V-09-char-sheets-chrome-1366x700-keyboard.png"
+          "qa/shots/CH2-V-09-char-sheets-chrome-1366x700-keyboard.png",
+          "qa/shots/CH2-19.5-bama-mama-chrome-1366x768-keyboard.png"
         ],
         "note": "11 套 char-<key>-walk6-idle4-320x192.png 已入 build/app/assets/chars；10 列 × 4 行，行序 下／上／右／左，列 1–6 走、7–10 待机；单帧 8–10 色。"
       },
@@ -1986,53 +1984,7 @@
         "note": "suqing 源图映射到代码 key suxiaoqing；11 人外的爸爸／妈妈／王建国／老大爷／同学仍走程序化回退；旧 6 列图与方洛样张保留为二级回退。"
       }
     ],
-    "blocked": [
-      {
-        "id": "CH2-D14-05",
-        "dependsOn": "T-CH2-09",
-        "reason": "501 正式底图未出，当前为程序化三人桌变体。"
-      },
-      {
-        "id": "CH2-D15-03",
-        "dependsOn": "T-CH2-08",
-        "reason": "让位事件不可变 vs 结果可变，口径未拍板。"
-      },
-      {
-        "id": "CH2-D15-05",
-        "dependsOn": "T-CH2-08",
-        "reason": "同上；三分支已实现但结果口径未确认。"
-      },
-      {
-        "id": "CH2-D16-02",
-        "dependsOn": "T-CH2-06",
-        "reason": "完美通关是否给额外奖励未定；当前只作结算等级。"
-      },
-      {
-        "id": "CH2-D17-04",
-        "dependsOn": "T-CH2-02",
-        "reason": "音乐神童完成计数与地区/评奖脚注未确认。"
-      },
-      {
-        "id": "CH2-D17-06",
-        "dependsOn": "T-CH2-02",
-        "reason": "月度汇总条形式依赖月目标口径。"
-      },
-      {
-        "id": "CH2-D18-01",
-        "dependsOn": "T-CH2-05",
-        "reason": "刘怀瑾 289 等第三名分数为未确认设计值。"
-      },
-      {
-        "id": "CH2-B-04",
-        "dependsOn": "T-CH2-03",
-        "reason": "周薇在意度阈值未定，只显示阶段名。"
-      },
-      {
-        "id": "CH2-I-01",
-        "dependsOn": "T-CH2-09",
-        "reason": "501 正式底图缺失，六场景完整体验未闭环。"
-      }
-    ],
+    "blocked": [],
     "defects": {
       "P0": 0,
       "P1": 0,
@@ -2052,6 +2004,26 @@
           "subject": "美术：拆解两条参考片源",
           "appliedAfter": "efc886c",
           "note": "本地无 560f321 对象；git am 按上下文在 0004 之后成功应用"
+        },
+        {
+          "file": "0007-chars-secondary-walk6-idle4.patch",
+          "commit": "1e0b2fc",
+          "subject": "美术：补五人六帧走+四帧待机源图，并修正侧视五官与马尾朝向"
+        },
+        {
+          "file": "0001-ch2-t-ch2-01-09.patch",
+          "commit": "fe19c41",
+          "subject": "第二章：定稿 T-CH2-01～09 并回写需求与称呼口径"
+        },
+        {
+          "file": "0001-chapter3-design.patch",
+          "commit": "2b579e2",
+          "subject": "设计：产出第三章逐日设计与验收（第19-27日）"
+        },
+        {
+          "file": "0005-upstream-wording-backfill.patch",
+          "commit": "d9c5fcd",
+          "subject": "文档：回写四处上游措辞（国庆过场、乐天阳欠人情、采访、501 变体）"
         }
       ],
       "scenes": [
@@ -2062,10 +2034,10 @@
       "bust": "char-ch2-bust-sheet.png 256×320，5 行 × 4 列",
       "prop": "prop-ch2-sheet.png 192×192，4×4，48px 等格",
       "fangluo": "char-fangluo-walk6-idle4.png 320×192，4 行 × 10 列（6 走 + 4 待机）",
-      "bundleFiles": 107,
-      "bundleBytes": 634939,
+      "bundleFiles": 112,
+      "bundleBytes": 657735,
       "charSheets": {
-        "files": 11,
+        "files": 16,
         "size": "320x192",
         "grid": "10 列 × 4 行，32×48 等格",
         "rows": [
@@ -2075,12 +2047,14 @@
           "left"
         ],
         "cols": "1–6 walk, 7–10 idle",
-        "bytes": 36937,
+        "bytes": 54501,
         "path": "build/app/assets/chars/",
         "mapping": {
-          "suqing": "suxiaoqing"
+          "suqing": "suxiaoqing",
+          "wangjianguo": "wang",
+          "tongxue": "classmate"
         },
-        "replaces": "现有程序化 6+4 帧（11 名主角色）；5 名次要角色保留程序化回退"
+        "replaces": "16 名角色：11 张修正版（左向列）＋ baba／mama／wangjianguo／laodaye／tongxue 5 张新增；不再回退程序化 6+4"
       }
     }
   }
