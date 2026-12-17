@@ -1,0 +1,111 @@
+[第11日] 10 月 8 日 · 章 2 · 硬币 30.5 · 里程 12 · 练琴 0 · 目标 body
+  · 交互点 home2：props=[door、table、report、notebook、helmet、tv] await=table（NPC=false）
+  · 抉择 1 看一眼那个红圈 演出
+  · 抉择 1 「行。」 原著 · 任务发布
+  · 面板「任务发布」→ 知道了
+  · 交互点 home2：props=[door、table、report、notebook、helmet、tv] await=tv（NPC=false）
+  · 交互点 home2：props=[door、table、report、notebook、helmet、tv] await=door（NPC=false）
+  · 抉择 1 帮他去喊人 演出
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第12日] 10 月 9 日 · 章 2 · 硬币 30.6 · 里程 12 · 练琴 0 · 目标 body
+  · 交互点 court2：props=[hoop、newspaper、watermelon、melon、bench、centerline] await=hoop（NPC=false）
+  · 抉择 1 看一眼报纸的日期 演出
+  · 抉择 1 掰开，只吃没咬过的半边 原著 · 她会误会
+  · 抉择 1 把球传给她 演出
+  · 抉择 1 赢她一回 原著 · 晴 +1
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第13日] 10 月 11 日 · 章 2 · 硬币 30.7 · 里程 12 · 练琴 0 · 目标 body
+  · 交互点 corridor2：props=[notice2、note、window、gate、sign501] await=chuhanya（NPC=true）
+  · 抉择 1 主动认错 原著 · 楚 +1
+  · 交互点 corridor2：props=[notice2、note、window、gate、sign501] await=notice2（NPC=false）
+  · 抉择 1 按住纸角 演出
+  · 交互点 corridor2：props=[notice2、note、window、gate、sign501] await=window（NPC=false）
+  · 交互点 classroom2：props=[podium、report、notice2、redlist、duty、trash] await=chuhanya（NPC=true）
+  · 抉择 1 传纸条问她 次级抉择 · 情报
+  · 抉择 1 把纸条撕了 演出
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第14日] 10 月 18 日 · 章 2 · 硬币 31.2 · 里程 20 · 练琴 0 · 目标 body
+  · 面板「过场日」→ 知道了
+  · 抉择 1 扶一下门牌 演出
+  · 交互点 room501：props=[sign501、podium、papers、notice2、redlist、desk] await=podium（NPC=false）
+  · 抉择 1 提议拼三人桌，让温书瑶去陪周薇 原著 · 温 +1
+  · 交互点 room501：props=[sign501、podium、papers、notice2、redlist、desk] await=wenshuyao（NPC=true）
+  · 交互点 room501：props=[sign501、podium、papers、notice2、redlist、desk] await=notice2（NPC=false）
+  · 抉择 1 看一圈轮换位 演出
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第15日] 10 月 22 日 · 章 2 · 硬币 31.6 · 里程 26 · 练琴 0 · 目标 body
+  · 面板「过场日」→ 知道了
+  · 交互点 room501：props=[sign501、podium、papers、notice2、redlist、desk] await=podium（NPC=false）
+  · 抉择 1 is
+  · 抉择 1 walk
+  · 抉择 1 Lucy and Lily's
+  · 交互点 room501：props=[sign501、podium、papers、notice2、redlist、desk] await=notice2（NPC=false）
+  · 抉择 1 看边角晕开的名字 演出
+  · 抉择 1 先不说话，等周薇自己讲完 演出
+  · 抉择 1 「让之前，先想清楚这个名额对你有多重。」 原著 · 温 +1
+  · 抉择 1 捡起来 演出
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第16日] 10 月 24 日 · 章 2 · 硬币 31.7 · 里程 26 · 练琴 0 · 目标 body
+  · 抉择 1 帮她扶一下牌 演出
+  · 交互点 contest2：props=[chart、table、counter、number、camera] await=counter（NPC=false）
+  · 抉择 1 接话，把话头接下来 原著 · 特等金奖
+  · 抉择 1 等一下 演出
+  · 面板「市赛结果」→ 知道了
+  · 面板「任务达成」→ 知道了
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第17日] 10 月 27 日 · 章 2 · 硬币 42.0 · 里程 30 · 练琴 0 · 目标 body
+  · 面板「过场日」→ 知道了
+  · 抉择 1 摸一下 演出
+  · 抉择 1 替她去倒 原著 · 楚 +1
+  · 交互点 classroom2：props=[podium、report、notice2、redlist、duty、trash] await=trash（NPC=false）
+  · 面板「任务发布」→ 知道了
+  · 抉择 1 擦掉重写 演出
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+[第18日] 10 月 29 日 · 章 2 · 硬币 42.2 · 里程 32 · 练琴 0 · 目标 body
+  · 面板「过场日」→ 知道了
+  · 交互点 classroom2：props=[podium、report、notice2、redlist、duty、trash] await=podium（NPC=false）
+  · 抉择 1 反刺他一句 原著 · 楚 +1
+  · 抉择 1 停一下 演出
+  · 交互点 classroom2：props=[podium、report、notice2、redlist、duty、trash] await=wenshuyao（NPC=true）
+  · 抉择 1 「图书馆见。」 原著 · 温 +1
+  · 抉择 1 「数学也是碰巧。」 原著 · 楚 +1
+  · 面板「任务结算」→ 知道了
+  · 面板「今晚」→ 写作业
+  · 面板「辅导手册」→ 合上
+  · 面板「十月 · 月结」→ 合上
+[结束卡] 第二章 · 崭露头角 · 完 —— 第二章流程结束
+
+=== 逐屏可交互点（CHAPTER3_DESIGN 2.6.1） ===
+11|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+11|court2：6 → OK（props=hoop、newspaper、watermelon、melon、bench、centerline）
+12|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+12|court2：6 → OK（props=hoop、newspaper、watermelon、melon、bench、centerline）
+13|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+13|corridor2：5 → OK（props=notice2、note、window、gate、sign501，await NPC=chuhanya）
+13|classroom2：6 → OK（props=podium、report、notice2、redlist、duty、trash，await NPC=chuhanya）
+14|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+14|room501：6 → OK（props=sign501、podium、papers、notice2、redlist、desk，await NPC=wenshuyao）
+15|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+15|room501：6 → OK（props=sign501、podium、papers、notice2、redlist、desk）
+16|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+16|contest2：5 → OK（props=chart、table、counter、number、camera）
+17|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+17|classroom2：6 → OK（props=podium、report、notice2、redlist、duty、trash）
+18|home2：6 → OK（props=door、table、report、notebook、helmet、tv）
+18|classroom2：6 → OK（props=podium、report、notice2、redlist、duty、trash，await NPC=wenshuyao）
+18|corridor2：5 → OK（props=notice2、note、window、gate、sign501）
+
+=== 结果 ===
+步骤：634；访问故事日：11,12,13,14,15,16,17,18
+超出 3–6 的屏数：0
+硬币：57.3；里程：32；练琴：0
+任务：{"emerge":"达成","further":"达成","body":"已发布","monthPaid":true}
+称呼阶段：{"chu":2,"qing":3,"zhang":1,"wen":3,"zhou":1}；十一月目标：body
+浏览器异常：无

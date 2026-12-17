@@ -205,9 +205,9 @@ var SCENES = {
       { id: 'table', label: '饭桌', x: 260, y: 472, look: '茶几上摊着家访记录本和成绩单。' },
       { id: 'report', label: '成绩单', x: 306, y: 480, look: '英语那栏被红笔圈了一下。' },
       { id: 'notebook', label: '家访记录本', x: 246, y: 480, look: '记录本摊开着，钢笔搁在页边。' },
-      { id: 'mug', label: '搪瓷缸', x: 338, y: 470, look: '搪瓷缸沿上磕掉了一小块瓷。' },
+      { id: 'mug', label: '搪瓷缸', x: 338, y: 470 },
       { id: 'helmet', label: '头盔', x: 130, y: 470, look: '苏父的头盔，带子还扣着。' },
-      { id: 'calendar', label: '挂历', x: 400, y: 452, look: '挂历翻到十月，八号那一格还空着。' },
+      { id: 'calendar', label: '挂历', x: 400, y: 452 },
       { id: 'tv', label: '电视', x: 700, y: 476, look: '电视上还在放国庆的节目。' }
     ]
   },
@@ -263,12 +263,12 @@ var SCENES = {
     props: [
       { id: 'podium', label: '讲台', x: 104, y: 464, ghost: true, look: '讲台上摊着成绩单。' },
       { id: 'report', label: '成绩单', x: 116, y: 470, look: '名次栏用红笔填了第一。' },
-      { id: 'board', label: '黑板', x: 486, y: 300, ghost: true, look: '黑板角写着：期中 距 2 天。' },
+      { id: 'board', label: '黑板', x: 486, y: 300, ghost: true },
       { id: 'notice2', label: '公告栏', x: 800, y: 444, ghost: true, look: '公告栏贴着座位表和初选名单。' },
       { id: 'redlist', label: '红纸名单', x: 808, y: 368, drawY: 280, look: '初选名单上的四个名字，纸角被风掀起。' },
       { id: 'duty', label: '值日表', x: 700, y: 350, look: '值日表上乐天阳的名字被擦过又写回。' },
       { id: 'trash', label: '垃圾桶', x: 850, y: 470, look: '垃圾桶靠在后门边，桶沿有一圈灰。' },
-      { id: 'seatmap', label: '座位表', x: 620, y: 352, look: '座位表还停在九月底的那一版。' }
+      { id: 'seatmap', label: '座位表', x: 620, y: 352 }
     ]
   },
   room501: {
