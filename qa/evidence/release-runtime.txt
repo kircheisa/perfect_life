@@ -1,0 +1,49 @@
+# 四视口、触屏／鼠标／键盘三态与布局热区实录
+
+构建：1c91b20；Chrome 157.0.8103.38 headless；`Emulation.setDeviceMetricsOverride` + `Emulation.setTouchEmulationEnabled`；触屏坐标用 `Input.dispatchTouchEvent`，鼠标用 `Input.dispatchMouseEvent`（mousePressed/mouseReleased），键盘用真实 `keydown`。截图在 `qa/shots/RELEASE-*`。
+
+## 一、四视口
+
+| 视口 | #app 实测 | 缩放 | 面板标题字号 | 对话正文字号 | 结算卡 |
+| --- | --- | --- | --- | --- | --- |
+| 1920×1080 | 960×540 @ (480,270) | 2× | 18px | 16–18px | 完整，无裁切 |
+| 1366×768 | 960×540 @ (203,114) | 2× | 18px | 16–18px | 完整，无裁切 |
+| 844×390 | 480×270 @ (182,60) | 1× | 9px | 8–9px | 完整，无裁切；文字偏小 |
+| 390×844 | 390×270 @ (0,287) | 1×（宽向适配） | 9px | 8px | 完整，无裁切；文字明显偏小 |
+
+- 四视口均能显示标题页、选项、对话框、辅导手册与「第一部 · 结算卡」，没有横向裁切；竖屏为上下黑边 + 居中舞台。
+- 390×844 竖屏正文 8px、按钮约 24×15px，低于常见移动端可点尺寸；属于「横屏为主、兼容竖屏」口径下的可读性限制（P3 观察，见 `qa/RELEASE_CHECK.md`）。
+
+## 二、三态输入
+
+- **键盘**：新档四章连跑全程键盘（Enter／空格／E／Esc／数字键），1539 条事件到结算卡，0 异常。见 `qa/evidence/release-full-flow.txt`。
+- **鼠标**：第 31 日从日初跑起，所有对白推进、选项、面板动作均用真实 `mousePressed/mouseReleased`；到「第一部 · 结算卡」，`尾声=三人`，0 异常。截图 `RELEASE-mouse-settlement-chrome-{1366x768,1920x1080}-keyboard.png`。
+- **触屏**：390×844（mobile + touch emulation）从第 31 日跑到结算卡；`body.touch=true`、`#hintkey` 计算样式 `display:none`；点按推进对白、点按选项、点按面板；`尾声=三人`，0 异常。截图 `RELEASE-touch-settlement-chrome-{390x844,844x390}-touch.png`。
+- 844×390 与 390×844 的选项／日末面板截图：`RELEASE-touch-choice…`、`RELEASE-touch-辅导手册…`、`RELEASE-kb-choice…`、`RELEASE-kb-辅导手册…`。
+
+## 三、发现：长面板底部动作按钮的点击热区被裁（P2）
+
+在 D30「辅导手册」日末面板上实测（该面板每天都会出现，内容较长）：
+
+```
+1366×768：
+  .panel-box  [283, 132.20, 800, 507.59]   底边 639.79
+  「合上」按钮 [1006, 625.25, 48, 30.89]   几何中心 y = 640.70
+  elementFromPoint(中心) = #panel（不是按钮）
+  触屏点中心：面板不关闭；点按钮上缘 +3px：关闭
+
+390×844：
+  .panel-box  [7.80, 296.09, 374.39, 253.80]  底边 549.89
+  「合上」按钮 [351.19, 542.45, 24, 15.44]    几何中心 y = 550.17
+  elementFromPoint(中心) = #panel
+  触屏点中心：面板不关闭；点上缘 +3px：关闭
+```
+
+- 原因：`.panel-box { max-height:94%; overflow-y:auto }`，内容比可视高度多出约 1–9px；`#panel-actions` 在滚动容器内部，最后一个按钮的底边被裁掉，按钮几何中心落在 `#panel` 遮罩上。
+- 影响：鼠标／触屏点按钮中心可能无响应；点按钮可见上缘或按 Esc 可用。对白、选项、结算卡本身不受影响；无数据丢失。
+- 触屏 D30 暂停点正好在该面板停住，复现了「点中心不关闭、点上缘关闭」；因此本项单列为 FAIL（P2），不并入四视口布局通过项。
+- 建议修法（供实现侧参考）：把 `#panel-actions` 移出滚动区或设为 `position: sticky; bottom: 0` 并加不透明底色；或在 `.panel-box` 底部留出动作条高度的 padding／`scroll-padding-bottom`，保证 1× 下按钮至少 44×44px 可点。涉及 `build/app/styles.css` 的 `.panel-box`／`#panel-actions`，本轮按「不改 build/app」只记录。
+
+## 四、结论
+
+四视口与键盘／鼠标／触屏三态均能完成第 31 日到结算卡；布局不裁切（竖屏字号偏小）。长面板底部动作按钮存在可复现的点击热区裁切（P2），是本次发布前检查唯一的功能外 UI 缺陷。

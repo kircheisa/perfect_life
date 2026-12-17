@@ -1,0 +1,45 @@
+# 存档续接、回溯与旧档迁移实录
+
+存档键：`perfect_life.graybox.v2`（run：`{v:4,latest,days,end?}`）；meta：`perfect_life.graybox.meta.v2`（`schemaVersion:4`，moments／verdicts／settings）。验收对象为 1c91b20 的 `build/app`，未改代码。
+
+## 一、标题页「继续」· 中途续接（第 18 日）
+
+- 种子：保留第 1–18 日日初快照，删除 `end`，`latest=18`。
+- 标题页按钮文案：`继续（第18日 · 日初存档）`，按钮可用。
+- 点「继续」：从第 18 日日初快照恢复，跑完当日至「十月 · 月结」；0 异常。
+- 结果：`latest=18`、`days=[1..18]`、`end=false`、硬币 31.4；任务链与月目标按快照继续，未重复发奖。
+
+## 二、标题页「回到某一天」· 回溯（第 11 日）
+
+- 种子同上；点「回到某一天」→ 面板列出第 1–18 日 → 选「第11日 · 10 月 8 日」。
+- 结果：载入第 11 日日初快照，`latest=11`、`days=[1..11]`、`end=false`、硬币 4.6；第 12–18 日快照被删除。
+- meta 保留：预置 `moments={moment1,moment2}`、`verdicts={夏明翰最强小学生:true}`，回溯后原样保留（`schemaVersion=4`）。
+- 停到「任务发布」面板，0 异常。
+
+## 三、实际 reload 后的续接
+
+- 在第 11 日停到「任务发布」后，保持同一浏览器 profile，执行 `location.reload()`。
+- 重载后标题页按钮：`继续（第11日 · 日初存档）`；点「继续」回到第 11 日，硬币 4.6，`latest=11`、`days=11`，0 异常。
+- 说明：`localStorage` 持久化跨 reload 生效，不是测试脚本注入的假状态。
+
+## 四、结束卡「继续（第一部结束）」
+
+- 种子：完整四章 run（`latest=31`、`end` 存在）。
+- 标题页按钮：`继续（第一部结束）`；点「继续」直接重开「第一部 · 结算卡」，判词与结算行与通关时一致。
+- 结算卡「合上」→「第一部 · 完」面板，动作：`重看结算卡`／`回到第二十八日开头`／`回到标题`；点「回到标题」后标题页恢复，按钮仍为「继续（第一部结束）」，`Save.readEnd()` 存在，`latest=31`。
+
+## 五、v1 旧档迁移（schemaVersion 4）
+
+- 预置旧键 `perfect_life.graybox.v1`：
+  `{day:5, state:{day:5, wallet:{coin:7.5, change:12}, rel:{chu:2,qing:1,zhang:0,wen:1,zhou:0}, flags:{契约:'双人'}, moments:{moment1:'时刻一'}}}`
+- 启动后：
+  - `Game.migration()` 返回 `{from:'v1', day:5}`；标题页出现提示「已识别旧版存档（v1 · 第 5 日）：已按 schemaVersion 4 补齐缺失字段；点「继续」接着玩，点「开始新游戏」从第一日重开。旧档保留作备份。」
+  - 写入 `perfect_life.graybox.v2`：`latest=5`、`days=[5]`、`end=false`；
+  - 第 5 日快照：硬币 7.5、钢镚 12 角、`契约=双人`、`moment1` 保留；
+  - 标题按钮：`继续（第5日 · 日初存档）`；`meta.schemaVersion=4`、`migratedFrom=v1`；
+  - 旧键保留，迁移标记 `perfect_life.graybox.migrated` 写入（代码路径 `build/app/js/main.js` 95–179 行）。
+- 截图：`qa/shots/RELEASE-legacy-title.png`。
+
+## 结论
+
+中途续接、回溯、跨 reload、结束卡继续、v1 迁移五条路径均通过；回溯只删后续日快照与 `end`，不动 meta；没有重复发奖或状态丢失。0 未捕获异常。

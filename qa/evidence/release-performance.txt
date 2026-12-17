@@ -1,0 +1,43 @@
+# 性能、冷启动与体积实录
+
+构建：1c91b20；Chrome 157.0.8103.38 headless；1366×768；静态服务 `python3 -m http.server 8080 --directory build/app`。
+
+## 一、帧率（4× CPU 降速）
+
+- 场景：第 31 日校门 `gate4`（冬季五屏之一，含雪层、雾点、体积光、NPC 与 HUD）。
+- 方法：`Emulation.setCPUThrottlingRate(4)` → 预热 1.5s → 3s `requestAnimationFrame` 计数。
+- 结果：**60.2 fps**（3 秒 181 帧），0 未捕获异常。
+- 对照：正常速率下舞台 rAF 与主流程均无卡顿；时机小游戏 24 次全部在窗口内命中。
+
+## 二、冷启动
+
+同一构建、全新 profile、`SceneAssets.whenReady()` 完成（所有场景四层图、角色、胸像、道具预加载）：
+
+```
+DOMContentLoaded  86 ms
+load              175 ms
+SceneAssets ready 223 ms
+导航→可交互        224 ms（wall clock）
+```
+
+带种子重载的验收跑（reload + 预加载）为 637–650ms；新档四章连跑冷启动为 222–250ms。
+
+## 三、体积
+
+```
+build/app 总计        969,728 B（raw，161 个文件）
+  HTML + CSS + JS     583,961 B
+  assets/scenes       492 KB（四层场景图与冬季变体）
+  assets/chars        100 KB（24 套 320×192 行走源图）
+  assets/ch2           28 KB
+  assets/ch3           16 KB
+  assets/ch4           52 KB
+最大单文件            js/pixel.js 77,690 B
+```
+
+- 首包 raw 约 **0.93 MiB**，远低于 `PRODUCT_BRIEF.md` 的 15 MB 上限；无需构建、无框架、无外部 CDN。
+- 全量资源 135 个请求均同源；无外部网络请求。
+
+## 四、结论
+
+4× CPU 下 60.2 fps、冷启动 0.22s、首包 0.93 MiB，均满足发布前基线。性能项无 P0/P1/P2。

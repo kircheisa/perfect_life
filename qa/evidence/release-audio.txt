@@ -1,0 +1,37 @@
+# 程序化音频实录
+
+源码：`build/app/js/audio.js`（517 行）。三层总线 `music / ambience / sfx → master → destination`；9 个原创场景主题（title／classroom／home／street／river／field／contest／winter／palace）、6 种环境噪声床（room／street／water／field／crowd／winter）、8 种音效（ding／success／fail／coin／bell／page／step／select）。无外部音频文件。
+
+## 一、静态检查
+
+- `find build/app -iname '*.mp3' -o -iname '*.ogg' -o -iname '*.wav' -o -iname '*.m4a' -o -iname '*.aac'` → 0 个。
+- `build/app/js/*.js` 与 `index.html` 无 `new Audio`、`<audio>`、`.mp3/.ogg/.wav` 引用。
+- 标题页 HUD 的「音」按钮打开四档音量面板（总音量／音乐／环境／音效）与「静音」按钮，设置写入 `pl-audio-v1`。
+- 页面加载只请求同源静态文件（135 个资源，origin 仅 `http://127.0.0.1:8080`），无音频资源请求。
+
+## 二、真实手势解锁
+
+用 CDP `Input.dispatchMouseEvent` 真实点击 HUD「音」按钮（user gesture）：
+
+```
+ready=true, ctx=running, theme=title, amb=room
+levels = master 0.8 / music 0.55 / amb 0.35 / sfx 0.7
+settings = {muted:false, master:0.8, music:0.55, amb:0.35, sfx:0.7}
+```
+
+说明：首次可信交互后 AudioContext 正常进入 `running`，标题主题与房间环境声开始。
+
+## 三、面板与音量
+
+同一页面内用 DOM 点击打开「音」面板、拖动滑杆、点「静音」：
+
+- `panelOpen=true`；sfx `ding/coin/page/bell` 连续调用无异常。
+- 总音量 42、音效 21 后：`settings={master:0.42, sfx:0.21}`，总线增益同步为 0.42／0.21；写入 `pl-audio-v1`。
+- 点「静音」：`muted=true`，按钮文案变为「取消静音」，master 增益 0；再点恢复 `muted=false`、master 0.42。
+- 关闭面板：`audio-panel` 重新隐藏。
+- 无外部音频请求（`performance.getEntriesByType('resource')` 中音频扩展名 0 条）。
+
+## 四、说明
+
+- 在 headless 中用不受信任的 `element.click()` 调用 `GameAudio.unlock()` 时，AudioContext 可能保持 `suspended`（浏览器自动播放策略）；改用真实 `mousePressed/mouseReleased` 后为 `running`。这是自动化环境的限制，不是游戏缺陷。
+- 场景切换 1.2 秒交叉淡入淡出、`visibilitychange` 暂停／恢复、静音与四档音量持久化均在源码路径中；本轮以真实手势＋面板操作验证了主路径。
