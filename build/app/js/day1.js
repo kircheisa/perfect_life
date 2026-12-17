@@ -52,7 +52,7 @@ var Day = (function () {
       await UI.script([
         { nar: '你低头。拉链好着，是松紧带勒出的错觉。' },
         { inner: '……好，很好。' },
-        { who: '张伟', text: '嘿嘿，新来的真好骗！' },
+        { who: '张伟', text: '嘿嘿，新来的真好骗！', mood: 'smile' },
         { inner: '三年级。开学第一天。忍。' }
       ]);
     } else {
@@ -62,7 +62,7 @@ var Day = (function () {
         { who: '方洛', text: '你拉链才开了。' },
         { who: '张伟', text: '啊？我看看——' },
         { nar: '他低头找了半天，全班笑出声。' },
-        { who: '张伟', text: '洛哥！你狠！' },
+        { who: '张伟', text: '洛哥！你狠！', mood: 'smile' },
         { inner: '开学第一天就欠下一声「洛哥」。' }
       ]);
     }
@@ -70,7 +70,7 @@ var Day = (function () {
     /* ---------- 教室：发书 ---------- */
 
     await UI.script([
-      { who: '楚涵雅', text: '都回座位！上课了！' },
+      { who: '楚涵雅', text: '都回座位！上课了！', mood: 'angry' },
       { nar: '一声娇喝，全班归位。左臂二道杠的班长站在讲台边。' },
       { who: '楚涵雅', text: '方洛，上来领书。' },
       { inner: '第一次移动引导。走到讲台前。' }
@@ -294,7 +294,7 @@ var Day = (function () {
     } else {
       await UI.script([
         { nar: '你把苦瓜拨进垃圾桶，刚盖上盖——' },
-        { who: '妈妈', text: '方洛。' },
+        { who: '妈妈', text: '方洛。', mood: 'angry' },
         { nar: '她端着碗站在你身后。今晚不出门。' },
         { inner: '……值了。' }
       ]);
@@ -392,7 +392,7 @@ var Day = (function () {
           { who: '方洛', text: '你拉链开了。' },
           { who: '张伟', text: '啊？我看看——' },
           { nar: '他低头的一瞬间，抱着玩偶冲向了球场：那边有铅笔。' },
-          { who: '苏小晴', text: '哈哈哈哈哈！张伟你完了！' },
+          { who: '苏小晴', text: '哈哈哈哈哈！张伟你完了！', mood: 'smile' },
           { inner: '三年级第一天，我赢了。' }
         ]);
 
@@ -415,7 +415,7 @@ var Day = (function () {
           ]);
         } else {
           await UI.script([
-            { who: '苏小晴', text: '切。小气。' },
+            { who: '苏小晴', text: '切。小气。', mood: 'angry' },
             { nar: '她把球在指尖上转了半圈，没再讨。' }
           ]);
         }
@@ -554,7 +554,7 @@ var Day = (function () {
       body:
         '<p class="panel-note">第一日（9 月 1 日 开学日）已走完，包含：拉链玩笑、发书、自我介绍、数学课、系统上线、小电驴、苦瓜、小卖部情报与买糖、张伟与苏小晴、书桌例行、日末辅导手册。</p>' +
         '<p class="panel-note">尚未接入：第二日「罚站与契约」到第十日月考公布、月考考场玩法、月目标三选一、第一章月结面板；第二至四章全部；正式美术与音频。</p>' +
-        '<p class="panel-note">图形均为占位绘制：固定背景 + 地面带 + Q 版色块小人，用于验证 2.5D 舞台式的可走范围、纵深排序与交互节奏。</p>',
+        '<p class="panel-note">画面已换成 HD2D 像素：480×270 像素层整数倍放大，场景分远景／中景／地面带／前景四层，角色 32×48 行走图与 64×64 胸像，背景带景深、辉光、体积光与暗角后处理（见 design/ART_DIRECTION.md）。</p>',
       actions: [
         { text: '重玩第一日', value: 'replay' },
         { text: '回到标题', value: 'title', ghost: true }

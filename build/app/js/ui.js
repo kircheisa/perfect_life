@@ -25,6 +25,27 @@ var UI = (function () {
 
   var audioCtx = null;
 
+  /* 胸像：说话人 → 像素角色 key，表情按台词 mood 字段（默认平静） */
+  var NAME2KEY = {
+    '方洛': 'fangluo', '张伟': 'zhangwei', '楚涵雅': 'chuhanya', '苏小晴': 'suxiaoqing',
+    '爸爸': 'baba', '妈妈': 'mama', '王建国': 'wang', '老大爷': 'laodaye',
+    '黑壮男生': 'classmate'
+  };
+
+  var faceCv = null;
+  var faceCtx = null;
+
+  function setFace(who, mood) {
+    if (!faceCv) {
+      faceCv = document.getElementById('dface');
+      faceCtx = faceCv.getContext('2d');
+    }
+    var key = NAME2KEY[who];
+    faceCtx.clearRect(0, 0, 64, 64);
+    if (!key) return;
+    faceCtx.drawImage(PIX.bust(key, mood || 'calm'), 0, 0);
+  }
+
   function ding() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -77,6 +98,7 @@ var UI = (function () {
     dlg.classList.remove('hidden');
     speaker.textContent = kind === 'inner' ? '心声' : (line.who || '');
     dtext.textContent = lineText(line);
+    setFace(line.who, line.mood);
   }
 
   function say(line) {
@@ -86,6 +108,7 @@ var UI = (function () {
       dlg.dataset.kind = kind;
       dlg.classList.remove('hidden');
       speaker.textContent = kind === 'inner' ? '心声' : (line.who || '');
+      setFace(line.who, line.mood);
 
       var full = lineText(line);
       var i = 0;

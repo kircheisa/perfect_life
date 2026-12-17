@@ -78,6 +78,19 @@ var Game = (function () {
     document.body.classList.add('touch');
   }
 
+  /* 像素素材：标题图与常驻界面小图标（一次性绘制，不占运行时开销） */
+  (function initPixelArt() {
+    var t = document.getElementById('title-art');
+    t.getContext('2d').drawImage(PIX.titleArt(), 0, 0);
+    var icons = [['ico-coin', PIX.coinIcon], ['ico-change', PIX.changeIcon], ['ico-task', PIX.taskIcon]];
+    icons.forEach(function (it) {
+      var cv = document.getElementById(it[0]);
+      var g = cv.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      g.drawImage(it[1](), 0, 0);
+    });
+  })();
+
   UI.sync();
   refreshContinue();
 

@@ -9,27 +9,32 @@
 </head>
 <body>
   <div id="app">
-    <canvas id="stage" width="960" height="540" aria-label="舞台"></canvas>
+    <canvas id="stage" width="480" height="270" aria-label="舞台"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
 
     <div id="hud">
       <div id="taskline">
+        <canvas class="ico" id="ico-task" width="16" height="16"></canvas>
         <span id="daylabel">第一日</span>
         <span id="objective"></span>
       </div>
       <div id="wallet">
-        <span id="wcoin">硬币 0.0</span>
-        <span id="wchange">钢镚 5 角</span>
+        <span class="witem"><canvas class="ico" id="ico-coin" width="8" height="8"></canvas><span id="wcoin">硬币 0.0</span></span>
+        <span class="witem"><canvas class="ico" id="ico-change" width="8" height="8"></canvas><span id="wchange">钢镚 5 角</span></span>
       </div>
-      <div id="badge">灰盒 · 占位图形</div>
+      <div id="badge">HD2D 灰盒</div>
     </div>
 
     <div id="hint" class="hidden"><span id="hintkey">E</span><span id="hinttext"></span></div>
     <div id="toast" class="hidden"></div>
 
     <div id="dialogue" class="hidden" data-kind="say">
-      <div id="speaker"></div>
-      <div id="dtext"></div>
-      <div id="dmore">▾</div>
+      <div id="dface-box"><canvas id="dface" width="64" height="64"></canvas></div>
+      <div class="dtext-col">
+        <div id="speaker"></div>
+        <div id="dtext"></div>
+        <div id="dmore">▾</div>
+      </div>
     </div>
 
     <div id="choices" class="hidden"></div>
@@ -48,6 +53,7 @@
     <div id="fade" class="hidden"><span id="fade-text"></span></div>
 
     <div id="title">
+      <canvas id="title-art" width="480" height="270" aria-hidden="true"></canvas>
       <div class="title-inner">
         <div class="title-ad">广告加载中 00:59:59</div>
         <h1>完美人生<span>· 第一部</span></h1>
@@ -59,13 +65,15 @@
         <p class="title-note">
           键盘：WASD／方向键移动，E 或空格交谈，数字键选选项，Esc 关闭面板。<br />
           鼠标：点击地面移动，点击人物交谈。触屏：点按移动与交谈。<br />
-          本灰盒只覆盖第一日（开学日）开头流程，图形全部为占位绘制。
+          HD2D 灰盒：480×270 像素层整数倍放大，角色与地面带保持清晰，后处理只作用于背景与前景。
         </p>
       </div>
     </div>
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/scenes.js"></script>
   <script src="js/stage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/day1.js"></script>
