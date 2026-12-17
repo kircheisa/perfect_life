@@ -32,8 +32,10 @@ var SceneArt = (function () {
   /* ---------- 教室 ---------- */
 
   function classroom(variant) {
-    var evening = variant === 'evening';
+    var evening = variant === 'evening' || variant === 'autumn';
     var seated = variant === 'seated';
+    var training = variant === 'training';
+    var autumn = variant === 'autumn';
     var far = layer();
     var mid = layer();
     var floor = layer();
@@ -125,6 +127,13 @@ var SceneArt = (function () {
     /* 值日生 */
     rect(mg, 160, 84, 18, 1, C.chalk0);
     rect(mg, 184, 84, 12, 1, C.chalk0);
+    /* 501：黑板换成集训名单／十六进二（CHAPTER2_DESIGN 3.4.4） */
+    if (training) {
+      rect(mg, 160, 78, 72, 2, C.chalk1);
+      rect(mg, 160, 84, 40, 1, C.chalk0);
+      rect(mg, 160, 88, 56, 1, C.chalk0);
+      rect(mg, 160, 92, 32, 1, C.chalk0);
+    }
     /* 粉笔槽 */
     rect(mg, 148, 120, 204, 4, C.wood3);
     rect(mg, 148, 120, 204, 1, C.wood4);
@@ -173,7 +182,17 @@ var SceneArt = (function () {
     dither(gg, 0, 183, 480, 8, C.floor0, 2);
     dither(gg, 0, 205, 480, 65, C.floor2, 6);
     /* 后墙一排课桌（贴着墙根，走道留空）；换座后改成两排同桌布局 */
-    if (seated) {
+    if (training) {
+      /* 501 集训室：三人桌 4 张 + 双人桌 2 张（CHAPTER2_DESIGN 3.4.4，列 x=96/232/368） */
+      function deskN(gx, colX, rowY, n) {
+        for (var di = 0; di < n; di++) desk(gx, colX + (di - (n - 1) / 2) * 40, rowY);
+      }
+      [206, 228].forEach(function (rowY) {
+        deskN(gg, 96, rowY, 3);
+        deskN(gg, 232, rowY, 3);
+        deskN(gg, 368, rowY, 2);
+      });
+    } else if (seated) {
       [92, 172, 252, 332, 412, 492].forEach(function (x) {
         desk(gg, x, 202);
         desk(gg, x + 40, 202);
@@ -198,6 +217,15 @@ var SceneArt = (function () {
     rect(og, 376, 242, 124, 34, C.wood2);
     rect(og, 376, 242, 124, 4, C.wood4);
     rect(og, 376, 246, 124, 2, C.wood3);
+    /* 深秋变体（CHAPTER2_DESIGN 5.1 允许 LUT + 落叶前景顶替）：只换色与前景，不改透视 */
+    if (autumn) {
+      rect(og, 0, 0, 480, 270, 'rgba(242,179,91,.10)');
+      var leaves = [[34, 248], [58, 262], [92, 252], [126, 266], [300, 250], [336, 258], [404, 264], [438, 252]];
+      for (var lf = 0; lf < leaves.length; lf++) {
+        rect(og, leaves[lf][0], leaves[lf][1], 3, 2, lf % 2 ? C.gold2 : C.brick2);
+        rect(og, leaves[lf][0] + 2, leaves[lf][1] + 1, 2, 1, C.brick1);
+      }
+    }
 
     /* 自发光：窗光、灯管 */
     var eg = emit.g;

@@ -54,9 +54,11 @@ var Stage = (function () {
   var fpsFrames = 0;
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1, chart: 1, backdoor: 1, hoop: 1, bench: 1, shelf: 1, bed: 1 };
+  var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1, chart: 1, backdoor: 1, hoop: 1, bench: 1, shelf: 1, bed: 1,
+    tv: 1, centerline: 1, watermelon: 1, duty: 1, trash: 1, seatmap: 1, notice2: 1, sign501: 1, gate: 1 };
   /* 道具标签离脚点的高度（按各自轮廓高度给，避免压住物件本身） */
-  var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90, hoop: 86, bench: 34, shelf: 92, bed: 40 };
+  var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90, hoop: 86, bench: 34, shelf: 92, bed: 40,
+    tv: 56, centerline: 22, watermelon: 26, duty: 42, trash: 40, seatmap: 30, notice2: 50, sign501: 30, gate: 72 };
 
   /* ---------------- 布局：整数倍缩放 + 高清叠层 ---------------- */
 
@@ -803,6 +805,13 @@ var Stage = (function () {
     setOptionalEnabled: setOptionalEnabled,
     setObjective: setObjective,
     setLocked: setLocked,
-    playerPos: playerPos
+    playerPos: playerPos,
+    /* 验收脚本用：直接触发当前等待中的交互点，避免测试依赖画布点按坐标 */
+    qaResolveAwait: function () {
+      var e = entityById(world.awaitId);
+      if (e) interact(e);
+      return !!e;
+    },
+    qaAwaitId: function () { return world.awaitId; }
   };
 })();

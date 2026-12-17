@@ -98,8 +98,9 @@ var Game = (function () {
     var latest = Save.latest();
     var done = Save.readEnd();
     btnContinue.disabled = latest < 1;
+    var endChapter = done ? ((done.chapter >= 2 || (done.day || 0) >= 11) ? 2 : 1) : 0;
     btnContinue.textContent = done
-      ? '继续（第一章结束）'
+      ? (endChapter === 2 ? '继续（第二章结束）' : '继续（第一章结束）')
       : (latest >= 1 ? '继续（第' + latest + '日 · 日初存档）' : '继续（无存档）');
     btnDays.disabled = latest < 1;
   }
@@ -115,13 +116,16 @@ var Game = (function () {
     refreshContinue();
   }
 
-  /* 从某一天开始推进：每日先写日初快照，再播当日流程 */
-  async function playChapter(fromDay, restored) {
-    for (var d = fromDay; d <= 10; d++) {
+  /* 逐日推进：每日先写日初快照，再播当日流程。
+     第 1–10 日走第一章，第 11–18 日走第二章；两章共用同一份每日快照。 */
+  async function playRange(fromDay, toDay, restored) {
+    for (var d = fromDay; d <= toDay; d++) {
+      State.s.chapter = d <= 10 ? 1 : 2;
       if (!(d === fromDay && restored)) {
-        await Chapter1.preface(d);
+        if (d <= 10) await Chapter1.preface(d);
+        else await Chapter2.preface(d);
       } else {
-        var def = CHAPTER_DAYS[d];
+        var def = dayDef(d);
         State.s.day = d;
         State.s.date = def.date;
         State.s.weekday = def.week;
@@ -133,12 +137,39 @@ var Game = (function () {
       Save.writeDay(d, State.snapshot());
 
       if (d === 1) await Day.play();
-      else await Chapter1.play(d);
+      else if (d <= 10) await Chapter1.play(d);
+      else await Chapter2.play(d);
+    }
+  }
+
+  /* 章节交界：第一章结束时先出结束卡，选「继续」才进入第二章第 11 日 */
+  async function playChapter(fromDay, restored) {
+    if (fromDay <= 10) {
+      await playRange(fromDay, 10, restored);
+      var action = await Chapter1.chapterEnd();
+      if (action === 'replay') {
+        await startAt(10);
+        return;
+      }
+      if (action !== 'next') {
+        showTitle();
+        return;
+      }
+      Save.truncate(10);
+      await playRange(11, 18, false);
+      var action2 = await Chapter2.chapterEnd();
+      if (action2 === 'replay') {
+        await startAt(18);
+        return;
+      }
+      showTitle();
+      return;
     }
 
-    var action = await Chapter1.chapterEnd();
-    if (action === 'replay') {
-      await startAt(10);
+    await playRange(fromDay, 18, restored);
+    var action3 = await Chapter2.chapterEnd();
+    if (action3 === 'replay') {
+      await startAt(18);
       return;
     }
     showTitle();
@@ -175,10 +206,15 @@ var Game = (function () {
     var endSnap = Save.readEnd();
     if (endSnap) {
       State.restore(endSnap);
+      var endChapter = (endSnap.chapter >= 2 || (endSnap.day || 0) >= 11) ? 2 : 1;
+      State.s.chapter = endChapter;
       try {
-        var action = await Chapter1.chapterEnd();
-        if (action === 'replay') await startAt(10);
-        else showTitle();
+        var action = endChapter === 2 ? await Chapter2.chapterEnd() : await Chapter1.chapterEnd();
+        if (action === 'replay') await startAt(endChapter === 2 ? 18 : 10);
+        else if (action === 'next') {
+          Save.truncate(10);
+          await playChapter(11, false);
+        } else showTitle();
       } catch (err) {
         reportError(err);
       }
@@ -202,7 +238,8 @@ var Game = (function () {
     hideTitle();
     var actions = [];
     for (var d = 1; d <= latest; d++) {
-      var def = CHAPTER_DAYS[d];
+      var def = dayDef(d);
+      if (!def) continue;
       actions.push({ text: '第' + d + '日 · ' + def.date, value: 'day' + d });
     }
     actions.push({ text: '取消', value: 'cancel', ghost: true });

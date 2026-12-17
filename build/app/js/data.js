@@ -190,6 +190,87 @@ var SCENES = {
       { id: 'table', label: '评委席', x: 480, y: 480, look: '评委席上摆着两支话筒。' },
       { id: 'counter', label: '话筒', x: 660, y: 488, look: '话筒的线拖到台边。' }
     ]
+  },
+
+  /* ---------------- 第二章场景（第 11–18 日 · design/CHAPTER2_DESIGN.md 2.6） ----------------
+     底图沿用 ART_DIRECTION 四层 PNG（scene-home / street / court / corridor / contest），
+     501 与深秋教室用程序化变体；坐标换算：设计稿 480×270 的脚点 ×2 即玩法 960×540。 */
+  home2: {
+    name: '家 · 客厅',
+    art: 'home',
+    floor: { x0: 84, x1: 878, y0: 376, y1: 496 },
+    spawn: { x: 520, y: 478 },
+    props: [
+      { id: 'door', label: '门', x: 40, y: 464, look: '楼道里的声控灯亮了一下。' },
+      { id: 'table', label: '饭桌', x: 260, y: 472, look: '茶几上摊着家访记录本和成绩单。' },
+      { id: 'calendar', label: '挂历', x: 400, y: 452, look: '挂历翻到十月，八号那一格还空着。' },
+      { id: 'tv', label: '电视', x: 700, y: 476, look: '电视上还在放国庆的节目。' }
+    ]
+  },
+  court2: {
+    name: '篮球场',
+    art: 'court',
+    artVariant: 'day',
+    floor: { x0: 80, x1: 900, y0: 380, y1: 516 },
+    spawn: { x: 300, y: 476 },
+    props: [
+      { id: 'hoop', label: '篮架', x: 760, y: 488, look: '篮架下垫着一张当天的报纸。' },
+      { id: 'bench', label: '看台', x: 96, y: 464, look: '看台边放着半瓶汽水。' },
+      { id: 'centerline', label: '中线', x: 480, y: 496, look: '中线被鞋底磨得发白。' }
+    ]
+  },
+  corridor2: {
+    name: '教学楼 · 走廊',
+    art: 'corridor',
+    artVariant: 'day',
+    floor: { x0: 40, x1: 920, y0: 372, y1: 496 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'notice2', label: '宣传栏', x: 576, y: 340, look: '宣传栏右下角贴着一张名单，纸角被风掀起。' },
+      { id: 'window', label: '窗', x: 240, y: 440, look: '窗光落在墙裙上，浮尘一粒一粒地移。' },
+      { id: 'gate', label: '传达室窗口', x: 742, y: 476, look: '传达室的窗口开着一半。' },
+      { id: 'sign501', label: '校牌', x: 756, y: 408, look: '校牌上的字被雨洗得发白。' }
+    ]
+  },
+  contest2: {
+    name: '市赛赛场',
+    art: 'contest',
+    artVariant: 'day',
+    floor: { x0: 60, x1: 900, y0: 368, y1: 500 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'chart', label: '台下校牌', x: 120, y: 488, look: '台下一排校牌，字都很小。' },
+      { id: 'table', label: '评委席', x: 480, y: 480, look: '评委席上摆着两支话筒。' },
+      { id: 'counter', label: '话筒', x: 660, y: 488, look: '话筒的线拖到台边。' }
+    ]
+  },
+  classroom2: {
+    name: '三年级一班教室',
+    art: 'classroom',
+    artVariant: 'autumn',
+    floor: { x0: 96, x1: 866, y0: 366, y1: 496 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'podium', label: '讲台', x: 486, y: 358, look: '讲台上摊着成绩单。' },
+      { id: 'board', label: '黑板', x: 486, y: 300, look: '黑板角写着：期中 距 2 天。' },
+      { id: 'notice2', label: '公告栏', x: 816, y: 352, look: '公告栏贴着座位表和初选名单。' },
+      { id: 'duty', label: '值日表', x: 700, y: 350, look: '值日表上乐天阳的名字被擦过又写回。' },
+      { id: 'trash', label: '垃圾桶', x: 850, y: 470, look: '垃圾桶靠在后门边，桶沿有一圈灰。' },
+      { id: 'seatmap', label: '座位表', x: 620, y: 352, look: '座位表还停在九月底的那一版。' }
+    ]
+  },
+  room501: {
+    name: '集训室 501',
+    art: 'classroom',
+    artVariant: 'training',
+    floor: { x0: 40, x1: 900, y0: 368, y1: 516 },
+    spawn: { x: 300, y: 470 },
+    props: [
+      { id: 'sign501', label: '门牌', x: 60, y: 330, look: '门牌掉了一角漆，数字 5 缺一笔。' },
+      { id: 'podium', label: '讲台', x: 464, y: 400, look: '讲台上压着一叠题纸。' },
+      { id: 'notice2', label: '公告栏', x: 624, y: 310, look: '公告栏贴着一张 16 进 2 的名单。' },
+      { id: 'desk', label: '课桌', x: 400, y: 488, look: '三人桌拼在一起，过道留得很宽。' }
+    ]
   }
 };
 
@@ -205,21 +286,39 @@ SCENES.palace.exits = [{ x: 40, y: 470, label: '回廊' }];
 SCENES.clinic.exits = [{ x: 40, y: 470, label: '街道' }];
 SCENES.shop.exits = [{ x: 40, y: 470, label: '街道' }];
 
+/* 第二章场景出口（脚点带边缘，I-03 出口高亮） */
+SCENES.home2.exits = [{ x: 40, y: 460, label: '门' }];
+SCENES.court2.exits = [{ x: 40, y: 470, label: '街道' }, { x: 920, y: 470, label: '小卖部' }];
+SCENES.corridor2.exits = [{ x: 40, y: 450, label: '教室' }, { x: 920, y: 450, label: '校门' }];
+SCENES.contest2.exits = [{ x: 40, y: 470, label: '上场' }, { x: 920, y: 490, label: '下场' }];
+SCENES.classroom2.exits = [{ x: 40, y: 460, label: '走廊' }, { x: 920, y: 440, label: '后门' }];
+SCENES.room501.exits = [{ x: 40, y: 460, label: '回走廊' }];
+
 /* 称呼阶段（P0-1 A，2026-12-17 已拍板）：阶段整数 0–3 是唯一状态；
    ±1 表示升/降一档，升档单次不越过事件目标档位，第一章封顶 2。
    在意度只读：按 CHARACTERS 的阈值映射，不再独立累计。 */
-var REL_START = { chu: 0, qing: 0, wen: 1, zhang: 0 };
+var REL_START = { chu: 0, qing: 0, wen: 1, zhang: 0, zhou: 0 };
 var REL_THRESH = {
   chu: [15, 30, 45, 60],
   qing: [10, 25, 40, 60],
   wen: [10, 20, 40, 55]
+  /* 周薇：CHAPTER2_DESIGN 7.2 T-CH2-03 未定阈值，只显示阶段名称，不显示在意度 */
 };
 var REL_META = {
   chu:   { name: '楚涵雅', stages: ['略感嫌弃', '同桌而已', '认可', '在意'] },
   qing:  { name: '苏小晴', stages: ['新来的', '糖友', '同盟', '一辈子的好朋友'] },
   wen:   { name: '温书瑶', stages: ['同学', '拉链之恩', '我们的秘密', '同桌'] },
-  zhang: { name: '张伟',   stages: ['新来的', '方洛', '洛哥', '洛哥'] }
+  zhang: { name: '张伟',   stages: ['新来的', '方洛', '洛哥', '洛哥'] },
+  zhou:  { name: '周薇',   stages: ['英语课代表', '说过话', '一起上台的人', '朋友'] }
 };
+
+/* 称呼章内上限：第一章全部 2；第二章 楚/张 2、苏/温/周 3（T-CH2-01 待确认口径）；
+   第三章起全部 3。 */
+function relCap(name, chapter) {
+  if ((chapter || 1) >= 3) return 3;
+  if ((chapter || 1) === 2) return (name === 'chu' || name === 'zhang') ? 2 : 3;
+  return 2;
+}
 
 /* 第一章日历（REQUIREMENTS 附录 A 推定表）与相邻故事日之间的过场上课日数 */
 var CHAPTER_DAYS = {
@@ -235,6 +334,23 @@ var CHAPTER_DAYS = {
   10: { date: '9 月 30 日', week: '四', skip: 0 }
 };
 
+/* 第二章日历（design/CHAPTER2_DESIGN.md 1.2；skip 为距上一次上课日的过场上课日数） */
+var CHAPTER2_DAYS = {
+  11: { date: '10 月 8 日',  week: '五', skip: 0 },
+  12: { date: '10 月 9 日',  week: '六', skip: 0 },
+  13: { date: '10 月 11 日', week: '一', skip: 0 },
+  14: { date: '10 月 18 日', week: '二', skip: 4 },
+  15: { date: '10 月 22 日', week: '五', skip: 3 },
+  16: { date: '10 月 24 日', week: '日', skip: 0 },
+  17: { date: '10 月 27 日', week: '三', skip: 2 },
+  18: { date: '10 月 29 日', week: '五', skip: 1 }
+};
+
+/* 第一、二章共用取日接口：main.js 的续玩与「回到某一天」都走这里 */
+function dayDef(d) {
+  return CHAPTER_DAYS[d] || CHAPTER2_DAYS[d] || null;
+}
+
 function makeState() {
   return {
     day: 1,
@@ -242,7 +358,7 @@ function makeState() {
     date: '9 月 1 日',
     weekday: '三',
     flags: {},
-    rel: { chu: 0, qing: 0, zhang: 0, wen: 1 },
+    rel: { chu: 0, qing: 0, zhang: 0, wen: 1, zhou: 0 },
     wallet: { coin: 0, change: 5 },
     items: {},
     changes: [],
@@ -255,6 +371,8 @@ function makeState() {
     lastRoutine: null,
     routine: {},
     exam: { math: 0, english: 0, chinese: 0, total: 0, rank: null, zero: false },
+    midterm: { total: 0, rank: null, done: false },
+    tasks: {},
     task: { done: null },
     settled: {},
     chapterDone: false
@@ -275,6 +393,8 @@ var State = {
 
   restore: function (snap) {
     this.s = JSON.parse(JSON.stringify(snap));
+    this.s.tasks = this.s.tasks || {};
+    this.s.midterm = this.s.midterm || { total: 0, rank: null, done: false };
     /* 旧存档（v2 早期）的 rel 存的是分值；>3 时按阈值折回阶段整数。 */
     var rel = this.s.rel || {};
     Object.keys(rel).forEach(function (k) {
@@ -289,6 +409,8 @@ var State = {
       }
     });
     if ((rel.wen || 0) === 0) rel.wen = 1;
+    if (rel.zhou === undefined) rel.zhou = 0;
+    this.s.rel = rel;
     this.sync();
   },
 
@@ -306,7 +428,7 @@ var State = {
     var cur = Math.max(0, Math.min(3, this.s.rel[name] || 0));
     if (d > 0) {
       var goal = (target === undefined || target === null) ? cur + 1 : Math.max(cur, target);
-      var cap = (this.s.chapter || 1) >= 3 ? 3 : 2;
+      var cap = relCap(name, this.s.chapter);
       /* 张伟在契约成立前不越过阶段 1，契约成立时直接到「洛哥」阶段 2。 */
       if (name === 'zhang' && !this.get('契约')) cap = Math.min(cap, 1);
       cur = Math.min(cur + 1, goal, cap);
@@ -317,7 +439,7 @@ var State = {
     return cur;
   },
 
-  /* 在意度只读：阶段 → CHARACTERS 的阈值。张伟不显示数值。 */
+  /* 在意度只读：阶段 → CHARACTERS 的阈值。张伟、周薇不显示数值。 */
   score: function (name) {
     var t = REL_THRESH[name];
     if (!t) return null;
@@ -326,7 +448,7 @@ var State = {
 
   stage: function (name) {
     var st = Math.max(0, Math.min(3, this.s.rel[name] || 0));
-    return Math.min(st, (this.s.chapter || 1) >= 3 ? 3 : 2);
+    return Math.min(st, relCap(name, this.s.chapter));
   },
 
   relText: function (name) {
@@ -337,7 +459,7 @@ var State = {
   relLog: function (name) {
     var m = REL_META[name];
     if (!m) return '';
-    if (name === 'zhang') return m.name + '：' + this.relText(name);
+    if (this.score(name) === null) return m.name + '：' + this.relText(name);
     return m.name + '：在意度 ' + this.score(name) + '（' + this.relText(name) + '）';
   },
 

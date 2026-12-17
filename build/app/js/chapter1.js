@@ -1994,16 +1994,8 @@ var Chapter1 = (function () {
     });
 
     if (choice === 'continue') {
-      var next = await UI.panel({
-        title: '第二章 · 崭露头角',
-        tag: '施工中',
-        body: '<p class="panel-note">第十一日家访、市英语风采大赛与期中考试尚未开工。你的存档会保留在这一章结束处。</p>',
-        actions: [
-          { text: '回到标题', value: 'title' },
-          { text: '重玩第十日', value: 'replay', ghost: true }
-        ]
-      });
-      return next === 'replay' ? 'replay' : 'title';
+      /* 第一章结束卡「继续」直接进入第二章第 11 日（main.js 负责衔接与清空结束卡） */
+      return 'next';
     }
     return choice;
   }

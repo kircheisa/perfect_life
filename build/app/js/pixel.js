@@ -267,6 +267,49 @@ var PIX = (function () {
       pants: 'wood2', pants1: 'wood1', pants0: 'wood0',
       shoe: 'white2', shoe0: 'white0',
       hair: 'buzz', scarf: false, build: 'round'
+    },
+    /* 第二章新增：程序化占位，外形抓手取自 CHARACTERS.md 2、3 节，资产替换点保留 */
+    xiaolin: {
+      name: '小林老师', skin: SKIN_LIGHT, headW: 15, tw: 12,
+      top2: 'pink1', top3: 'white3', top1: 'pink0', top0: 'brick1',
+      pants: 'dusk1', pants1: 'dusk0', pants0: 'ink',
+      shoe: 'wood2', shoe0: 'wood0',
+      hair: 'bun', scarf: false, build: 'slim', floral: true
+    },
+    zhouwei: {
+      name: '周薇', skin: SKIN_LIGHT, headW: 16, tw: 12,
+      top2: 'chalk1', top3: 'white3', top1: 'khaki2', top0: 'khaki1',
+      pants: 'navy2', pants1: 'navy1', pants0: 'navy0',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'bob', scarf: false, build: 'slim'
+    },
+    letianyang: {
+      name: '乐天阳', skin: SKIN_TAN, headW: 17, tw: 16,
+      top2: 'green2', top3: 'green3', top1: 'green1', top0: 'green0',
+      pants: 'khaki2', pants1: 'khaki1', pants0: 'khaki0',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'buzz', scarf: false, build: 'round'
+    },
+    chenziang: {
+      name: '陈子昂', skin: SKIN_LIGHT, headW: 18, tw: 17,
+      top2: 'sys1', top3: 'sys2', top1: 'sys0', top0: 'metal0',
+      pants: 'dusk2', pants1: 'dusk1', pants0: 'dusk0',
+      shoe: 'white2', shoe0: 'white0',
+      hair: 'buzz', scarf: false, glasses: true, build: 'round'
+    },
+    sufu: {
+      name: '苏父', skin: SKIN_TAN, headW: 17, tw: 18,
+      top2: 'denim1', top3: 'denim2', top1: 'denim0', top0: 'navy0',
+      pants: 'navy1', pants1: 'navy0', pants0: 'ink',
+      shoe: 'wood0', shoe0: 'ink',
+      hair: 'short', scarf: false, build: 'broad', vest: true
+    },
+    jizhe: {
+      name: '记者', skin: SKIN_LIGHT, headW: 16, tw: 14,
+      top2: 'metal1', top3: 'metal2', top1: 'metal0', top0: 'ink',
+      pants: 'dusk1', pants1: 'dusk0', pants0: 'ink',
+      shoe: 'wood0', shoe0: 'ink',
+      hair: 'short', scarf: false, build: 'broad'
     }
   };
 
@@ -369,6 +412,28 @@ var PIX = (function () {
       g.rect(x0 + 3, 1, 5, 1, H2);
       g.rect(x0 + 1, 5, 2, 1, H2);
       g.rect(x0 + hw - 3, 5, 2, 1, H2);
+    } else if (h === 'bun') {
+      /* 丸子头：低发髻在脑后，额前留薄刘海 */
+      g.rect(x0 + 2, 0, hw - 4, 1, HB);
+      g.rect(x0 + 1, 1, hw - 2, 3, HB);
+      g.rect(x0, 2, hw, 3, HB);
+      g.rect(x0 + 3, 1, 5, 1, H2);
+      g.px(x0 + 5, 1, H3);
+      g.rect(x0 - 3, 0, 3, 4, HB);
+      g.rect(x0 - 4, 1, 2, 2, H2);
+      g.rect(x0 + 1, 5, 4, 2, HB);
+      g.rect(x0 + 6, 5, 4, 2, H2);
+      g.rect(x0 + 11, 5, 3, 2, HB);
+    } else if (h === 'bob') {
+      /* 蘑菇头长刘海：齐耳，两侧压到下颌 */
+      g.rect(x0 + 1, 0, hw - 2, 1, HB);
+      g.rect(x0, 1, hw, 4, HB);
+      g.rect(x0 - 1, 4, 2, 8, HB);
+      g.rect(x0 + hw - 1, 4, 2, 8, HB);
+      g.rect(x0 + 2, 5, 5, 3, HB);
+      g.rect(x0 + 7, 5, 5, 2, H2);
+      g.rect(x0 + 12, 5, 3, 3, HB);
+      g.px(x0 + 4, 1, H3);
     }
 
     /* 侧视：后脑补一块，避免「正面脸贴侧面」 */
@@ -494,6 +559,17 @@ var PIX = (function () {
     if (s.apron) {
       g.rect(tx + 2, tTop + 3, tw - 4, tH - 3, 'white2');
       g.vline(tx + 2, tTop + 3, tH - 3, 'white0');
+    }
+    if (s.floral) {                            /* 碎花衬衫：小点，不铺满 */
+      for (var fy = tTop + 3; fy < tTop + tH - 2; fy += 4) {
+        for (var fx = tx + 2; fx < tx + tw - 1; fx += 4) g.px(fx, fy, 'pink0');
+      }
+    }
+    if (s.vest) {                              /* 深蓝工装马甲：两侧各压一条 */
+      g.rect(tx, tTop, 3, tH, 'navy1');
+      g.rect(tx + tw - 3, tTop, 3, tH, 'navy1');
+      g.vline(tx + 2, tTop, tH, 'navy0');
+      g.vline(tx + tw - 3, tTop, tH, 'navy0');
     }
 
     /* ---- 手臂：袖比躯干暗一阶 + 内侧 1px 最深阶（L1 分离线） */
@@ -684,6 +760,17 @@ var PIX = (function () {
       g.vline(16, 39, 25, 'white0');
       g.rect(27, 39, 10, 4, 'white1');
     }
+    if (s.floral) {
+      for (var fy2 = 42; fy2 < 62; fy2 += 5) {
+        for (var fx2 = 8; fx2 < 56; fx2 += 6) g.px(fx2, fy2, 'pink0');
+      }
+    }
+    if (s.vest) {
+      g.rect(2, 39, 10, 25, 'navy1');
+      g.rect(52, 39, 10, 25, 'navy1');
+      g.vline(11, 39, 25, 'navy0');
+      g.vline(52, 39, 25, 'navy0');
+    }
     if (s.armband) {
       g.rect(52, 44, 8, 4, 'red1');
       g.hline(52, 45, 8, 'white2');
@@ -702,7 +789,9 @@ var PIX = (function () {
       long: [18, 26, 34, 40, 44, 46, 46, 46, 46],
       short: [18, 26, 34, 40, 44, 46, 46, 46],
       bald: [18, 26, 32, 36, 38, 38],
-      gray: [18, 26, 34, 40, 44, 46, 46, 46, 46]
+      gray: [18, 26, 34, 40, 44, 46, 46, 46, 46],
+      bun: [18, 26, 34, 40, 44, 46, 46, 46, 46],
+      bob: [18, 26, 34, 42, 46, 48, 48, 48, 48]
     };
     var dome = domeMap[h] || domeMap.short;
     var top = (h === 'buzz' || h === 'bald') ? 2 : 0;
@@ -793,6 +882,24 @@ var PIX = (function () {
       g.rect(24, 9, 9, 2, H2);
       g.rect(32, 9, 8, 3, HB);
       g.rect(11, 15, 3, 5, HB); g.rect(50, 15, 3, 5, HB);
+    } else if (h === 'bun') {
+      g.rect(12, 8, 3, 8, HB); g.rect(49, 8, 3, 8, HB);
+      g.rect(14, 9, 10, 3, HB);
+      g.rect(24, 9, 9, 2, H2);
+      g.rect(32, 9, 8, 3, HB);
+      /* 脑后发髻 */
+      g.rect(28, 0, 8, 5, HB);
+      g.rect(29, 1, 5, 3, H2);
+      g.px(31, 2, H3);
+    } else if (h === 'bob') {
+      g.rect(9, 8, 4, 16, HB);
+      g.rect(51, 8, 4, 16, HB);
+      g.vline(12, 8, 16, H2);
+      g.vline(51, 8, 16, H2);
+      g.rect(13, 9, 11, 3, HB);
+      g.rect(23, 9, 9, 2, H2);
+      g.rect(31, 9, 10, 4, HB);
+      g.px(41, 12, 'pink1');
     }
   }
 
@@ -857,8 +964,10 @@ var PIX = (function () {
   /* ---------------- 道具（脚点为锚，底部中心对齐） ---------------- */
 
   function prop(id, variant) {
-    var W = { podium: 80, table: 84, desk: 76, counter: 140, lamp: 40, chart: 40, backdoor: 60, hoop: 76, bench: 76, shelf: 96, bed: 88 }[id] || 64;
-    var H = { podium: 46, table: 40, desk: 40, counter: 96, lamp: 100, chart: 46, backdoor: 84, hoop: 96, bench: 24, shelf: 104, bed: 36 }[id] || 48;
+    var W = { podium: 80, table: 84, desk: 76, counter: 140, lamp: 40, chart: 40, backdoor: 60, hoop: 76, bench: 76, shelf: 96, bed: 88,
+      tv: 36, centerline: 24, watermelon: 26, duty: 26, trash: 18, seatmap: 20, notice2: 38, sign501: 18, gate: 60 }[id] || 64;
+    var H = { podium: 46, table: 40, desk: 40, counter: 96, lamp: 100, chart: 46, backdoor: 84, hoop: 96, bench: 24, shelf: 104, bed: 36,
+      tv: 30, centerline: 6, watermelon: 14, duty: 20, trash: 26, seatmap: 14, notice2: 28, sign501: 14, gate: 60 }[id] || 48;
     var cv = newCanvas(W + 8, H + 8);
     var g = cv.getContext('2d');
     g.imageSmoothingEnabled = false;
@@ -1021,6 +1130,80 @@ var PIX = (function () {
       r(-34, -32, 22, 7, C.white1);
       r(-34, -32, 22, 2, C.white3);
       r(10, -30, 24, 4, C.white0);
+    } else if (id === 'tv') {
+      /* 老电视：木壳 + 灰屏 + 两根天线 */
+      r(-17, -28, 34, 24, C.wood1);
+      r(-15, -26, 30, 20, C.metal0);
+      r(-12, -23, 24, 14, C.glass1);
+      r(-12, -23, 24, 2, C.glass2);
+      r(-6, -4, 12, 4, C.wood0);
+      r(-14, 0, 28, 2, C.wood0);
+      r(-2, -34, 1, 7, C.metal2);
+      r(1, -33, 1, 6, C.metal1);
+      r(-8, -36, 12, 2, C.metal2);
+    } else if (id === 'centerline') {
+      /* 球场中线：地面白漆，四段断开 */
+      for (var cl = 0; cl < 4; cl++) r(-12 + cl * 7, -2, 4, 2, C.white2);
+    } else if (id === 'watermelon') {
+      /* 冰西瓜：半个瓜 + 报纸垫底 */
+      r(-13, -6, 26, 6, C.white1);
+      r(-12, -6, 24, 1, C.ink);
+      r(-9, -11, 18, 6, C.green2);
+      r(-9, -11, 18, 1, C.green3);
+      r(-7, -13, 14, 2, C.red1);
+      r(-5, -13, 2, 1, C.ink);
+    } else if (id === 'duty') {
+      /* 值日表：一张纸，格子与擦痕 */
+      r(-13, -20, 26, 20, C.white1);
+      r(-13, -20, 26, 2, C.white0);
+      r(-11, -16, 22, 1, C.sys2);
+      for (var dy = 0; dy < 4; dy++) r(-11, -12 + dy * 3, 22, 1, C.metal1);
+      r(-9, -13, 6, 1, C.red2);
+    } else if (id === 'trash') {
+      /* 垃圾桶：铁皮桶 + 桶沿一圈灰 */
+      r(-9, -22, 18, 22, C.metal1);
+      r(-9, -22, 18, 2, C.metal2);
+      r(-11, -24, 22, 3, C.metal2);
+      r(-11, -24, 22, 1, C.metal3);
+      r(-7, -18, 14, 1, C.metal0);
+      r(-7, -10, 14, 1, C.metal0);
+      r(-2, -26, 4, 2, C.metal0);
+    } else if (id === 'seatmap') {
+      /* 座位表：小纸片，两列格子 */
+      r(-10, -14, 20, 14, C.white1);
+      r(-10, -14, 20, 1, C.white0);
+      for (var sy = 0; sy < 3; sy++) {
+        for (var sx = 0; sx < 2; sx++) r(-8 + sx * 8, -11 + sy * 3, 6, 2, C.sys2);
+      }
+    } else if (id === 'notice2') {
+      /* 公告栏：木框 + 贴纸 */
+      r(-19, -28, 38, 28, C.wood2);
+      r(-17, -26, 34, 24, C.wood4);
+      r(-14, -23, 14, 10, C.white2);
+      r(2, -23, 12, 8, C.white1);
+      r(-14, -10, 28, 7, C.red1);
+      r(-12, -8, 24, 1, C.white3);
+      r(-12, -6, 18, 1, C.white3);
+    } else if (id === 'sign501') {
+      /* 501 门牌：掉漆缺一笔 */
+      r(-9, -14, 18, 14, C.metal2);
+      r(-7, -12, 14, 10, C.white1);
+      r(-4, -9, 2, 5, C.ink);
+      r(0, -9, 3, 1, C.ink);
+      r(0, -4, 3, 1, C.ink);
+      r(4, -9, 1, 5, C.wood3);
+      r(-9, -14, 6, 2, C.wood2);
+    } else if (id === 'gate') {
+      /* 传达室窗口：半开的木窗 + 窗台 */
+      r(-30, -58, 60, 46, C.wallS2);
+      r(-26, -54, 52, 38, C.glass1);
+      r(-26, -54, 52, 2, C.glass2);
+      r(-2, -54, 2, 38, C.wood3);
+      r(-26, -34, 52, 2, C.wood3);
+      r(-30, -12, 60, 4, C.wood2);
+      r(-30, -8, 60, 2, C.wood1);
+      r(-18, -50, 14, 10, C.white1);
+      r(-18, -50, 14, 1, C.white0);
     }
     return cv;
   }

@@ -93,7 +93,9 @@ var UI = (function () {
     '温书瑶': 'wenshuyao', '爸爸': 'baba', '妈妈': 'mama', '王建国': 'wang',
     '老大爷': 'laodaye', '黑壮男生': 'classmate', '同学': 'classmate',
     '向文杰': 'classmate', '李博': 'classmate', '侯建': 'classmate',
-    '刘老师': 'wang', '赵永刚': 'wang', '老李': 'laodaye', '苏父': 'baba'
+    '刘老师': 'wang', '赵永刚': 'wang', '老李': 'laodaye',
+    '小林老师': 'xiaolin', '周薇': 'zhouwei', '乐天阳': 'letianyang',
+    '陈子昂': 'chenziang', '苏父': 'sufu', '记者': 'jizhe'
   };
 
   var faceCv = null;
