@@ -2065,7 +2065,7 @@
     "acceptance": "design/CHAPTER3_DESIGN.md",
     "note": "第三章第 19–27 日：61 个主干节点、36 条增补节拍、16 处关键抉择、两处 immutable 完美时刻、四个小游戏与十一月月结全部接入。正式资产已接入 build/app：医务室四层底图（上午／傍晚）、8 套行走、5 人 × 4 表情胸像、19 格道具，脚点带／走位／存档格式未变。T-CH3-01～10 已定稿并落地；五轮自动跑通（原著 55.2 硬币／62 公里／时刻 4/4／班级总分 −3；逆向 37.2／34／2-4；第三支拔河负；知书达理跑到月结；无契约轮）＋存档回退三例＋七屏走位＋四视口＋性能。本轮 11 条 BLOCKED 复跑清零：第三章 73 PASS／6 SKIP／0 BLOCKED／0 FAIL。",
     "build": {
-      "commit": "PENDING",
+      "commit": "3b296b9",
       "path": "build/app/",
       "bundleBytes": 811016,
       "byteBasis": "raw（gzip 361052）"
