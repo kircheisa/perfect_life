@@ -592,8 +592,8 @@ var SceneArt = (function () {
 
   /* ---------- 医务室与门口长廊（第三章唯一新底图，CHAPTER3_DESIGN 5.1） ----------
      门框在 x=336–344，左为室内（病床、药柜、搪瓷弯盘），右为门外长廊（长椅）。
-     资产替换点：出图后把 scene-infirmary-layer-{far,mid,floor,fore}.png 放进
-     assets/scenes/，在 sceneassets.js 的 PREFIX 里加 infirmary: 'infirmary' 即顶掉本占位。 */  function infirmary(variant) {
+     ART_DIRECTION 20.1／20.2 的四层 PNG 已入 assets/scenes/ 并在 sceneassets.js 的
+     PREFIX 里登记为 infirmary，运行时优先用 PNG；本函数只在 PNG 缺失时兜底。 */  function infirmary(variant) {
     var evening = variant === 'evening' || variant === 'dusk' || variant === 'sunset';
     var far = layer();
     var mid = layer();

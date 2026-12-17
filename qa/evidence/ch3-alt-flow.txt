@@ -103,7 +103,7 @@
 [结束] 第 27 日；抉择 33 项
 [结束] 第 27 日；抉择 33 项
 
-截图：CH3-D19-01-chrome-1366x768-keyboard.png、CH3-D20-04-chrome-1366x768-keyboard.png、CH3-D23-01-chrome-1366x768-keyboard.png、CH3-D26-05-chrome-1366x768-keyboard.png、CH3-D27-07-chrome-1366x768-keyboard.png
+截图：CH3-D19-01-chrome-1366x768-keyboard.png、CH3-D23-01-chrome-1366x768-keyboard.png、CH3-D27-07-chrome-1366x768-keyboard.png、CH3-D27-11-chrome-1366x768-keyboard.png
 末状态：{
  "day": 27,
  "chapter": 3,
@@ -201,6 +201,17 @@
   "安慰": "我帮你跑"
  },
  "goal": "arts",
+ "changes": [
+  "拔河胜：记分牌追回三分，落后七分",
+  "决赛：14 秒 4；未拿第一",
+  "接力：未追平（命中 4 / 4 · B+）",
+  "推理：顺序摆错，只认「不小心的」",
+  "安慰：下次我帮你跑；楚涵雅：在意度 15（略感嫌弃）",
+  "终场：总分未追上（不显示具体分差）",
+  "当日打卡：硬币 +0.1、经验 +1",
+  "第27日结束",
+  "任务「少年意气强体魄」未达成"
+ ],
  "runs": [
   "19",
   "20",
@@ -214,3 +225,4 @@
  ],
  "schema": 3
 }
+未捕获异常：[]

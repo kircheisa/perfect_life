@@ -6,7 +6,8 @@
    场景沿用第一、二章引擎：2.5D 舞台、四向走位、脚点 y 排序、HD2D 四层底图、每日日初快照。
    61 个主干节点（D19-01～D27-11）、36 条增补节拍（D19-A01～D27-A05）、16 处关键抉择、
    两个 immutable 完美时刻（D22-03 递纸巾、D27-10 拉勾）、4 种小游戏与十一月月结。
-   新场景（医务室）与新角色暂用程序化占位，资产替换点写在 scenes.js／pixel.js 注释里。 */
+   新场景（医务室）与新角色已接入 ART_DIRECTION 第 20 节的正式资产（四层底图、8 套行走、
+   5 人 × 4 表情胸像、19 格道具）；程序化底图与角色只在图片加载失败时兜底。 */
 
 var Chapter3 = (function () {
 
@@ -48,6 +49,18 @@ var Chapter3 = (function () {
   function relLine(name) {
     var s = State.score(name);
     return s === null ? State.relText(name) : State.relText(name) + '（' + s + '）';
+  }
+
+  /* T-CH3-01 已定：阶段 3 是顶档、内部不再分档。同档 +1 不再升档，日志记
+     「已在上限、数值不变」，反馈由各节点的回声道具（袖章、纱布、糖纸）承担。 */
+  function relChu(d, target, label, extra) {
+    var before = State.stage('chu');
+    var after = State.rel('chu', d, target);
+    var line = (d > 0 && after === before && before >= 3)
+      ? label + '：楚涵雅已在上限、数值不变（在意度 60）'
+      : label + '；' + State.relLog('chu');
+    State.log(line + (extra ? '；' + extra : ''));
+    return after;
   }
 
   function hasItem(name) {
@@ -721,8 +734,7 @@ var Chapter3 = (function () {
     if (plan === 0) {
       State.flag('方案', '结伴');
       State.flag('约定', '结伴');
-      State.rel('chu', 1, 3);
-      State.log('河堤：结伴走路上学；' + State.relLog('chu'));
+      relChu(1, 3, '河堤：结伴走路上学');
       await UI.script([
         { who: '方洛', text: '早晚各一公里，比你现在这样有用。' },
         { who: '方洛', text: '……不如一起走路上学。' },
@@ -740,8 +752,7 @@ var Chapter3 = (function () {
     } else if (plan === 1) {
       State.flag('方案', '别空腹');
       State.flag('约定', '无');
-      State.rel('chu', 1, 2);
-      State.log('河堤：只劝别空腹；' + State.relLog('chu'));
+      relChu(1, 2, '河堤：只劝别空腹');
       await UI.script([
         { who: '方洛', text: '别空腹跑就行。' },
         { nar: '她点了一下头，没有接话。' }
@@ -1070,8 +1081,7 @@ var Chapter3 = (function () {
     ]);
     if (help === 0) {
       State.flag('送医', '背');
-      State.rel('chu', 1, 3);
-      State.log('背她去医务室；' + State.relLog('chu'));
+      relChu(1, 3, '背她去医务室');
       await UI.script([
         { who: '楚涵雅', text: '不用。' },
         { nar: '你已经蹲下了。她停了一下，趴上来。' },
@@ -1113,8 +1123,7 @@ var Chapter3 = (function () {
     ]);
     if (med === 0) {
       State.flag('清创', '碘伏');
-      State.rel('chu', 1, 3);
-      State.log('清创用碘伏；' + State.relLog('chu'));
+      relChu(1, 3, '清创用碘伏');
       await UI.script([
         { nar: '她只皱了一下眉。' },
         { who: '楚涵雅', text: '这个不疼。' }
@@ -1145,8 +1154,7 @@ var Chapter3 = (function () {
     ]);
     if (promise === 0) {
       State.flag('承诺', '最后一棒');
-      State.rel('chu', 1, 3);
-      State.log('承诺：最后一棒还有我；' + State.relLog('chu'));
+      relChu(1, 3, '承诺：最后一棒还有我');
       await UI.script([
         { who: '楚涵雅', text: '虚伪。', mood: 'angry' },
         { nar: '说完她别过脸。过了一会儿，才又转回来。' },
@@ -1154,8 +1162,7 @@ var Chapter3 = (function () {
       ]);
     } else if (promise === 1) {
       State.flag('承诺', '尽力');
-      State.rel('chu', 1, 3);
-      State.log('承诺：尽力就好；' + State.relLog('chu'));
+      relChu(1, 3, '承诺：尽力就好');
       await UI.script([
         { nar: '她愣了一下，点了一下头。' }
       ]);
@@ -1670,9 +1677,8 @@ var Chapter3 = (function () {
     ]);
     if (share === 0) {
       State.flag('分糖', '给楚');
-      State.rel('chu', 1, 3);
       State.rel('qing', 1, 3);
-      State.log('分糖：递给楚涵雅；' + State.relLog('chu') + '；' + State.relLog('qing'));
+      relChu(1, 3, '分糖：递给楚涵雅', State.relLog('qing'));
       await UI.script([
         { nar: '她接过去，又别扭地要掰没咬过的那半截。' },
         { who: '苏小晴', text: '见者有份！' },
@@ -1730,8 +1736,7 @@ var Chapter3 = (function () {
       ]);
       if (block === 0) {
         State.flag('挡开', '挡');
-        State.rel('chu', 1, 3);
-        State.log('挡开撞击；' + State.relLog('chu'));
+        relChu(1, 3, '挡开撞击');
         await UI.script([
           { nar: '你侧过去挡了一下。肘上擦伤，淡红一片。' },
           { nar: '她踉跄了两步，没有倒。一班第二，落后半秒。' },
@@ -1842,8 +1847,7 @@ var Chapter3 = (function () {
     ]);
     if (comfort === 0) {
       State.flag('安慰', '新约定');
-      State.rel('chu', 1, 3);
-      State.log('安慰：提出来年再赢二班；' + State.relLog('chu'));
+      relChu(1, 3, '安慰：提出来年再赢二班');
       await UI.script([
         { who: '方洛', text: '明年，我们再赢二班一次。' },
         { nar: '她抬起头，看了你很久。' },
@@ -1853,8 +1857,7 @@ var Chapter3 = (function () {
       await awardMomentFour();
     } else if (comfort === 1) {
       State.flag('安慰', '陪蹲');
-      State.rel('chu', 1, 3);
-      State.log('安慰：陪她蹲着；' + State.relLog('chu'));
+      relChu(1, 3, '安慰：陪她蹲着');
       await UI.script([
         { nar: '你蹲在她旁边，什么也没说。' },
         { nar: '过了很久，她先把手伸出来。' },
@@ -1885,6 +1888,17 @@ var Chapter3 = (function () {
       { nar: '挂历翻到十二月。期末那格还没圈。' },
       { inner: '还有一个月。' }
     ]);
+    /* T-CH3-03 已定：记分牌只显示三条锚点（−10／−7／−3），不做逐项加总；
+       非原著路线（拔河负或决赛未第一）不显示终场具体分差。 */
+    if (State.get('拔河') === '胜' && State.get('决赛') === '第一') {
+      State.flag('分差', '-3');
+      State.log('终场：二班领先三分（记分牌第三条锚点）');
+      await UI.script([
+        { nar: '夜里电视的体育快讯滚过一行：班级总分，二班领先三分。' }
+      ]);
+    } else {
+      State.log('终场：总分未追上（不显示具体分差）');
+    }
     await dayEnd(27);
     await monthEnd();
     /* 结束卡由 main.js 的 playChapter 统一出一次，避免重复弹面板 */
@@ -1972,6 +1986,7 @@ var Chapter3 = (function () {
         ['百米测试', State.get('测试成绩') || '—'],
         ['决赛', (State.get('决赛') || '—') + (State.get('提神糖') === '用掉' ? '（提神糖）' : '')],
         ['接力', (State.get('接力') || '—') + ' · 一班第二 · 二班总分胜'],
+        ['班级总分', State.get('分差') === '-3' ? '二班领先 3 分' : '总分未追上'],
         ['拔河', State.get('拔河') || '—'],
         ['硬币', State.s.wallet.coin.toFixed(1)],
         ['钢镚', UI.changeText(State.s.wallet.change)],
@@ -1990,7 +2005,11 @@ var Chapter3 = (function () {
       body:
         '<p class="panel-note">第 19–27 日已接入：期末赌约、战书与报名、河堤、结伴上学与时刻三、体育课与清创、校门受挫、前夜、运动会上午与围堵、运动会下午与长廊拉勾。</p>' +
         '<p class="panel-note">状态已写入浏览器本地：每日日初快照（含第 26、27 日两个键）、任务链、月目标、称呼、硬币与钢镚、时刻 2/4→4/4、19 个演出级标记。</p>' +
-        '<p class="panel-note">未做：第四章（第二十八至三十一日）、医务室正式底图、8 名新角色与 16 件道具的正式美术、音频、回忆录界面（第二十八日解锁）。</p>',
+        '<p class="panel-note">美术已接入：医务室四层底图（上午／傍晚）、8 套行走（6 帧走 + 4 帧待机）、5 人 × 4 表情胸像、19 格道具；脚点带、走位与存档格式未变。</p>' +
+        (State.s.monthGoal === 'arts'
+          ? '<p class="panel-note">十一月目标「德艺双馨」只记进度（练琴 ' + State.s.piano + ' / 8）：达成与奖励待第二十八日结课考判定。</p>'
+          : '') +
+        '<p class="panel-note">未做：第四章（第二十八至三十一日）、音频、回忆录界面（第二十八日解锁）。</p>',
       actions: [
         { text: '回到标题', value: 'title' },
         { text: '回到第二十七日开头', value: 'replay' }

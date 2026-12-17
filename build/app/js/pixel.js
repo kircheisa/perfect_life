@@ -312,8 +312,8 @@ var PIX = (function () {
       hair: 'short', scarf: false, build: 'broad'
     },
     /* 第三章新增：程序化占位（四向 6 走 + 4 待机、64×64 胸像同源），
-       外形抓手取自 design/CHARACTERS.md 2、3 节。资产替换点：
-       出图后把 320×192 行走图挂到 sceneassets.js 的 CHAR3，胸像挂到 ch3 图集即可。 */
+       外形抓手取自 design/CHARACTERS.md 2、3 节。ART_DIRECTION 20.3／20.4 出图后，
+       行走图已挂到 sceneassets.js 的 CHAR、胸像挂到 bust3 图集；这里的占位只在图片加载失败时兜底。 */
     liuhuaijin: {
       name: '刘怀瑾', skin: SKIN_LIGHT, headW: 15, tw: 12,
       top2: 'navy2', top3: 'navy3', top1: 'navy1', top0: 'navy0',
@@ -1261,14 +1261,25 @@ var PIX = (function () {
 
   var BUSTS = {};
   var BUST_ROWS = { xiaolin: 0, zhouwei: 1, letianyang: 2, chenziang: 3, sufu: 4 };
+  /* 第三章胸像图集（ART_DIRECTION 20.4）：5 列 × 4 行，出图 key pe／doc 对应游戏 key tiyu／xiaoyi */
+  var BUST3_ROWS = { liuhuaijin: 0, wangyi: 1, tiyu: 2, xiaoyi: 3, zhaofeiyang: 4 };
   var BUST_MOODS = { calm: 0, smile: 1, angry: 2, cry: 3 };
 
   function bustSprite(key, mood) {
-    var img = assetSheet('bust');
-    if (!img) return null;
-    var row = BUST_ROWS[key];
-    if (row === undefined) return null;
-    var col = BUST_MOODS[mood] === undefined ? 0 : BUST_MOODS[mood];
+    var row = -1, col = -1, img;
+    var m = BUST_MOODS[mood] === undefined ? 0 : BUST_MOODS[mood];
+    if (BUST_ROWS[key] !== undefined) {
+      /* 第二章图集：4 列表情 × 5 行人物 */
+      img = assetSheet('bust');
+      row = BUST_ROWS[key];
+      col = m;
+    } else if (BUST3_ROWS[key] !== undefined) {
+      /* 第三章图集：5 列人物 × 4 行表情（ART_DIRECTION 20.4） */
+      img = assetSheet('bust3');
+      row = m;
+      col = BUST3_ROWS[key];
+    }
+    if (!img || row < 0) return null;
     var cv = newCanvas(64, 64);
     var g = cv.getContext('2d');
     g.imageSmoothingEnabled = false;
@@ -1293,20 +1304,36 @@ var PIX = (function () {
   };
 
   function propSprite(id) {
-    var spec = PROP_SHEET[id];
-    var img = assetSheet('prop');
-    if (!spec || !img) return null;
-    var idx = spec[0], w = spec[1], h = spec[2];
-    var cv = newCanvas(w + 8, h + 8);
-    var g = cv.getContext('2d');
-    g.imageSmoothingEnabled = false;
-    g.drawImage(img, (idx % 4) * 48, Math.floor(idx / 4) * 48, 48, 48, 4, 4, w, h);
-    return cv;
+    var img = assetSheet('prop'), spec = PROP_SHEET[id];
+    if (spec && img) {
+      var idx = spec[0], w = spec[1], h = spec[2];
+      var cv = newCanvas(w + 8, h + 8);
+      var g = cv.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      g.drawImage(img, (idx % 4) * 48, Math.floor(idx / 4) * 48, 48, 48, 4, 4, w, h);
+      return cv;
+    }
+    /* 第三章图集：格内已是 5.3 的原生尺寸，按 1:1 取格；锚点仍是格底中点 (24,44) */
+    img = assetSheet('prop3');
+    var idx3 = PROP3_SHEET[id];
+    if (idx3 === undefined || !img) return null;
+    var cv3 = newCanvas(56, 48);
+    var g3 = cv3.getContext('2d');
+    g3.imageSmoothingEnabled = false;
+    g3.drawImage(img, (idx3 % 5) * 48, Math.floor(idx3 / 5) * 48, 48, 48, 4, 0, 48, 48);
+    return cv3;
   }
 
-  /* 第三章新增道具（CHAPTER3_DESIGN 5.3 的 16 件 + 场景件）：一律小尺寸程序化占位。
-     资产替换点：出图后按 48×48 等格入 assets/ch3/prop-ch3-sheet.png，
-     在 PROP_SHEET 里登记 [格号, 宽, 高] 即可顶掉这里的占位。 */
+  /* 第三章 19 格道具图集（ART_DIRECTION 20.4）：5 列 × 4 行，锚点是格底中点；
+     16 件新增落成 19 格（水煮蛋／蛋壳、两块钱／一块五、纱布／棉签分格）。 */
+  var PROP3_SHEET = {
+    egg: 0, eggshell: 1, signup: 2, bao: 3, wrist: 4, shoes: 5, tissue: 6, money: 7,
+    money15: 8, soymilk: 9, stopwatch: 10, flag: 11, iodine: 12, gauze: 13, cotton: 14,
+    cheerpaper: 15, plum: 16, baton: 17, rope: 18
+  };
+
+  /* 第三章道具（CHAPTER3_DESIGN 5.3）：已接入 ART_DIRECTION 20.4 的 19 格图集
+     （见 PROP3_SHEET）；未出图的场景件（记分牌、病床、主席台等）仍用下面的程序化占位。 */
   var NEW_PROP = {
     signup:      { w: 18, h: 14, s: 'paper', a: 'white2', b: 'sys2' },
     backwindow:  { w: 40, h: 44, s: 'window', a: 'glass0', b: 'wood2' },

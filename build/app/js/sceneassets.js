@@ -19,7 +19,8 @@ var SceneAssets = (function () {
     schoolroute: 'schoolroute',
     contest: 'contest',
     room501: 'room501',
-    classroom2: 'classroom-autumn'
+    classroom2: 'classroom-autumn',
+    infirmary: 'infirmary'
   };
   /* AD-126：默认左上主光；窗侧逆光的场景在这里登记，后处理据此压暗角、加右侧暖边 */
   var MAIN_LIGHT = {
@@ -32,7 +33,10 @@ var SceneAssets = (function () {
     walk: 'assets/ch2/char-ch2-walk-sheet.png',
     bust: 'assets/ch2/char-ch2-bust-sheet.png',
     prop: 'assets/ch2/prop-ch2-sheet.png',
-    fangluo: 'assets/ch2/char-fangluo-walk6-idle4.png'
+    fangluo: 'assets/ch2/char-fangluo-walk6-idle4.png',
+    /* 第三章：5 人 × 4 表情胸像图集与 19 格道具图集（ART_DIRECTION 20.4） */
+    bust3: 'assets/ch3/char-ch3-busts-64x64-sheet.png',
+    prop3: 'assets/ch3/prop-ch3-sheet.png'
   };
   /* 19.1／19.5：16 名角色各一张 320×192（四向 × 6 走 + 4 待机），按游戏 key 索引。
      19.6 修正版已覆盖 11 张旧图的左向列；baba／mama／wang／laodaye／classmate 为 19.5 新增。 */
@@ -52,7 +56,16 @@ var SceneAssets = (function () {
     mama: 'assets/chars/char-mama-walk6-idle4-320x192.png',
     wang: 'assets/chars/char-wangjianguo-walk6-idle4-320x192.png',
     laodaye: 'assets/chars/char-laodaye-walk6-idle4-320x192.png',
-    classmate: 'assets/chars/char-tongxue-walk6-idle4-320x192.png'
+    classmate: 'assets/chars/char-tongxue-walk6-idle4-320x192.png',
+    /* 第三章 8 套（ART_DIRECTION 20.3）：出图 key 与游戏 key 的差异只有体育老师 pe→tiyu、校医 doc→xiaoyi */
+    liuhuaijin: 'assets/chars/char-liuhuaijin-walk6-idle4-320x192.png',
+    wangyi: 'assets/chars/char-wangyi-walk6-idle4-320x192.png',
+    tiyu: 'assets/chars/char-pe-walk6-idle4-320x192.png',
+    xiaoyi: 'assets/chars/char-doc-walk6-idle4-320x192.png',
+    zhaofeiyang: 'assets/chars/char-zhaofeiyang-walk6-idle4-320x192.png',
+    dongdali: 'assets/chars/char-dongdali-walk6-idle4-320x192.png',
+    zhouxiaohu: 'assets/chars/char-zhouxiaohu-walk6-idle4-320x192.png',
+    sunhao: 'assets/chars/char-sunhao-walk6-idle4-320x192.png'
   };
   var LAYERS = ['far', 'mid', 'floor', 'fore'];
   var imgs = {};

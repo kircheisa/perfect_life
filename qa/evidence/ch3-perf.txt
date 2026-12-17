@@ -1,6 +1,6 @@
 # 第三章性能与冷启动（CH3-SM-04 / CH3-P-02）
-Chromium headless 1366×768，本地 http.server 同机；build/app 首包 raw 767,125 B / gzip 328,450 B（113 个文件，无新增 PNG）。
-冷启动（导航开始 → 素材就绪并出第一帧）：134 ms（页面导航到可交互墙钟 140 ms）
+Chromium headless 1366×768，本地 http.server 同机；build/app 首包 raw 811,016 B / gzip 361,052 B（127 个文件，含第三章 14 张 PNG）。
+冷启动（导航开始 → 素材就绪并出第一帧）：81 ms（页面导航到可交互墙钟 93 ms）
 常规帧率：61 FPS
 4× CPU 降速帧率：61 FPS
 判定：可交互 ≤5 s；4× 降速 ≥30 FPS。

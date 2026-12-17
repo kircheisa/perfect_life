@@ -3,10 +3,10 @@ Chromium headless 1366×768；每屏各走左右上下四向，记录脚点是�
 
 ## classroom3（autumn）
 脚点带 x 96–866 / y 368–504；出口 2 个
-  right → (454,478) 在带内 x:true y:true
-  left → (303,478) 在带内 x:true y:true
-  up → (303,368) 在带内 x:true y:true
-  down → (303,504) 在带内 x:true y:true
+  right → (451,478) 在带内 x:true y:true
+  left → (300,478) 在带内 x:true y:true
+  up → (300,368) 在带内 x:true y:true
+  down → (300,504) 在带内 x:true y:true
 截图：CH3-V-classroom3-chrome-1366x768-keyboard.png
 
 ## gate3（morning）

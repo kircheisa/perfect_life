@@ -67,7 +67,7 @@
 [结束] 第 25 日；抉择 18 项
 [结束] 第 25 日；抉择 18 项
 
-截图：CH3-D19-01-chrome-1366x768-keyboard.png、CH3-D20-04-chrome-1366x768-keyboard.png、CH3-D22-01-chrome-1366x768-keyboard.png、CH3-D23-01-chrome-1366x768-keyboard.png
+截图：CH3-D19-01-chrome-1366x768-keyboard.png、CH3-D22-01-chrome-1366x768-keyboard.png、CH3-D23-01-chrome-1366x768-keyboard.png
 末状态：{
  "day": 25,
  "chapter": 3,

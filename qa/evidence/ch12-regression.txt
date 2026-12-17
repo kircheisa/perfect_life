@@ -1,0 +1,9 @@
+# 第一、二章共享像素层回归（pixel.js／sceneassets.js 改动前后对比）
+对比对象：HEAD 的 pixel.js／sceneassets.js（旧）vs 当前工作区（新）。同一 Chromium，1366×768。
+比对项：16 名一、二章角色 × 四向 × 10 帧（6 走 + 4 待机）＝ 640 帧；5 名第二章胸像 × 4 表情 = 20；31 件一、二章道具。
+合计 691 项，差异 0 项。
+旧版未捕获异常：[]
+新版未捕获异常：[]
+新版素材挂载：教室=false 医务室=true 刘怀瑾行走=true 胸像图集=true 道具图集=true
+判定：一、二章角色／胸像／道具逐帧哈希完全一致，共享像素层改动未回退前两章。
+视觉抽查：qa/shots/CH1-V-classroom-chrome-1366x768-keyboard.png、qa/shots/CH2-V-court2-chrome-1366x768-keyboard.png

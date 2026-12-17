@@ -3,7 +3,7 @@
   "status": "PASS",
   "generatedAt": "2026-12-17T19:15:00+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。",
+  "note": "第一章保持 140 PASS / 1 SKIP / 0 FAIL（C-09 仍 SKIP）；本轮另完成第二章定稿：四份补丁按序应用，16 张角色源图接入并修正左向，T-CH2-01～09 全部落地，9 项 BLOCKED 复跑清零，第二章 65 PASS / 19 SKIP / 0 BLOCKED / 0 FAIL。验收对象 build/app；Chrome 157 headless 1366×768 键盘；详见 qa/evidence/ch2-*.txt 与 qa/shots/CH2-*.png。 本轮补齐第三章灰盒：第 19–27 日 61 节点／36 节拍／16 抉择／2 时刻／4 小游戏／十一月月结；第三章 62 PASS／6 SKIP／11 BLOCKED／0 FAIL，待确认项 T-CH3-01～10。 本轮：第三章美术资产接入（医务室四层底图、8 套行走、20 张胸像、19 件道具）并落地 T-CH3-01～10 定稿口径；第三章 11 条 BLOCKED 复跑清零，73 PASS／6 SKIP／0 BLOCKED／0 FAIL；第一、二章用例结果未回退；另出 qa/evidence/ch12-regression.txt：共享像素层改动前后 691 项（640 帧行走 + 20 胸像 + 31 道具）逐帧哈希完全一致，并抽查第一、二章场景渲染。",
   "build": {
     "commit": "6bcfba7",
     "path": "build/app/",
@@ -2060,15 +2060,15 @@
   },
   "chapter3": {
     "chapter": 3,
-    "status": "BLOCKED",
-    "generatedAt": "2026-12-17T22:10:00+08:00",
+    "status": "PASS",
+    "generatedAt": "2026-12-17T20:10:54+08:00",
     "acceptance": "design/CHAPTER3_DESIGN.md",
-    "note": "第三章第 19–27 日灰盒：61 个主干节点、36 条增补节拍、16 处关键抉择、两处 immutable 完美时刻、四个小游戏与十一月月结全部接入。四轮自动跑通（原著 55.2 硬币／62 公里／时刻 4/4；逆向 37.2／34／2-4；第三支 40.2／62／4-4 且拔河负；知书达理轮跑到第 20 日），另加无契约轮（第 24 日泛泛批评跳过）与同组选择两次一致性、存档回退三例、七屏走位、四视口与性能取证。医务室底图为程序化占位，8 名新角色与 16 件道具为程序化占位并保留替换点。T-CH3-01～10 仍未拍板，所涉 11 条用例按设计 7 章规则标 BLOCKED，未标 PASS。",
+    "note": "第三章第 19–27 日：61 个主干节点、36 条增补节拍、16 处关键抉择、两处 immutable 完美时刻、四个小游戏与十一月月结全部接入。正式资产已接入 build/app：医务室四层底图（上午／傍晚）、8 套行走、5 人 × 4 表情胸像、19 格道具，脚点带／走位／存档格式未变。T-CH3-01～10 已定稿并落地；五轮自动跑通（原著 55.2 硬币／62 公里／时刻 4/4／班级总分 −3；逆向 37.2／34／2-4；第三支拔河负；知书达理跑到月结；无契约轮）＋存档回退三例＋七屏走位＋四视口＋性能。本轮 11 条 BLOCKED 复跑清零：第三章 73 PASS／6 SKIP／0 BLOCKED／0 FAIL。",
     "build": {
-      "commit": "2dd3fa3",
+      "commit": "PENDING",
       "path": "build/app/",
-      "bundleBytes": 767125,
-      "byteBasis": "raw（gzip 328450）"
+      "bundleBytes": 811016,
+      "byteBasis": "raw（gzip 361052）"
     },
     "runtime": {
       "browsers": [
@@ -2121,7 +2121,7 @@
         "evidence": [
           "qa/evidence/ch3-perf.txt"
         ],
-        "note": "首包 raw 767,125 B（gzip 328,450 B，113 个文件，无新增 PNG），远低于 15 MB；本地冷启动 134 ms（素材就绪并出第一帧），可交互 << 5 s。"
+        "note": "首包 raw 811,016 B（gzip 361,052 B，127 个文件，含第三章 14 张 PNG），远低于 15 MB；本地冷启动 81 ms（素材就绪并出第一帧），可交互 << 5 s。"
       },
       {
         "id": "CH3-D19-01",
@@ -2302,14 +2302,14 @@
       },
       {
         "id": "CH3-D23-01",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/evidence/ch3-alt-flow.txt",
           "qa/evidence/ch3-third-flow.txt",
           "qa/shots/CH3-D23-01-chrome-1366x768-keyboard.png"
         ],
-        "note": "A- 档实测报 14 秒 3、全班第一，无「天才」「碾压」旁白；B+ 档报 14 秒 4。判定受 T-CH3-04（公里示例数字）待确认，按 7 章规则标 BLOCKED。"
+        "note": "A- 档实测报 14 秒 3、全班第一（T-CH3-04 已定：第 23 日 50 公里升 A-）；B+ 档报 14 秒 4。档位阈值 30／50 与成绩表未动，无「天才」「碾压」旁白。"
       },
       {
         "id": "CH3-D23-02",
@@ -2450,13 +2450,13 @@
       },
       {
         "id": "CH3-D26-03",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/evidence/ch3-alt-flow.txt",
           "qa/evidence/ch3-third-flow.txt"
         ],
-        "note": "送稿（温 +1、广播念「一班来稿」+1 分）／自写（+2 分、温 0）／不管（温 −1）三条各跑到。数值口径受 T-CH3-06 待确认，按 7 章规则标 BLOCKED。"
+        "note": "加油稿按 STORY 的数值层执行（T-CH3-06 已定）：送稿（温 +1、广播念「一班来稿」+1 分）／自写（+2 分、温 0）／不管（温 −1）三条各跑到；素材包 B26-04 只保留演出层。"
       },
       {
         "id": "CH3-D26-04",
@@ -2481,22 +2481,22 @@
       },
       {
         "id": "CH3-D26-06",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/evidence/ch3-alt-flow.txt",
           "qa/evidence/ch3-third-flow.txt"
         ],
-        "note": "第 26 日结束时不弹「今晚」例行、不写当晚作业，直接淡入第 27 日「午后 · 操场」。日末口径受 T-CH3-07 待确认，按 7 章规则标 BLOCKED。"
+        "note": "第 26 日结束时不弹「今晚」例行、不写当晚作业，直接淡入第 27 日「午后 · 操场」；存档 26／27 两键同日（11 月 27 日），过场结算、日末、例行、打卡只在第 27 日各一次（T-CH3-07 已定）。"
       },
       {
         "id": "CH3-D27-01",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/evidence/ch3-third-flow.txt"
         ],
-        "note": "胜（三次抓住两次，原著轮／第三支未命中两次为负）：追回 3 分、分差 −7；负：分差 −10 不变。三分口径受 T-CH3-03 待确认，标 BLOCKED。"
+        "note": "胜（三次抓住两次）：记分牌追回 3 分、分差 −7；负：分差 −10 不变；终场只在原著路线（拔河胜＋决赛第一）显示 −3，非原著只写「总分未追上」。记分牌只显示 −10／−7／−3 三条锚点，不做逐项加总（T-CH3-03 已定）。"
       },
       {
         "id": "CH3-D27-02",
@@ -2508,22 +2508,22 @@
       },
       {
         "id": "CH3-D27-03",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-third-flow.txt",
           "qa/evidence/ch3-alt-flow.txt"
         ],
-        "note": "不带糖 A- 档 13 秒 6 仍第一（第三支，报项为千米）；B+ 档不带道具 14 秒 4 输给 13 秒 7，任务未达成并月结记。跳远／千米同一成绩表受 T-CH3-10 待确认，标 BLOCKED。"
+        "note": "不带糖 A- 档 13 秒 6 仍第一（第三支，报项为千米）；B+ 档不带道具 14 秒 4 输给 13 秒 7，任务未达成并月结记。跳远／千米同一成绩表、第一同样追回 3 分（T-CH3-10 已定），接力名次不受报名项目影响。"
       },
       {
         "id": "CH3-D27-04",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/evidence/ch3-alt-flow.txt",
           "qa/evidence/ch3-third-flow.txt"
         ],
-        "note": "给楚（楚 +1、晴 +1，苏小晴掰成三块各吃各的）／给苏（晴 +1）／收起（0）三条各跑到。数值层级受 T-CH3-06 待确认，标 BLOCKED。"
+        "note": "给楚（楚 +1、晴 +1，苏小晴掰成三块各吃各的）／给苏（晴 +1）／收起（0）三条各跑到；分糖为关键抉择，素材包 B27-03 只保留「谁拿哪块」的演出层（T-CH3-06 已定）。"
       },
       {
         "id": "CH3-D27-05",
@@ -2584,12 +2584,12 @@
       },
       {
         "id": "CH3-D27-11",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/shots/CH3-D27-11-chrome-1366x768-keyboard.png"
         ],
-        "note": "月结面板齐全：任务、月目标与进度、百米测试 14 秒 3、决赛第一（提神糖）、接力追平、拔河胜、硬币 55.2、钢镚 7 元、四人称呼、时刻 4/4、评语；结束卡可恢复。德艺双馨「奖励延后」受 T-CH3-02 待确认，标 BLOCKED。"
+        "note": "月结面板齐全：任务、月目标与进度、班级总分（原著路线二班领先 3 分／其余「总分未追上」）、百米测试 14 秒 3、决赛第一（提神糖）、接力追平、拔河胜、硬币 55.2、钢镚 7 元、四人称呼、时刻 4/4、评语；结束卡可恢复。德艺双馨只记「练琴 x/8 · 待结课考」，不判达成、不发奖励（T-CH3-02 已定）。"
       },
       {
         "id": "CH3-B-01",
@@ -2611,13 +2611,13 @@
       },
       {
         "id": "CH3-B-03",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/evidence/ch3-alt-flow.txt",
           "qa/evidence/ch3-third-flow.txt"
         ],
-        "note": "楚在三次全程均封顶 3，阶段 3 首次到达后不再变化；苏最低 1（未跌破 0）；温、周随目标档位封顶 3。阶段 3 是否再分档受 T-CH3-01 待确认，标 BLOCKED。"
+        "note": "楚在三次全程均封顶 3，阶段 3 内不再分档：同档 +1 记「已在上限、数值不变（在意度 60）」（见 ch3-main-flow.txt 第 27 日 changes）；苏最低 1（未跌破 0）；温、周随目标档位封顶 3（T-CH3-01 已定）。"
       },
       {
         "id": "CH3-B-04",
@@ -2630,12 +2630,12 @@
       },
       {
         "id": "CH3-B-05",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/shots/CH3-D20-04-chrome-1366x768-keyboard.png",
           "qa/shots/CH3-D27-11-chrome-1366x768-keyboard.png"
         ],
-        "note": "每日辅导手册字段齐全并与 HUD 一致：姓名、学习、运动、相貌、当前任务、成绩、硬币、钢镚、书包、月目标与进度、四人称呼、时刻。公里示例数字受 T-CH3-04 待确认，标 BLOCKED。"
+        "note": "每日辅导手册字段齐全并与 HUD 一致：姓名、学习、运动、相貌、当前任务、成绩、硬币、钢镚、书包、月目标与进度、四人称呼、时刻。公里按过场表 34→40（第 21 日 B+）→50（第 23 日升 A-）→62（第 25 日）（T-CH3-04 已定）。"
       },
       {
         "id": "CH3-B-06",
@@ -2648,12 +2648,12 @@
       },
       {
         "id": "CH3-B-07",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
           "qa/evidence/ch3-main-flow.txt",
           "qa/evidence/ch3-alt-flow.txt"
         ],
-        "note": "百步穿杨：62/60 公里＋决赛第一→达成；德艺双馨：月结只记「练琴 x/8 · 待结课考」，奖励延后；知书达理：固定达成（books 轮跑到第 20 日，未跑到月结）。三分支结算受 T-CH3-02 待确认，标 BLOCKED。"
+        "note": "百步穿杨：62/60 公里＋决赛第一→达成（main 轮）；德艺双馨：月结只记「练琴 x/8 · 待结课考」，不判达成、不发奖励（alt 轮）；知书达理：固定达成（books 轮跑到第 27 日月结，月目标达成＝是）。三分支按 T-CH3-02 已定口径结算。"
       },
       {
         "id": "CH3-C-01",
@@ -2709,11 +2709,12 @@
       },
       {
         "id": "CH3-I-01",
-        "result": "BLOCKED",
+        "result": "PASS",
         "evidence": [
-          "qa/evidence/ch3-scenes.txt"
+          "qa/evidence/ch3-scenes.txt",
+          "qa/shots/CH3-V-assets-chrome-1366x768-keyboard.png"
         ],
-        "note": "七屏各走四向 900 ms：脚点均被夹在可走带内（教室 y 368–504、操场 368–512、医务室 380–492 等），无越界；每屏 1–2 个出口。医务室底图仍是程序化占位（T-CH3-05 待出图），按 7 章规则标 BLOCKED。"
+        "note": "七屏各走四向 900 ms：脚点均被夹在可走带内（教室 y 368–504、操场 368–512、医务室 380–492 等），无越界；每屏 1–2 个出口。医务室已换 ART_DIRECTION 20 的四层 PNG（上午／傍晚），脚点带、门框 x=336–344 与长廊坐标未变；另出 CH3-V-assets 联络表核对 8 套行走、20 张胸像与 19 件道具（T-CH3-05 已定）。"
       },
       {
         "id": "CH3-I-02",
@@ -2757,7 +2758,7 @@
         "evidence": [
           "qa/evidence/ch3-perf.txt"
         ],
-        "note": "build/app 首包 raw 767,125 B／gzip 328,450 B（113 个文件）；本章增量约 +110 KB（chapter3.js 83.6 KB 为主，无新增 PNG），远低于 3.9 MB 预留（正式美术到位后另计）。"
+        "note": "build/app 首包 raw 811,016 B／gzip 361,052 B（127 个文件）；第三章增量约 +154 KB（chapter3.js 83.6 KB ＋ 14 张 PNG 43.2 KB），远低于 3.9 MB 预留。"
       },
       {
         "id": "CH3-P-02",
@@ -2813,92 +2814,7 @@
         "note": "两处时刻：触发条件固定（递纸巾／拉勾）、奖励固定（硬币 2、经验 200）、不可规划；本章无第三个时刻，未递纸巾与「我帮你跑」都不补发。"
       }
     ],
-    "blocked": [
-      {
-        "id": "T-CH3-01",
-        "status": "待确认",
-        "adopted": "楚涵雅阶段 3 是否再分档：本章口径为「首个到达即封顶 3」。",
-        "dependsOn": [
-          "CH3-B-03"
-        ]
-      },
-      {
-        "id": "T-CH3-02",
-        "status": "待确认",
-        "adopted": "德艺双馨奖励延后：月结只记进度，奖励待第二十八日结课考。",
-        "dependsOn": [
-          "CH3-B-07",
-          "CH3-D27-11"
-        ]
-      },
-      {
-        "id": "T-CH3-03",
-        "status": "待确认",
-        "adopted": "拔河追回三分（终场 −3）而非 STORY 的七分。",
-        "dependsOn": [
-          "CH3-D27-01"
-        ]
-      },
-      {
-        "id": "T-CH3-04",
-        "status": "待确认",
-        "adopted": "公里示例数字按过场表核算（第 21 日 40 公里、第 23 日 50 公里到 A-）。",
-        "dependsOn": [
-          "CH3-B-05",
-          "CH3-D23-01"
-        ]
-      },
-      {
-        "id": "T-CH3-05",
-        "status": "待确认",
-        "adopted": "医务室与门口长廊缺正式底图，现为程序化占位。",
-        "dependsOn": [
-          "CH3-I-01"
-        ]
-      },
-      {
-        "id": "T-CH3-06",
-        "status": "待确认",
-        "adopted": "加油稿与分糖按 STORY 给 +1，素材包的 0 数值降为演出层。",
-        "dependsOn": [
-          "CH3-D26-03",
-          "CH3-D27-04"
-        ]
-      },
-      {
-        "id": "T-CH3-07",
-        "status": "待确认",
-        "adopted": "第 26、27 日为同一运动会日：只在第 27 日结算日末与例行。",
-        "dependsOn": [
-          "CH3-D26-06"
-        ]
-      },
-      {
-        "id": "T-CH3-08",
-        "status": "待确认",
-        "adopted": "父亲误会塞零钱按动线放在第 22 日出门前。",
-        "dependsOn": [
-          "D22-01（无独立用例，随 CH3-SM-01 覆盖）"
-        ]
-      },
-      {
-        "id": "T-CH3-09",
-        "status": "待确认",
-        "adopted": "阶段不足时「并肩进门」不发生且不提示。",
-        "dependsOn": [
-          "CH3-D24-01"
-        ]
-      },
-      {
-        "id": "T-CH3-10",
-        "status": "待确认",
-        "adopted": "跳远／千米用同一成绩表，第一同样追回 3 分。",
-        "dependsOn": [
-          "CH3-D27-03",
-          "CH3-D27-10"
-        ]
-      }
-    ],
+    "blocked": [],
     "defects": {
       "P0": 0,
       "P1": 0,
@@ -2906,12 +2822,94 @@
       "P3": 1
     },
     "assets": {
-      "notes": "本章未提交位图：医务室（7 屏之一）与 8 名新角色（刘怀瑾／王姨／体育老师／校医李老师／赵飞扬／于泽禁／董大力／周小虎／孙浩）、16 件道具全部程序化占位；替换点写在 scenes.js（infirmary 函数头）、pixel.js（NEW_PROP 与 SPECS）、sceneassets.js（PREFIX／CHAR3）注释中。",
-      "pendingArt": [
-        "scene-infirmary-layer-{far,mid,floor,fore}.png",
-        "8 名角色 320×192 行走图与 64×64 胸像",
-        "16 件道具 48×48 贴件"
-      ]
-    }
+      "notes": "第三章正式资产已入库并接线：scene-infirmary-layer-{far,mid,floor,fore}.png（480×270 四层，上午基准＋傍晚 LUT）、8 套 320×192 行走图（liuhuaijin／wangyi／pe／doc／zhaofeiyang／dongdali／zhouxiaohu／sunhao，pe→tiyu、doc→xiaoyi）、char-ch3-busts-64x64-sheet.png（5 人 × 4 表情＝20 格）、prop-ch3-sheet.png（19 格 48×48，原生尺寸 1:1 取格）。",
+      "pendingArt": []
+    },
+    "decisions": [
+      {
+        "id": "T-CH3-01",
+        "status": "已定稿",
+        "adopted": "楚涵雅阶段 3 内不再分档：首个到达封顶 3，同档 +1 只记「已在上限、数值不变」，在意度固定 60。",
+        "dependsOn": [
+          "CH3-B-03"
+        ]
+      },
+      {
+        "id": "T-CH3-02",
+        "status": "已定稿",
+        "adopted": "德艺双馨月结只记「练琴 x/8 · 待结课考」，第二十八日结课考后判定并补发。",
+        "dependsOn": [
+          "CH3-B-07",
+          "CH3-D27-11"
+        ]
+      },
+      {
+        "id": "T-CH3-03",
+        "status": "已定稿",
+        "adopted": "拔河追回三分、终场 −3；记分牌只显示 −10／−7／−3 三锚点，非原著路线不显示终场分差。",
+        "dependsOn": [
+          "CH3-D27-01"
+        ]
+      },
+      {
+        "id": "T-CH3-04",
+        "status": "已定稿",
+        "adopted": "公里按过场表核算：第 21 日 40、第 23 日 50 升 A-、第 25 日 62；「55 公里」作废。",
+        "dependsOn": [
+          "CH3-B-05",
+          "CH3-D23-01"
+        ]
+      },
+      {
+        "id": "T-CH3-05",
+        "status": "已定稿",
+        "adopted": "医务室设计值冻结并已出图：四层 480×270、脚点 190–246、门框 x=336–344、长廊 x=336–480、两时段；交互点坐标未改。",
+        "dependsOn": [
+          "CH3-I-01"
+        ]
+      },
+      {
+        "id": "T-CH3-06",
+        "status": "已定稿",
+        "adopted": "加油稿按次级抉择、分糖按关键抉择执行 STORY 的 +1；素材包两条只保留演出层。",
+        "dependsOn": [
+          "CH3-D26-03",
+          "CH3-D27-04"
+        ]
+      },
+      {
+        "id": "T-CH3-07",
+        "status": "已定稿",
+        "adopted": "第 26、27 日存档两键但日末／例行／打卡只在第 27 日各一次，第 26 日无日末。",
+        "dependsOn": [
+          "CH3-D26-06"
+        ]
+      },
+      {
+        "id": "T-CH3-08",
+        "status": "已定稿",
+        "adopted": "父亲误会塞零钱放在第 22 日出门前，标记与钢镚 +10 角不变。",
+        "dependsOn": [
+          "CH3-SM-01"
+        ]
+      },
+      {
+        "id": "T-CH3-09",
+        "status": "已定稿",
+        "adopted": "并肩进门只按阶段分流，不提示、不补救，差异写入标记「并肩」。",
+        "dependsOn": [
+          "CH3-D24-01"
+        ]
+      },
+      {
+        "id": "T-CH3-10",
+        "status": "已定稿",
+        "adopted": "跳远／千米用同一成绩表，第一同样追回 3 分，记分牌仍三锚点。",
+        "dependsOn": [
+          "CH3-D27-03",
+          "CH3-D27-10"
+        ]
+      }
+    ]
   }
 }
