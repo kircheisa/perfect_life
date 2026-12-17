@@ -1,0 +1,10 @@
+# 交互点与出口高亮（CH1-I-03）
+构建 fead712；Chrome 157 headless 1366×768。运行时逐场景读取 exits 并截图街道。
+
+  场景出口表：classroom[后门]、home[门口]、street[校门/河堤]、exam[后门]、corridor[楼梯/教室]、
+  library[门厅]、court[街道]、palace[回廊]、clinic[街道]、shop[街道]；第二章场景 playground/river/
+  schoolroute/contest 暂无 exits（第一章未使用）。
+  街道截图可见两端金色门框 + 呼吸箭头（qa/shots/CH1-I-03-chrome-1366x768-keyboard.png）。
+  交互点仍保留目标文字与柔和闪烁（见第一至九日各分支记录）。
+
+结论：第一章每个可进入场景都有出口高亮，无不可退出的屏。

@@ -1,14 +1,15 @@
 {
   "chapter": 1,
-  "status": "PASS",
-  "generatedAt": "2026-12-17T17:23:07+08:00",
+  "status": "FAIL",
+  "generatedAt": "2026-12-17T18:25:00+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
-  "note": "P0-1 A／P0-2 A／P0-3 ①／P0-4 A 已拍板并落地：称呼改阶段整数 + 事件目标档位封顶（第一章上限 2，在意度只读映射阈值），20 项 P0-BLOCKED 全部复验转 PASS；39 项 SKIP 保留原记录（未逐一构造全部分支）。验收对象 build/app；Chrome 157 headless；全流程 0 console error、0 FAIL、0 BLOCKED。",
+  "note": "本轮在 fead712 上补齐 33 项 SKIP 的关键分支：27 项转 PASS，5 项 FAIL（均为 P2 下游回收/文案未实现：D01-04 第五日口气、D03-02 课表/蝉壳回收、D04-03 向文杰公布日、D07-03 绝交持续、D08-04 下周六回收），1 项 C-09 仍 SKIP（S-08 未实现，清单允许）。分支均按日初快照启动、只发送真实键盘/指针事件；每项至少一条分支实走，记录见 qa/evidence/ch1-*branches.txt 与 qa/shots/CH1-*-chrome-1366x768-keyboard.png。build/app 未改动，构建提交仍为 3c1c18f，验收时仓库 HEAD 为 fead712；Chrome 157 headless 1366×768，键盘输入。",
   "build": {
     "commit": "3c1c18f",
     "path": "build/app/",
     "bundleBytes": 474624,
-    "byteBasis": "raw"
+    "byteBasis": "raw",
+    "head": "fead712"
   },
   "runtime": {
     "browsers": [
@@ -94,19 +95,21 @@
     },
     {
       "id": "CH1-D01-04",
-      "result": "SKIP",
+      "result": "FAIL",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d01-branches.txt",
+        "qa/shots/CH1-D01-04-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「那本坏的怎么办」（原著）；另两项未执行。"
+      "note": "三分支均可达：我来用吧（楚升 1 档、破书入她抽屉）、那本坏的怎么办（破书=楚涵雅自留）、我也不要（楚降 1 档、破书留在讲台）。清单期望的「后续速算态度与第五日打赌口气随之变化」未实现：破书状态在第二、五日无任何引用，第五日台词与三分支无关。记 P2。"
     },
     {
       "id": "CH1-D01-05",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d01-branches.txt",
+        "qa/shots/CH1-D01-05-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「方洛。」（高冷）；「多讲两句」未执行。"
+      "note": "三档自我介绍：方洛（高冷标记）、我叫方洛（无标记）、多讲两句（同学拉伙）。多讲两句后李博/侯建笑趴；第九日快照补同学拉伙后出现「被李博、侯建拉进作战会议」选项并写入火眼金睛（d09f）。"
     },
     {
       "id": "CH1-D01-06",
@@ -126,20 +129,21 @@
     },
     {
       "id": "CH1-D01-08",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d01-branches.txt",
+        "qa/shots/CH1-D01-08-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「吃完」；「偷倒」整段跳过未执行。"
+      "note": "偷倒：妈妈发现→今晚不出门，小卖部/张伟/苏小晴整段不出现，D1-08～D1-11 跳过；钢镚保持 5 角、硬币 0.1；次日正常进入第二日并完成契约（d01a2）。吃完分支见基线。"
     },
     {
       "id": "CH1-D01-09",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-D01-09-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d01-branches.txt",
+        "qa/shots/CH1-D01-09-chrome-1366x768-keyboard.png"
       ],
-      "note": "实测看纸条→获得「批发价」→「五角两根」扣 5 角；「五角一根」「不买」未执行。"
+      "note": "四组价格实测：有批发价选五角两根→−5 角得 2 根；有情报选五角一根→−5 角得 1 根；无情报时选项只剩五角一根/不买，选一根→−5 角得 1 根；选不买→钢镚不变。老大爷台词分别为「拿好」「一根」「不买别看那么久」。"
     },
     {
       "id": "CH1-D01-10",
@@ -151,12 +155,12 @@
     },
     {
       "id": "CH1-D01-11",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-D01-11-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d01-branches.txt",
+        "qa/shots/CH1-D01-11-chrome-1366x768-keyboard.png"
       ],
-      "note": "实测给一根（晴 +5）＋转移话题（晴 +5）；「追问她妈」未执行。"
+      "note": "给一根（晴升 1 档）+转移话题（晴再升，封顶阶段 2）；追问她妈→晴降 1 档（已为 0 时停在 0），演出「关你什么事」「抱起球就走」；不问→各走各的。糖与钢镚按角扣除。"
     },
     {
       "id": "CH1-D01-12",
@@ -168,11 +172,12 @@
     },
     {
       "id": "CH1-D01-13",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d01-branches.txt",
+        "qa/shots/CH1-D01-13-chrome-1366x768-keyboard.png"
       ],
-      "note": "增补节拍全部触发并记录；「全部关掉重开逐字对比」未执行。"
+      "note": "增补全开：13 个演出级标记全部写入。全部跳过（增补开+逐个跳过）与关闭增补：数值完全一致；关闭增补的 77 句主干按序全部出现在跳过版中，跳过版仅多 22 句无单独跳过入口的自动演出；关闭后 13 个标记与增补台词全部消失。"
     },
     {
       "id": "CH1-D01-14",
@@ -233,11 +238,12 @@
     },
     {
       "id": "CH1-D03-02",
-      "result": "SKIP",
+      "result": "FAIL",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d03-d04-branches.txt",
+        "qa/shots/CH1-D03-02-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「你的字真好看」；不夸与课程表/蝉壳回收台词未执行。"
+      "note": "夸/不夸演出不同；把第一日「看过课程表+看过蝉壳」写入第三日快照后，中庭对话没有出现对应回收台词（只有无条件的「课程表上见过这个名字」）。清单期望的回收未实现，记 P2。"
     },
     {
       "id": "CH1-D03-03",
@@ -250,36 +256,39 @@
     },
     {
       "id": "CH1-D03-04",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d03-d04-branches.txt",
+        "qa/shots/CH1-D03-04-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「弹」；「不弹」分支未执行。"
+      "note": "不弹：无时刻一定格、无巧克力、温书瑶关系不升（阶段 1）、硬币 0.4；弹一首见基线（时刻一、巧克力、硬币 1.4）。"
     },
     {
       "id": "CH1-D04-01",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d03-d04-branches.txt",
+        "qa/shots/CH1-D04-01-chrome-1366x768-keyboard.png"
       ],
-      "note": "实测硬币 1.2 时购买放大镜扣 1；硬币不足时购买未构造。"
+      "note": "硬币 1.4 时买放大镜→扣 1（余 0.5，含当日打卡 0.1）；硬币 0.5 时货架三件商品全部锁定并标注，选不买后硬币 0.6、物品不变，无负数。"
     },
     {
       "id": "CH1-D04-02",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-D04-02-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d03-d04-branches.txt",
+        "qa/shots/CH1-D04-02-chrome-1366x768-keyboard.png"
       ],
-      "note": "实测对楚涵雅使用：弹面板、消耗 1、关系 +5；无对象与苏/温未执行。"
+      "note": "放大镜依次对准楚/苏/温均弹面板并写入对象、消耗 1 枚（1→0），台词分别为「……嗯。」「哟，今天嘴这么甜？」「你也觉得好吃呀。」；选「收起来」不消耗（仍为 1）且无关系变化。苏/温当日已到章内阶段上限 2，+1 被封顶，面板仍显示在意度。"
     },
     {
       "id": "CH1-D04-03",
-      "result": "SKIP",
+      "result": "FAIL",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d03-d04-branches.txt",
+        "qa/shots/CH1-D04-03-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「没空，练琴」；「国庆后去」未执行。"
+      "note": "「没空，练琴」→电玩室=否；「国庆后去」→电玩室=是并写日志。第十日全文没有向文杰出场，也没有电玩室/四驱车台词（d08c、d10s0-2 检索为 False），清单期望的「公布日他喊你/不喊你」未实现，记 P2。"
     },
     {
       "id": "CH1-D04-04",
@@ -292,11 +301,12 @@
     },
     {
       "id": "CH1-D05-01",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d05-d06-branches.txt",
+        "qa/shots/CH1-D05-01-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「主动打赌」；认错/顶嘴未执行。"
+      "note": "主动打赌→成立；认错→不成立且楚升 1 档（事件目标档位封顶 1，故阶段不变）；顶嘴→反向且楚降 1 档（1→0）。第十日按名次结算：独占第一且成立→赌约生效并再升 1 档；并列→作废；落后→反向生效；不成立/反向无额外台词。"
     },
     {
       "id": "CH1-D05-02",
@@ -316,20 +326,21 @@
     },
     {
       "id": "CH1-D05-04",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d05-d06-branches.txt",
+        "qa/shots/CH1-D05-04-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「递水」；训她/让她回去未执行。"
+      "note": "训她→她抹脸继续写；递水→晴升 1 档；让她回去→留饭与心事节点整体跳过、准备度=低（三题全引导仍为低），当日正常结束。"
     },
     {
       "id": "CH1-D05-05",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-D05-05-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d05-d06-branches.txt",
+        "qa/shots/CH1-D05-05-chrome-1366x768-keyboard.png"
       ],
-      "note": "实测契约成立时出现「劳动报酬」并 +5；沉默/笑她客气未执行。"
+      "note": "契约成立时三种选项：劳动报酬（晴升 1 档）／不出声（无变化）／笑她客气（晴降 1 档并离席，留饭与心事不再出现）。契约不成立时该选项不出现。"
     },
     {
       "id": "CH1-D05-06",
@@ -373,19 +384,21 @@
     },
     {
       "id": "CH1-D06-04",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d05-d06-branches.txt",
+        "qa/shots/CH1-D06-04-chrome-1366x768-keyboard.png"
       ],
-      "note": "篮球场为线性演出，无法重进再投。"
+      "note": "篮球场是线性演出，没有场内重进入口；以「回到某一天·第六日」重玩同一日验证：钢镚仍为 15 角（20−5），未叠加为 30+，投篮关系只写一次。"
     },
     {
       "id": "CH1-D07-01",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d07-d08-branches.txt",
+        "qa/shots/CH1-D07-01-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「你今天头发好看」；接话/装没听见未执行。"
+      "note": "接话「佚名确实不是人名」→楚升 1 档；夸头发→慌乱摸发卡；装没听见→她把小点涂成圈。三种演出与关系写入均不同。"
     },
     {
       "id": "CH1-D07-02",
@@ -397,11 +410,12 @@
     },
     {
       "id": "CH1-D07-03",
-      "result": "SKIP",
+      "result": "FAIL",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d07-d08-branches.txt",
+        "qa/shots/CH1-D07-03-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「买草莓棒棒糖」；陪打弹珠/空手道歉/不理未执行。"
+      "note": "四种收场均可达：棒棒糖−5 角、陪打弹珠、空手道歉、不理（晴再降 1 档）。「不理」写入绝交=持续，但第九日及之后没有任何引用（全仓检索仅第七日），清单期望的「持续到第九日」未实现，记 P2。"
     },
     {
       "id": "CH1-D07-04",
@@ -413,36 +427,39 @@
     },
     {
       "id": "CH1-D08-01",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d07-d08-branches.txt",
+        "qa/shots/CH1-D08-01-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「去图书馆」；在家写作业/背课文未执行。"
+      "note": "不去图书馆→书桌面板可写作业或背课文，各补 0.1 硬币/1 经验，仅一次；回到第八日重玩硬币仍 1.6（未叠成 1.7），过场日按 settled 不重复。"
     },
     {
       "id": "CH1-D08-02",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d07-d08-branches.txt",
+        "qa/shots/CH1-D08-02-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测反问；解释电脑书/坦白漫画未执行。"
+      "note": "反问／解释电脑书／坦白漫画三种演出均不同；坦白使楚升 1 档。清单提到的「虚伪」台词未出现（本作改写为「来图书馆看漫画，还装得挺像」），仅记文案差异。"
     },
     {
       "id": "CH1-D08-03",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-D08-03-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d07-d08-branches.txt",
+        "qa/shots/CH1-D08-03-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测假设法（楚 +5）；引导/不感兴趣未执行。"
+      "note": "假设法（楚升 1 档）／引导（楚升 1 档）／不感兴趣（楚降 1 档）三种；台词与神情不同（引导时她算出兔 12 只）。"
     },
     {
       "id": "CH1-D08-04",
-      "result": "SKIP",
+      "result": "FAIL",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d07-d08-branches.txt",
+        "qa/shots/CH1-D08-04-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测「看心情」；「来」未执行。"
+      "note": "「看心情」不写标记；「来。」写入下周六=答应并写日志。第十日换座提醒只按楚涵雅阶段分支，全文无「下周六/占座」，清单期望的「提起/不提起」未实现，记 P2。"
     },
     {
       "id": "CH1-D09-01",
@@ -454,27 +471,30 @@
     },
     {
       "id": "CH1-D09-02",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-D09-02-chrome-1366x768-keyboard.png"
       ],
-      "note": "只借数学（多种）与全借已测；拒绝、考前讲十分钟未测。"
+      "note": "四种借答案状态全部写入：只借数学（另测传纸条/挪卷子/不理）、全借、拒绝、考前讲十分钟；考场内求助内容随准备度变化（低=应用题全不会，高=最后一题得数没底）。"
     },
     {
       "id": "CH1-D09-03",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-D09-03-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测帮拿书包（楚 +5）；不帮未执行。"
+      "note": "帮拿书包→楚升 1 档并道谢；不帮→她自己抱着开拉链的书包走，无关系变化。"
     },
     {
       "id": "CH1-D09-04",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-D09-04-chrome-1366x768-keyboard.png"
       ],
-      "note": "发呆 / 给苏讲单位换算 / 给张讲文具单词已测；「自己背课文」未测。"
+      "note": "四种走廊行动：自己背课文（背课文=是）、给苏讲单位换算（准备度=高）、给张讲文具单词（突击对象=张伟，英语场他咬牙自己写）、发呆（准备度=低）。"
     },
     {
       "id": "CH1-D09-05",
@@ -487,36 +507,39 @@
     },
     {
       "id": "CH1-D09-06",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-D09-06-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测照实说；含糊其辞未执行。"
+      "note": "照实说→楚升 1 档；含糊其辞→无变化，她不再问。"
     },
     {
       "id": "CH1-D09-07",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-D09-07-chrome-1366x768-keyboard.png"
       ],
-      "note": "仅实测背她去诊所；让爸爸送/劝她自己回去未执行。"
+      "note": "背她去诊所（晴升 1 档、背她=是）／让爸爸骑车送（无变化）／劝她自己回去（晴降 1 档）三种均可达；吞纸团或被抓才出现该节点。"
     },
     {
       "id": "CH1-D09-08",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-D09-08-chrome-1366x768-keyboard.png"
       ],
-      "note": "巧克力选项仅在第九日路上出现（已观察到）；使用后消失未执行。"
+      "note": "路上三种：不会有事的／她有点沉／把榛子巧克力给她吃。巧克力选项只在持有道具时出现，选用后 1→0、晴升 1 档、写入巧克力=给了苏小晴；第十日仍持有巧克力时也不再出现该选项。"
     },
     {
       "id": "CH1-D09-09",
       "result": "PASS",
       "evidence": [
-        "qa/shots/CH1-D09-09-chrome-1366x768-keyboard.png",
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-D09-09-chrome-1366x768-keyboard.png"
       ],
-      "note": "请老李演一出→时刻二全屏定格＋叮，硬币 +2；回忆录入口未出现。"
+      "note": "演一出→时刻二全屏定格+叮、硬币 +2、时刻集合 2/4；照实→无时刻二、无 +2（d09a 时刻集合仅 moment1）。"
     },
     {
       "id": "CH1-D09-10",
@@ -600,11 +623,12 @@
     },
     {
       "id": "CH1-B-02",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d05-d06-branches.txt",
+        "qa/shots/CH1-B-02-chrome-1366x768-keyboard.png"
       ],
-      "note": "全流程无第二处购买入口，无法构造余额不足；已观察处未出现负数。"
+      "note": "硬币不足：第四日 0.5 时三件商品全部锁定，无负数；钢镚不足：第六日 20 角买 30 角一袋→「钢镚不够，买不起」，钢镚仍 20 角、物品不变。"
     },
     {
       "id": "CH1-B-03",
@@ -756,11 +780,12 @@
     },
     {
       "id": "CH1-M-12",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-exam-matrix.txt"
+        "qa/evidence/ch1-d09-branches.txt",
+        "qa/shots/CH1-M-12-chrome-1366x768-keyboard.png"
       ],
-      "note": "拒绝借答案与考前突击未执行。"
+      "note": "拒绝借答案→考场内「苏小晴没戳你」，无字条与追问；按实际分数 295 结算（真情作文+背课文）。考前讲十分钟同样不打扰，295。"
     },
     {
       "id": "CH1-M-13",
@@ -857,11 +882,12 @@
     },
     {
       "id": "CH1-S-03",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-inputs-viewports.txt"
+        "qa/evidence/ch1-d10-seat.txt",
+        "qa/shots/CH1-S-03-chrome-1366x768-keyboard.png"
       ],
-      "note": "只观察到 stage=1 一档提醒（「他作业写得快，你别学他」）；三档未逐一构造。"
+      "note": "换座提醒三档：阶段 0「温书瑶，看好他。」／阶段 1「他作业写得快，你别学他。」／阶段 2「他数学好，你多问他。」（阶段 2 由赌约生效后再升 1 档构造）。"
     },
     {
       "id": "CH1-S-04",
@@ -1030,9 +1056,10 @@
       "id": "CH1-C-09",
       "result": "SKIP",
       "evidence": [
-        "qa/evidence/ch1-save.txt"
+        "qa/evidence/ch1-c09-old-save.txt",
+        "qa/shots/CH1-C-09-chrome-1366x768-keyboard.png"
       ],
-      "note": "旧版 perfect_life.graybox.v1 未被识别，也无提示（S-08 未实现）；界面正常不白屏。"
+      "note": "只写 perfect_life.graybox.v1 后刷新：标题页正常（无白屏），「继续」禁用并显示「继续（无存档）」，v2 未迁移、v1 未读取；S-08 未实现，按清单第 9 节记 SKIP。"
     },
     {
       "id": "CH1-I-01",
@@ -1053,11 +1080,12 @@
     },
     {
       "id": "CH1-I-03",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-inputs-viewports.txt"
+        "qa/evidence/ch1-i03-exits.txt",
+        "qa/shots/CH1-I-03-chrome-1366x768-keyboard.png"
       ],
-      "note": "交互点有提示与目标文字；未实现出口（本作无场景出口）与出口高亮。"
+      "note": "第一章每个可进入场景均有 exits 表（教室后门、家门口、街道两端、考场后门、走廊两端、图书馆门厅、球场街道、少年宫回廊、诊所街道、小卖部街道）；街道截图可见两端金色门框+呼吸箭头，交互点保留目标文字与闪烁。"
     },
     {
       "id": "CH1-I-04",
@@ -1103,11 +1131,12 @@
     },
     {
       "id": "CH1-I-09",
-      "result": "SKIP",
+      "result": "PASS",
       "evidence": [
-        "qa/evidence/ch1-main-flow.txt"
+        "qa/evidence/ch1-d07-d08-branches.txt",
+        "qa/shots/CH1-I-09-chrome-1366x768-keyboard.png"
       ],
-      "note": "线性演出无「同场景重进」路径，未能构造。"
+      "note": "本作没有独立「重进场景」入口；实测第一日 小卖部→街道→家、第三日 家→少年宫→家 多次 loadScene，演出各播放一次、状态连续；回到某一天重玩时按日初快照还原（d08a2 硬币不叠加）。"
     },
     {
       "id": "CH1-I-10",
@@ -1211,7 +1240,7 @@
   "defects": {
     "P0": 0,
     "P1": 0,
-    "P2": 0,
+    "P2": 5,
     "P3": 0
   }
 }
