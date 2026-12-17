@@ -857,8 +857,8 @@ var PIX = (function () {
   /* ---------------- 道具（脚点为锚，底部中心对齐） ---------------- */
 
   function prop(id, variant) {
-    var W = { podium: 80, table: 84, desk: 76, counter: 140, lamp: 40, chart: 40, backdoor: 60 }[id] || 64;
-    var H = { podium: 46, table: 40, desk: 40, counter: 96, lamp: 100, chart: 46, backdoor: 84 }[id] || 48;
+    var W = { podium: 80, table: 84, desk: 76, counter: 140, lamp: 40, chart: 40, backdoor: 60, hoop: 76, bench: 76, shelf: 96, bed: 88 }[id] || 64;
+    var H = { podium: 46, table: 40, desk: 40, counter: 96, lamp: 100, chart: 46, backdoor: 84, hoop: 96, bench: 24, shelf: 104, bed: 36 }[id] || 48;
     var cv = newCanvas(W + 8, H + 8);
     var g = cv.getContext('2d');
     g.imageSmoothingEnabled = false;
@@ -975,6 +975,52 @@ var PIX = (function () {
       r(18, -34, 4, 4, C.gold2);
       r(26, -72, 4, 6, C.wood0);
       r(-26, -2, 52, 2, C.wood0);
+    } else if (id === 'hoop') {
+      /* 篮球架：立柱 + 篮板 + 铁圈（铁圈有点歪，底图里就是这么画的） */
+      r(-3, -78, 6, 78, C.metal1);
+      r(-2, -78, 2, 78, C.metal2);
+      r(-24, -86, 48, 30, C.white2);
+      r(-24, -86, 48, 2, C.white3);
+      r(-24, -86, 2, 30, C.white1);
+      r(-14, -78, 28, 14, C.white1);
+      r(-10, -76, 20, 10, C.glass1);
+      r(-8, -58, 16, 2, C.red2);
+      r(-9, -56, 18, 2, C.red1);
+      r(-2, -54, 4, 8, C.white1);
+      r(-6, -46, 12, 2, C.white1);
+    } else if (id === 'bench') {
+      /* 长椅：两条腿 + 三块板 */
+      r(-34, -18, 68, 5, C.wood3);
+      r(-34, -13, 68, 3, C.wood2);
+      r(-34, -22, 68, 3, C.wood4);
+      r(-30, -8, 5, 8, C.wood1);
+      r(25, -8, 5, 8, C.wood1);
+      r(-22, -14, 44, 1, C.wood1);
+    } else if (id === 'shelf') {
+      /* 书架：四层，书脊高低不齐 */
+      r(-44, -96, 88, 96, C.wood1);
+      r(-40, -92, 80, 88, C.wood2);
+      r(-40, -92, 80, 2, C.wood3);
+      for (var sr = 0; sr < 4; sr++) {
+        r(-40, -70 + sr * 21, 80, 2, C.wood1);
+        var cols = [C.red1, C.blue2, C.green1, C.gold1, C.brick2, C.denim2];
+        for (var sb = 0; sb < 7; sb++) {
+          var bw = 5 + (sb % 3) * 2;
+          var bh = 12 + (sb % 4) * 2;
+          r(-36 + sb * 10, -70 + sr * 21 - bh, bw, bh, cols[(sb + sr) % cols.length]);
+          r(-36 + sb * 10, -70 + sr * 21 - bh, bw, 1, C.white1);
+        }
+      }
+    } else if (id === 'bed') {
+      /* 诊床：白布单 + 铁架 + 一只枕头 */
+      r(-40, -26, 80, 8, C.white2);
+      r(-40, -26, 80, 2, C.white3);
+      r(-38, -18, 76, 4, C.metal1);
+      r(-36, -14, 4, 14, C.metal1);
+      r(32, -14, 4, 14, C.metal1);
+      r(-34, -32, 22, 7, C.white1);
+      r(-34, -32, 22, 2, C.white3);
+      r(10, -30, 24, 4, C.white0);
     }
     return cv;
   }

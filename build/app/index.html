@@ -53,6 +53,12 @@
 
     <div id="fail" class="hidden"><span id="fail-text"></span></div>
 
+    <div id="timing" class="hidden">
+      <div id="timing-label"></div>
+      <div id="timing-bar"><i></i></div>
+      <div id="timing-tip">空格／点按</div>
+    </div>
+
     <div id="moment" class="hidden">
       <div class="moment-gold"></div>
       <div class="moment-bar">
@@ -75,10 +81,12 @@
         <div class="title-actions">
           <button id="btn-start" class="act">开始新游戏</button>
           <button id="btn-continue" class="act ghost" disabled>继续（无存档）</button>
+          <button id="btn-days" class="act ghost" disabled>回到某一天</button>
         </div>
         <p class="title-note">
           键盘：WASD／方向键移动，E 或空格交谈，数字键选选项，Esc 关闭面板／跳过可选节拍。<br />
           鼠标：点击地面移动，点击人物交谈。触屏：点按移动与交谈。<br />
+          第一章第 1–10 日可完整游玩；「继续」载入最近一日，「回到某一天」可回溯。<br />
           「增补」按钮可整体关掉第一日的 19 处生活节拍，关掉后与上一版逐字一致。
         </p>
       </div>
@@ -91,6 +99,7 @@
   <script src="js/stage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/day1.js"></script>
+  <script src="js/chapter1.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

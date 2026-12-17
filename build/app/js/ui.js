@@ -23,6 +23,9 @@ var UI = (function () {
   var momentBox = el('moment');
   var momentTitle = el('moment-title');
   var momentSub = el('moment-sub');
+  var timingBox = el('timing');
+  var timingLabel = el('timing-label');
+  var timingTip = el('timing-tip');
   var optToggle = el('opt-toggle');
 
   var modalCount = 0;
@@ -37,7 +40,9 @@ var UI = (function () {
   var NAME2KEY = {
     '方洛': 'fangluo', '张伟': 'zhangwei', '楚涵雅': 'chuhanya', '苏小晴': 'suxiaoqing',
     '温书瑶': 'wenshuyao', '爸爸': 'baba', '妈妈': 'mama', '王建国': 'wang',
-    '老大爷': 'laodaye', '黑壮男生': 'classmate', '同学': 'classmate'
+    '老大爷': 'laodaye', '黑壮男生': 'classmate', '同学': 'classmate',
+    '向文杰': 'classmate', '李博': 'classmate', '侯建': 'classmate',
+    '刘老师': 'wang', '赵永刚': 'wang', '老李': 'laodaye', '苏父': 'baba'
   };
 
   var faceCv = null;
@@ -380,6 +385,67 @@ var UI = (function () {
     });
   }
 
+  /* 单次时机点击（T-10 建议口径）：提示后随机等待 → 出现「现在」→ 在窗口内按空格／点按。
+     返回 true 表示命中。只用于第六日投篮与第三节的操作用，失败可继续。 */
+  function timing(label, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      pushModal();
+      var delay = opts.delay || 900;
+      var win = opts.window || 320;
+      var goAt = 0;
+      var done = false;
+      var timer = null;
+      var closeTimer = null;
+
+      timingBox.classList.remove('hidden', 'go');
+      timingLabel.textContent = label || '';
+      timingTip.textContent = '准备';
+
+      function cleanup() {
+        window.removeEventListener('keydown', onKey, true);
+        timingBox.removeEventListener('pointerdown', onPress);
+        if (timer) clearTimeout(timer);
+        if (closeTimer) clearTimeout(closeTimer);
+        timingBox.classList.add('hidden');
+        timingBox.classList.remove('go');
+        popModal();
+      }
+
+      function finish(good) {
+        if (done) return;
+        done = true;
+        cleanup();
+        resolve(!!good);
+      }
+
+      function onPress(ev) {
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        if (!goAt) { finish(false); return; }
+        finish(Date.now() - goAt <= win);
+      }
+
+      function onKey(ev) {
+        var k = ev.key.toLowerCase();
+        if (k === ' ' || k === 'enter' || k === 'e') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          onPress();
+        }
+      }
+
+      window.addEventListener('keydown', onKey, true);
+      timingBox.addEventListener('pointerdown', onPress);
+
+      timer = setTimeout(function () {
+        goAt = Date.now();
+        timingBox.classList.add('go');
+        timingTip.textContent = '现在！';
+        closeTimer = setTimeout(function () { finish(false); }, win + 260);
+      }, delay);
+    });
+  }
+
   /* 转场三种：翻页 / 拉铃 / 章节遮幅（AD-83） */
   function fade(text, ms, kind) {
     return new Promise(function (resolve) {
@@ -434,9 +500,18 @@ var UI = (function () {
     });
   }
 
+  /* 钢镚以「角」为整数内部单位，显示成「X 元 X 角」（T-11 暂定口径） */
+  function changeText(n) {
+    var v = Math.max(0, Math.round(n));
+    if (v < 10) return v + ' 角';
+    var yuan = Math.floor(v / 10);
+    var jiao = v % 10;
+    return yuan + ' 元' + (jiao ? ' ' + jiao + ' 角' : '');
+  }
+
   function sync() {
     el('wcoin').textContent = State.s.wallet.coin.toFixed(1);
-    el('wchange').textContent = State.s.wallet.change + ' 角';
+    el('wchange').textContent = changeText(State.s.wallet.change);
   }
 
   function objective(text) {
@@ -482,6 +557,8 @@ var UI = (function () {
     success: success,
     fail: fail,
     moment: moment,
+    timing: timing,
+    changeText: changeText,
     setOptional: setOptional,
     isOptionalOn: isOptionalOn
   };

@@ -13,10 +13,7 @@ var Day = (function () {
   }
 
   function relText(name) {
-    var stage = State.s.rel[name] || 0;
-    var names = { chu: ['略感嫌弃', '同桌而已', '认可', '在意'], qing: ['新来的', '糖友', '同盟', '一辈子的好朋友'] };
-    var list = names[name] || [];
-    return list[stage] || String(stage);
+    return State.relText(name) + '（' + State.score(name) + '）';
   }
 
   /* ---------- 第一日增补节拍（STORY.md 2.1 · D1-A01…A19） ----------
@@ -38,6 +35,9 @@ var Day = (function () {
   }
 
   async function play() {
+    State.s.day = 1;
+    State.s.date = '9 月 1 日';
+    State.s.weekday = '三';
     UI.sync();
     UI.day('第一日 · 9 月 1 日');
     await UI.fade('第一日 · 开学日', 700, 'bell');
@@ -95,7 +95,7 @@ var Day = (function () {
       ]);
     } else {
       State.rel('zhang', 1);
-      State.log('张伟：新来的 → 洛哥');
+      State.log(State.relLog('zhang'));
       await UI.script([
         { who: '方洛', text: '你拉链才开了。' },
         { who: '张伟', text: '啊？我看看——' },
@@ -179,7 +179,7 @@ var Day = (function () {
 
     if (book === 0) {
       State.rel('chu', 1);
-      State.log('楚涵雅：略感嫌弃 → 同桌而已');
+      State.log(State.relLog('chu'));
       await UI.script([
         { who: '楚涵雅', text: '……嗯。' },
         { nar: '她没多看你一眼，把破书收进自己抽屉，把自己的新书放回讲台。' },
@@ -195,7 +195,7 @@ var Day = (function () {
       ]);
     } else {
       State.rel('chu', -1);
-      State.log('楚涵雅：略感嫌弃（降）');
+      State.log(State.relLog('chu'));
       await UI.script([
         { who: '楚涵雅', text: '那就放讲台上。' },
         { nar: '破书在讲台上放了一上午，没人碰。' },
@@ -293,7 +293,7 @@ var Day = (function () {
       ]);
     } else if (math === 1) {
       State.rel('chu', 1);
-      State.log('楚涵雅：略感嫌弃 → 同桌而已');
+      State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '820。25 乘 32 是 800，剩下 0.8 乘 25 是 20。' },
         { who: '楚涵雅', text: '……哦。' },
@@ -302,7 +302,7 @@ var Day = (function () {
       ]);
     } else {
       State.rel('chu', -1);
-      State.log('楚涵雅：略感嫌弃（降）');
+      State.log(State.relLog('chu'));
       await UI.script([
         { who: '方洛', text: '你自己算。' },
         { who: '楚涵雅', text: '我是班长！' },
@@ -579,7 +579,7 @@ var Day = (function () {
 
       if (zhang === 0) {
         State.rel('zhang', 1);
-        State.log('张伟：新来的 → 洛哥');
+        State.log(State.relLog('zhang'));
         await UI.script([
           { who: '方洛', text: '你拉链开了。' },
           { who: '张伟', text: '啊？我看看——' },
@@ -613,7 +613,7 @@ var Day = (function () {
         if (gaveCandy) {
           State.item('棒棒糖', -1);
           State.rel('qing', 1);
-          State.log('棒棒糖 −1；苏小晴：新来的 → 糖友');
+          State.log('棒棒糖 −1；' + State.relLog('qing'));
           await UI.script([
             { who: '苏小晴', text: '够意思！本女侠记住了。' },
             { nar: '她撕开糖纸，一口咬掉半根。' },
@@ -635,7 +635,7 @@ var Day = (function () {
 
         if (ask === 0) {
           State.rel('qing', 1);
-          State.log('苏小晴：糖友（升）');
+          State.log(State.relLog('qing'));
           await UI.script([
             { who: '方洛', text: '街角那家两角一根。' },
             { who: '苏小晴', text: '真的？你懂得还真多。' },
@@ -648,7 +648,7 @@ var Day = (function () {
           ]);
         } else {
           State.rel('qing', -1);
-          State.log('苏小晴：新来的（降）');
+          State.log(State.relLog('qing'));
           await UI.script([
             { who: '方洛', text: '你妈不管你吃饭吗？' },
             { who: '苏小晴', text: '……关你什么事。' },
@@ -701,7 +701,11 @@ var Day = (function () {
 
     if (routine === 0) {
       State.flag('作业', '写作业');
+      State.flag('当晚作业', '写作业');
+      State.s.lastRoutine = '写作业';
+      State.s.todayCheckin = true;
       State.coin(0.1);
+      State.s.exp += 1;
       State.log('当日打卡：硬币 +0.1、经验 +1');
       await UI.script([
         { nar: '三年级上册的数学作业，二十分钟写完。' },
@@ -711,8 +715,12 @@ var Day = (function () {
       UI.success('desk');
     } else if (routine === 1) {
       State.flag('作业', '背课文');
+      State.flag('当晚作业', '背课文');
       State.flag('背课文', '是');
+      State.s.lastRoutine = '背课文';
+      State.s.todayCheckin = true;
       State.coin(0.1);
+      State.s.exp += 1;
       State.log('当日打卡：硬币 +0.1、经验 +1；背课文 = 是');
       await UI.script([
         { nar: '你把《秋天的雨》背了两遍，合上书还能顺着念下去。' },
@@ -722,6 +730,8 @@ var Day = (function () {
       UI.success('desk');
     } else {
       State.flag('作业', '早点睡');
+      State.flag('当晚作业', '早点睡');
+      State.s.lastRoutine = '早点睡';
       State.log('未打卡；次日罚站');
       await UI.script([
         { nar: '你关了灯。' },
@@ -772,27 +782,8 @@ var Day = (function () {
       actions: [{ text: '合上', value: 'ok' }]
     });
 
-    /* ---------- 灰盒结束 ---------- */
-
-    var end = await UI.panel({
-      title: '第一章灰盒 · 到此为止',
-      tag: '灰盒',
-      body:
-        '<p class="panel-note">第一日（9 月 1 日 开学日）已走完，包含：拉链玩笑、发书、自我介绍、数学课、系统上线、小电驴、苦瓜、小卖部情报与买糖、张伟与苏小晴、书桌例行、日末辅导手册。</p>' +
-        '<p class="panel-note">已接入 STORY 2.1 的 19 处增补节拍（D1-A01～A19）：窗台蝉壳、课程表、记名本、玩偶、后排、咬笔帽、罚站位、推椅子、挂历、清嗓子、擦手、楼道、旧价签、球场、书皮、关灯后的两句等。全部 0 数值，右上「增补」按钮可整体关掉。</p>' +
-        '<p class="panel-note">尚未接入：第二日「罚站与契约」到第十日月考公布、月考考场玩法、月目标三选一、第一章月结面板；第二至四章全部；音频。完美人生时刻与失败反馈的合成层已实现，第一日没有触发点，留给第三日「时刻一」。</p>' +
-        '<p class="panel-note">画面按 ART_DIRECTION 第 15 节重画：32×48 行走图与 64×64 头肩胸像（描边分层、五官栅格、发型三阶），界面 2px 硬边框体与选项四态，后处理补上中景景深、辉光 0.66、光尘与分时段暗角，并按六档降级。</p>',
-      actions: [
-        { text: '重玩第一日', value: 'replay' },
-        { text: '回到标题', value: 'title', ghost: true }
-      ]
-    });
-
-    if (end === 'replay') {
-      if (window.Game) Game.restartDay();
-    } else if (window.Game) {
-      Game.backToTitle();
-    }
+    /* 第一日结束，交给章节控制器接第二日（不再弹「到此为止」） */
+    State.log('第一日结束');
   }
 
   return { play: play };

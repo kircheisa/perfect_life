@@ -54,9 +54,9 @@ var Stage = (function () {
   var fpsFrames = 0;
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1, chart: 1, backdoor: 1 };
+  var FLOOR_PROP = { podium: 1, table: 1, desk: 1, counter: 1, lamp: 1, chart: 1, backdoor: 1, hoop: 1, bench: 1, shelf: 1, bed: 1 };
   /* 道具标签离脚点的高度（按各自轮廓高度给，避免压住物件本身） */
-  var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90 };
+  var LABEL_DY = { counter: 76, podium: 56, table: 40, desk: 44, lamp: 100, chart: 48, backdoor: 90, hoop: 86, bench: 34, shelf: 92, bed: 40 };
 
   /* ---------------- 布局：整数倍缩放 + 高清叠层 ---------------- */
 
@@ -627,8 +627,9 @@ var Stage = (function () {
     var def = SCENES[sceneId];
     if (!def) return;
     world.sceneId = sceneId;
-    world.variant = opts.variant || 'day';
-    art = SceneArt.build(sceneId, world.variant);
+    world.variant = opts.variant || def.artVariant || 'day';
+    /* 第一章新增场景复用现有三张底图（def.art），不改四层结构 */
+    art = SceneArt.build(def.art || sceneId, world.variant);
     props = {};
     world.entities = def.props.map(function (p) {
       return {

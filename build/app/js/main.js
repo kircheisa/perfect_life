@@ -1,39 +1,107 @@
 'use strict';
 
-/* 第一章灰盒 · 启动与存档
-   存档：每个故事日开头自动存一次，浏览器 localStorage；无后端。 */
+/* 第一章灰盒 · 启动、章节推进与存档
+   存档（暂定口径 T-02，待用户复核）：run 层 = 每个故事日开头的快照 + 已到达天数；
+   meta 层 = 已见判词、时刻图鉴、设置。浏览器 localStorage，无后端。 */
 
 var Game = (function () {
-  var SAVE_KEY = 'perfect_life.graybox.v1';
+  var RUN_KEY = 'perfect_life.graybox.v2';
+  var META_KEY = 'perfect_life.graybox.meta.v2';
 
   var titleEl = document.getElementById('title');
   var btnStart = document.getElementById('btn-start');
   var btnContinue = document.getElementById('btn-continue');
+  var btnDays = document.getElementById('btn-days');
 
   var Save = {
-    write: function (snapshot) {
+    readRun: function () {
       try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, day: 1, at: Date.now(), state: snapshot }));
+        var raw = localStorage.getItem(RUN_KEY);
+        if (!raw) return { v: 2, latest: 0, days: {} };
+        var data = JSON.parse(raw);
+        if (!data || data.v !== 2 || !data.days) return { v: 2, latest: 0, days: {} };
+        return data;
+      } catch (e) {
+        return { v: 2, latest: 0, days: {} };
+      }
+    },
+    writeRun: function (run) {
+      try {
+        localStorage.setItem(RUN_KEY, JSON.stringify(run));
       } catch (e) {
         /* 本地存储不可用时静默降级，游戏照常可玩 */
       }
     },
-    read: function () {
+    clear: function () {
       try {
-        var raw = localStorage.getItem(SAVE_KEY);
-        if (!raw) return null;
-        var data = JSON.parse(raw);
-        return data && data.v === 1 ? data : null;
+        localStorage.removeItem(RUN_KEY);
+      } catch (e) { /* ignore */ }
+    },
+    day: function (d) {
+      var run = this.readRun();
+      return run.days[String(d)] || null;
+    },
+    writeDay: function (d, snapshot) {
+      var run = this.readRun();
+      run.days[String(d)] = snapshot;
+      run.latest = Math.max(run.latest || 0, d);
+      this.writeRun(run);
+    },
+    latest: function () {
+      var run = this.readRun();
+      return run.latest || 0;
+    },
+    writeEnd: function (snapshot) {
+      var run = this.readRun();
+      run.end = snapshot;
+      this.writeRun(run);
+    },
+    readEnd: function () {
+      var run = this.readRun();
+      return run.end || null;
+    },
+    truncate: function (d) {
+      var run = this.readRun();
+      Object.keys(run.days).forEach(function (k) {
+        if (parseInt(k, 10) > d) delete run.days[k];
+      });
+      if ((run.latest || 0) > d) run.latest = d;
+      delete run.end;
+      this.writeRun(run);
+    },
+    readMeta: function () {
+      try {
+        var raw = localStorage.getItem(META_KEY);
+        return raw ? JSON.parse(raw) : { schemaVersion: 2, moments: {}, verdicts: {}, settings: {} };
       } catch (e) {
-        return null;
+        return { schemaVersion: 2, moments: {}, verdicts: {}, settings: {} };
       }
+    },
+    writeMeta: function (meta) {
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify(meta));
+      } catch (e) { /* ignore */ }
     }
   };
 
+  function saveMeta() {
+    var meta = Save.readMeta();
+    meta.schemaVersion = 2;
+    meta.moments = meta.moments || {};
+    Object.keys(State.s.moments).forEach(function (k) {
+      meta.moments[k] = State.s.moments[k];
+    });
+    Save.writeMeta(meta);
+  }
+
   function refreshContinue() {
-    var save = Save.read();
-    btnContinue.disabled = !save;
-    btnContinue.textContent = save ? '继续（第一日 · 日初存档）' : '继续（无存档）';
+    var latest = Save.latest();
+    var done = Save.readEnd();
+    btnContinue.disabled = latest < 1;
+    btnContinue.textContent = done
+      ? '继续（第一章结束）'
+      : (latest >= 1 ? '继续（第' + latest + '日 · 日初存档）' : '继续（无存档）');
+    btnDays.disabled = latest < 1;
   }
 
   function hideTitle() {
@@ -47,27 +115,120 @@ var Game = (function () {
     refreshContinue();
   }
 
-  async function beginDay() {
+  /* 从某一天开始推进：每日先写日初快照，再播当日流程 */
+  async function playChapter(fromDay, restored) {
+    for (var d = fromDay; d <= 10; d++) {
+      if (!(d === fromDay && restored)) {
+        await Chapter1.preface(d);
+      } else {
+        var def = CHAPTER_DAYS[d];
+        State.s.day = d;
+        State.s.date = def.date;
+        State.s.weekday = def.week;
+        State.s.changes = [];
+        State.s.todayCheckin = false;
+        UI.day('第' + d + '日 · ' + def.date);
+        UI.sync();
+      }
+      Save.writeDay(d, State.snapshot());
+
+      if (d === 1) await Day.play();
+      else await Chapter1.play(d);
+    }
+
+    var action = await Chapter1.chapterEnd();
+    if (action === 'replay') {
+      await startAt(10);
+      return;
+    }
+    showTitle();
+  }
+
+  async function startNew() {
+    State.reset();
+    Save.clear();
     try {
-      await Day.play();
+      await playChapter(1, false);
     } catch (err) {
-      if (window.console) console.error(err);
+      reportError(err);
+    }
+  }
+
+  async function startAt(day) {
+    Save.truncate(day);
+    var snap = Save.day(day);
+    if (!snap) {
+      showTitle();
+      return;
+    }
+    State.restore(snap);
+    try {
+      await playChapter(day, true);
+    } catch (err) {
+      reportError(err);
+    }
+  }
+
+  async function continueGame() {
+    var endSnap = Save.readEnd();
+    if (endSnap) {
+      State.restore(endSnap);
+      try {
+        var action = await Chapter1.chapterEnd();
+        if (action === 'replay') await startAt(10);
+        else showTitle();
+      } catch (err) {
+        reportError(err);
+      }
+      return;
+    }
+    var latest = Save.latest();
+    if (latest < 1) return;
+    await startAt(latest);
+  }
+
+  function reportError(err) {
+    if (window.console) console.error(err);
+    UI.toast('流程出错：' + (err && err.message ? err.message : String(err)), 6000);
+    showTitle();
+  }
+
+  /* 标题页「回到某一天」：列出已到达的故事日（S-04） */
+  async function chooseDay() {
+    var latest = Save.latest();
+    if (latest < 1) return;
+    hideTitle();
+    var actions = [];
+    for (var d = 1; d <= latest; d++) {
+      var def = CHAPTER_DAYS[d];
+      actions.push({ text: '第' + d + '日 · ' + def.date, value: 'day' + d });
+    }
+    actions.push({ text: '取消', value: 'cancel', ghost: true });
+    var v = await UI.panel({
+      title: '回到某一天',
+      tag: '已到达的故事日',
+      body: '<p class="panel-note">载入该日日初快照，删除其后的日快照；已见判词与时刻图鉴保留。</p>',
+      actions: actions
+    });
+    if (v && v.indexOf('day') === 0) {
+      await startAt(parseInt(v.slice(3), 10));
+    } else {
+      showTitle();
     }
   }
 
   btnStart.addEventListener('click', function () {
-    State.reset();
-    Save.write(State.snapshot());
     hideTitle();
-    beginDay();
+    startNew();
   });
 
   btnContinue.addEventListener('click', function () {
-    var save = Save.read();
-    if (!save) return;
-    State.restore(save.state);
     hideTitle();
-    beginDay();
+    continueGame();
+  });
+
+  btnDays.addEventListener('click', function () {
+    chooseDay();
   });
 
   document.addEventListener('pointerdown', function (ev) {
@@ -108,13 +269,11 @@ var Game = (function () {
   refreshContinue();
 
   return {
-    restartDay: function () {
-      State.reset();
-      beginDay();
-    },
-    backToTitle: function () {
-      showTitle();
-    },
+    saveMeta: saveMeta,
+    saveEnd: function () { Save.writeEnd(State.snapshot()); },
+    saveDay: function (d) { Save.writeDay(d, State.snapshot()); },
+    backToTitle: showTitle,
+    startAt: startAt,
     save: Save
   };
 })();
