@@ -1,0 +1,34 @@
+11 套角色动画源图接入（ART_DIRECTION 19／AD-119…AD-123）
+构建：8bae949；资产补丁 0006 = 5f77b4a。
+环境：Chrome 157 headless，1366×768／1366×700，键盘；HTTP 静态目录 build/app。
+
+源图：
+- `char-<key>-walk6-idle4-320x192.png` × 11：fangluo、zhangwei、suqing、chuhanya、wenshuyao、xiaolin、zhouwei、letianyang、chenziang、sufu、jizhe。
+- 320×192 = 10 列 × 4 行，32×48 等格；行序 下／上／右／左；列 1–6 走、7–10 待机，第 9 列（待机第 3 帧）眨眼。
+- 11 张共 36,937 B；入包到 `build/app/assets/chars/`。
+
+接入：
+- `sceneassets.js` 新增 `CHAR` 映射与 `SceneAssets.char(key)`，随场景图层一起预加载，`whenReady()` 覆盖 11 张。
+- `pixel.js` 的 `sprite()` 先取 `charSheetSprite(key, dir, frame)`；有图直接按行取格，左向直接取左行，不再镜像右向。
+- `suqing` 源图映射到代码 key `suxiaoqing`；其余同名。
+- 未在 11 人内的爸爸／妈妈／王建国／老大爷／同学仍走程序化 6+4，作为回退保留。
+- 旧的 `char-ch2-walk-sheet` 与方洛样张保留为二级回退，不删。
+
+不变项：
+- 脚点锚点仍为 (16, 46)，`drawCharSprite` 仍按 `py - 47` 落图；脚点带与 y 排序未改。
+- 行走帧 0–5、待机 6–9、12fps／0.5 秒走循环、2.4 秒待机循环、静止切待机、移动回行走 0 帧的逻辑未改。
+- 四向走位、交互距离、脚点排序、阴影宽度均未改。
+
+实测：
+- 11 名角色 × 下／上 × 10 帧全部取到 32×48 图；单帧颜色数 8–10（苏小晴／温书瑶 8，方洛／张伟／小林／楚涵雅／苏父／记者 9，周薇／乐天阳／陈子昂 10）。
+- 拼版：qa/shots/CH2-V-09-char-sheets-chrome-1366x700-keyboard.png（两列六行，每行 10 帧）。
+- 场景落图：qa/shots/CH2-V-10-room501-chars-chrome-1366x768-keyboard.png、qa/shots/CH2-V-11-ch1-chars-chrome-1366x768-keyboard.png。
+
+回归：
+- 第二章全流程：第 11–18 日、28 面板、31 抉择、21 走位交互、0 console error；终局硬币 36.4、公里 34、楚 2／苏 3／温 3／周 0、期中 295 第一。
+- 第一章全流程（index-0 路线）：10 日到结束卡、28 面板、53 抉择、0 console error；该路线数学 0 分、名次零分。
+- 存档：回到第 11 日只留 10／11 快照；第 14 日连读两次硬币 10.3、公里 22 不变；结束卡恢复正常。
+
+已知不足：
+- 行走腿摆幅只有 1–2px，静态单帧偏「站桩」，动起来才成立（源图 19.4 已注明）。
+- 5 个次要角色仍是程序化帧；正式出图后可沿用同一 `CHAR` 映射替换，不需要改播放器。

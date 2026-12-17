@@ -1,5 +1,5 @@
 第二章存档、回溯与幂等（CH2-SM-02／CH2-C-01／C-03／C-04／C-05）
-构建：f03ec92（资产接入后复跑）
+构建：8bae949（11 套角色源图接入后复跑）
 环境：Chrome 157 headless，1366×768；localStorage 键 perfect_life.graybox.v2。
 
 CH2-C-01 回到某一天：

@@ -1,13 +1,13 @@
 {
   "chapter": 1,
   "status": "PASS",
-  "generatedAt": "2026-12-17T18:09:01+08:00",
+  "generatedAt": "2026-12-17T18:21:39+08:00",
   "acceptance": "qa/CHAPTER1_ACCEPTANCE.md",
   "note": "P0-1 A／P0-2 A／P0-3 ①／P0-4 A 已拍板并落地：称呼改阶段整数 + 事件目标档位封顶（第一章上限 2，在意度只读映射阈值），20 项 P0-BLOCKED 全部复验转 PASS；39 项 SKIP 保留原记录（未逐一构造全部分支）。验收对象 build/app；Chrome 157 headless；全流程 0 console error、0 FAIL、0 BLOCKED。 2026-12-17 视觉收尾：第二章资产与 AD-119…AD-126 已接入 f03ec92；第一章按 index-0 路线复跑 10 日到结束卡，0 console error。",
   "build": {
-    "commit": "f03ec92",
+    "commit": "8bae949",
     "path": "build/app/",
-    "bundleBytes": 596243,
+    "bundleBytes": 634939,
     "byteBasis": "raw"
   },
   "runtime": {
@@ -1211,9 +1211,10 @@
       "result": "PASS",
       "evidence": [
         "qa/evidence/ch1-regression.txt",
-        "qa/shots/CH2-V-07-ch1-classroom-chrome-1366x768-keyboard.png"
+        "qa/shots/CH2-V-07-ch1-classroom-chrome-1366x768-keyboard.png",
+        "qa/shots/CH2-V-11-ch1-chars-chrome-1366x768-keyboard.png"
       ],
-      "note": "视觉升级后第一章主线复跑：10 日到结束卡，28 面板、53 抉择、0 console error；该路线数学 0 分、名次零分，仅作回归。"
+      "note": "视觉与 11 套源图升级后第一章主线复跑：10 日到结束卡，28 面板、53 抉择、0 console error；该路线数学 0 分、名次零分，仅作回归。"
     }
   ],
   "blocked": [],
@@ -1228,11 +1229,11 @@
     "status": "PASS_WITH_BLOCKED",
     "generatedAt": "2026-12-17T17:45:38+08:00",
     "acceptance": "design/CHAPTER2_DESIGN.md",
-    "note": "基于 main fead712 的第二章灰盒验收：主线第 11–18 日、6 个关键抉择、市赛三分支、月目标与第 18 日月结全部可玩；资产补丁 0004／0005 已按序应用（efc886c／5a98e49），501 与深秋教室底图、6 套行走、20 张胸像、15 件道具已接入 build/app；AD-119…AD-126 的 6 帧走／4 帧待机含眨眼、10 色、1px 内侧亮边、远景雾点、窗光斑、右上主光、暗角与调色已落地。9 项依赖 T-CH2-xx 的 BLOCKED 保持原状，未自行拍板；另有 16 项未逐一构造的分支/输入/分辨率标 SKIP。验收对象 build/app；Chrome 157 headless 1366×768 键盘；全流程 0 console error、0 FAIL、0 DEFECT。",
+    "note": "基于 main fead712 的第二章灰盒验收：主线第 11–18 日、6 个关键抉择、市赛三分支、月目标与第 18 日月结全部可玩；资产补丁 0004／0005／0006 已按序应用（efc886c／5a98e49／5f77b4a），501 与深秋教室底图、20 张胸像、15 件道具、11 套四向 6 走 + 4 待机角色源图已接入 build/app；脚点、四向走位、y 排序与待机切换逻辑未改。9 项依赖 T-CH2-xx 的 BLOCKED 保持原状；19 项未逐一构造的分支/输入/分辨率标 SKIP。验收对象 build/app；Chrome 157 headless 1366×768 键盘；全流程 0 console error、0 FAIL、0 DEFECT。",
     "build": {
-      "commit": "f03ec92",
+      "commit": "8bae949",
       "path": "build/app/",
-      "bundleBytes": 596243,
+      "bundleBytes": 634939,
       "byteBasis": "raw"
     },
     "runtime": {
@@ -1927,6 +1928,33 @@
           "qa/evidence/ch2-visual.txt"
         ],
         "note": "16 方向不采用；2:1 长身不采用；32×48（1.5:1）仍是唯一行走基准；48 色板与 480×270 未改；毛玻璃/动态光柱仍归后处理。"
+      },
+      {
+        "id": "CH2-V-09",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-char-sheets.txt",
+          "qa/shots/CH2-V-09-char-sheets-chrome-1366x700-keyboard.png"
+        ],
+        "note": "11 套 char-<key>-walk6-idle4-320x192.png 已入 build/app/assets/chars；10 列 × 4 行，行序 下／上／右／左，列 1–6 走、7–10 待机；单帧 8–10 色。"
+      },
+      {
+        "id": "CH2-V-10",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-char-sheets.txt",
+          "qa/shots/CH2-V-10-room501-chars-chrome-1366x768-keyboard.png",
+          "qa/shots/CH2-V-11-ch1-chars-chrome-1366x768-keyboard.png"
+        ],
+        "note": "脚点 (16,46)、py-47 落图、四向走位、y 排序未改；行走 0–5／待机 6–9、12fps、2.4 秒待机、静止切待机与移动回 0 帧逻辑未改。"
+      },
+      {
+        "id": "CH2-V-11",
+        "result": "PASS",
+        "evidence": [
+          "qa/evidence/ch2-char-sheets.txt"
+        ],
+        "note": "suqing 源图映射到代码 key suxiaoqing；11 人外的爸爸／妈妈／王建国／老大爷／同学仍走程序化回退；旧 6 列图与方洛样张保留为二级回退。"
       }
     ],
     "blocked": [
@@ -2005,8 +2033,26 @@
       "bust": "char-ch2-bust-sheet.png 256×320，5 行 × 4 列",
       "prop": "prop-ch2-sheet.png 192×192，4×4，48px 等格",
       "fangluo": "char-fangluo-walk6-idle4.png 320×192，4 行 × 10 列（6 走 + 4 待机）",
-      "bundleFiles": 96,
-      "bundleBytes": 596243
+      "bundleFiles": 107,
+      "bundleBytes": 634939,
+      "charSheets": {
+        "files": 11,
+        "size": "320x192",
+        "grid": "10 列 × 4 行，32×48 等格",
+        "rows": [
+          "down",
+          "up",
+          "right",
+          "left"
+        ],
+        "cols": "1–6 walk, 7–10 idle",
+        "bytes": 36937,
+        "path": "build/app/assets/chars/",
+        "mapping": {
+          "suqing": "suxiaoqing"
+        },
+        "replaces": "现有程序化 6+4 帧（11 名主角色）；5 名次要角色保留程序化回退"
+      }
     }
   }
 }
