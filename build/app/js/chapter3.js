@@ -2032,7 +2032,7 @@ var Chapter3 = (function () {
         (State.s.monthGoal === 'arts'
           ? '<p class="panel-note">十一月目标「德艺双馨」只记进度（练琴 ' + State.s.piano + ' / 8）：达成与奖励待第二十八日结课考判定。</p>'
           : '') +
-        '<p class="panel-note">未做：音频、回忆录界面（第二十八日解锁）。第四章第 28–31 日可直接续接。</p>',
+        '<p class="panel-note">未做：系统小卖部轮换商品、第二部（寒假之后）、触屏竖屏 1× 字号打磨。第四章第 28–31 日可直接续接。</p>',
       actions: [
         { text: '继续（进入第四章）', value: 'continue' },
         { text: '回到第二十七日开头', value: 'replay' },

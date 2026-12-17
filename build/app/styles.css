@@ -478,15 +478,24 @@ body.touch #hintkey { display: none; }
 }
 
 .panel-box {
+  display: flex;
+  flex-direction: column;
   width: min(96%, calc(400 * var(--u)));
   max-height: 94%;
-  overflow-y: auto;
+  overflow: hidden;
   padding: calc(3 * var(--u)) calc(5 * var(--u)) calc(4 * var(--u));
   color: #22303a;
   background: var(--system-light);
   border: calc(2 * var(--u)) solid var(--system-dark);
   box-shadow: inset calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--paper-hi);
   animation: panelOpen .12s steps(4, end);
+}
+
+/* P2-1：正文单独滚动，动作按钮留在滚动区外，长面板不再把按钮裁掉 */
+#panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 /* T-CH2-06：完美通关的结算等级，只加金边外环，不改面板结构 */
@@ -502,6 +511,7 @@ body.touch #hintkey { display: none; }
 }
 
 .panel-head {
+  flex: 0 0 auto;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -629,6 +639,7 @@ body.touch #hintkey { display: none; }
 }
 
 #panel-actions {
+  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
