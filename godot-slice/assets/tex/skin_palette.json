@@ -1,0 +1,33 @@
+{
+  "_note": "\u7531 build/app/assets/busts5/bust-fangluo-calm.webp \u91c7\u6837\uff0c\u4f5c\u4e3a 3D \u6750\u8d28\u57fa\u8272\uff0c\u4f9b\u7f8e\u672f\u6821\u8272",
+  "skin_check": [
+    0.6686,
+    0.4373,
+    0.3588
+  ],
+  "skin_forehead": [
+    0.6961,
+    0.4608,
+    0.3471
+  ],
+  "hair": [
+    0.1118,
+    0.0863,
+    0.0745
+  ],
+  "uniform_white": [
+    0.4686,
+    0.4098,
+    0.449
+  ],
+  "scarf_red": [
+    0.1961,
+    0.2078,
+    0.2824
+  ],
+  "bg": [
+    0.4667,
+    0.3961,
+    0.3569
+  ]
+}
