@@ -17,6 +17,7 @@
 | `design/CHARACTERS.md` | 角色规划：小传、口吻、称呼阶段、资产需求 |
 | `design/LOCATIONS.md` | 场景规划：13 个场景（9 张底图 + 4 个布局变体）的用途、地标、动线与变体 |
 | `design/ART_DIRECTION.md` | 美术方向：HD2D 像素规范（分辨率、像素尺寸、色板、后处理、素材清单） |
+| `design/C_STYLE_SPEC.md` | C 版视觉规范：Godot 像素场景 + 像素行走 + 圆形大幅立绘弹框、960×540 构图、表情切换与资产清单 |
 | `build/app/` | 第一至四章灰盒：单页静态前端，HD2D 像素素材（PNG 图集 + 程序化兜底），程序化 WebAudio，无构建步骤 |
 | `_progress.md` | 流程进度 |
 
