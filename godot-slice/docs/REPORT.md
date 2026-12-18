@@ -2,7 +2,8 @@
 
 > 目的：用户要求「改用 Godot 重做视觉」，先做一个**可对比的纵向切片**，判断能否接近半写实 3D HD2D 参考
 > （`references/assets/ref-char-fang-luo.jpg`、`ref-classroom-dusk.jpg`）：柔光皮肤、细发丝、暖侧逆光、浅景深。
-> 范围：只在本目录 `godot-slice/` 内新建，**未改动** `build/app/`、剧情、数值与存档。
+> 第二轮追加**方案 C**：像素底图分成 4 层贴片进 3D 场景 + 像素行走图 + 对话时换 340px 圆形柔边立绘（见第 11 节）。
+> 范围：只在本目录 `godot-slice/` 内，**未改动** `build/app/`、剧情、数值与存档。
 
 ## 0. 一句话结论
 
@@ -10,10 +11,12 @@
   这套目标效果全部跑通了，且这些在现在的网页灰盒里是**做不出来**的（2D 画布没有实时 3D 光照与景深）。
 - **资产侧**：A（程序化低模 3D）**没有**达到参考图的半写实度——差距在「角色资产」而不在引擎：没有雕刻/法线/贴图就没有皮纹与骨相。
   B（2D 立牌）用现成半写实胸像，近景观感立刻接近参考，但一动就散（没有转面、没有体光、没有投影）。
-- **建议**：若要继续，**A+B 混合**最划算——3D 教室与灯光/景深（本切片已验证），角色用**现成 2D 立牌/胸像**，
-  关键近景再叠一层「高质 2D + 3D 光」；全 3D 角色需要外包建模与绑定，是本项目当前资产管线里不存在的一环。
-- **风险**：Web 导出只能用 Compatibility 渲染器，**景深/SSS/SSAO/体积雾全部不可用**（本切片的美感有一半来自这些），
-  且 wasm 36.3 MB（gzip 8.8 MB），与「首包 ≤ 15 MB」的既有约束冲突。
+- **方案 C（本轮）**：把 `build/app` 现成的四层像素底图当 3D 贴片、角色用现成 32×48 行走图、对话换 340px 圆形立绘。
+  结论是**这条路最稳**——它保留像素资产的观感，又能吃到引擎的真实分层、景深、辉光与变焦；而且它是三种方案里
+  **唯一在 Web(Compatibility) 下几乎不失真**的（代价只是窗外那层不虚、辉光变弱）。
+- **建议**：若要继续，**C 为主线**，A/B 只作为「近景特写」的备选。
+- **风险**：Web 导出 wasm 38.1 MB（gzip 9.3 MB）+ pck 3.5 MB，**原始 41.8 MB 远超「首包 ≤ 15 MB」**，
+  gzip 后 12.8 MB 才勉强进线；且 Web 端没有景深/SSS/SSAO。
 
 ## 1. Godot 安装方式与版本
 
@@ -47,6 +50,13 @@ $G --path . --rendering-driver vulkan -- --variant=b --mode=shots     # 方案 B
 $G --path . --rendering-driver vulkan --fixed-fps 30 --write-movie /tmp/a.avi --quit-after 420 -- --variant=a --mode=movie
 $G --path . --rendering-driver vulkan -- --variant=a --mode=bench     # 帧率
 $G --path . --rendering-driver vulkan -- --variant=a --mode=live      # 可走动预览（WASD）
+
+# 方案 C（注意：场景文件要写在 -- 之前，否则会跑主场景的 A/B）
+$G --path . --rendering-driver vulkan c.tscn -- --mode=shots          # 6 张 960×540 静帧
+$G --path . --rendering-driver vulkan --fixed-fps 30 --write-movie /tmp/c.avi --quit-after 552 c.tscn -- --mode=live
+$G --path . --rendering-driver vulkan c.tscn -- --mode=bench
+$G --path . --rendering-method gl_compatibility --rendering-driver opengl3 c.tscn -- --mode=shots   # 近似 Web 端画面
+
 $G --headless --path . --export-release "Web" web/index.html
 ```
 
@@ -58,17 +68,21 @@ $G --headless --path . --export-release "Web" web/index.html
 godot-slice/
   project.godot            960×540、Forward+、MSAA 2×、电影 30fps
   main.tscn / scripts/main.gd       主控：搭场景 → 放角色 → 跑 14 秒运镜时间线 → 出图/录像/测帧/预览
+  c.tscn / scripts/c_root.gd        方案 C：四层像素底图 + 像素行走图 + 圆形立绘对话，18 秒时间线
   scripts/classroom.gd              教室：地板/双色墙/三扇西窗+窗外景/黑板讲台/16 套课桌椅/吊灯/尘土/灯光
   scripts/char_lowpoly.gd           方案 A：程序化低模方洛（44,164 三角面）
   scripts/char_billboard.gd         方案 B：Sprite3D 像素行走图 + 胸像羽化卡
   scripts/geo.gd                    造形工具：椭球头（形变）、发际线发壳、球面贴片、飘带、三角巾
   scripts/mats.gd                   材质：皮肤（SSS）、头发（各向异性+发卡）、布料、木器、窗外过曝景
   shaders/grade.gdshader            全屏调色：暖冷分离 + 暗角 + 极轻色散 + 颗粒
+  shaders/portrait_circle.gdshader  圆形柔边立绘：圆形遮罩 + 柔边 + 贴边暖描边
+  shaders/portrait_halo.gdshader    立绘外圈暖色柔光
   assets/tex/                       全部程序化生成（tools/gen_textures.py，固定种子，可复算）
   assets/fonts/                     子集化的思源黑体 SC（OFL）
   assets/chars/ assets/busts/       从 build/app 复制（只读引用，未改动原文件）
+  assets/c/                         方案 C 用的 4 层教室 PNG + 4 张方洛表情胸像（同样是从 build/app 复制）
   tools/gen_textures.py             贴图生成器（含从胸像采样肤色）
-  captures/                         产出：a/ b/ compare/ video/ web/
+  captures/                         产出：a/ b/ c/ compare/ video/ web/
 ```
 
 ## 3. 两版角色怎么做的
@@ -95,6 +109,9 @@ godot-slice/
 | B 版 5 张 960×540 | `captures/b/01-wide.jpg` … `05-closeup.jpg` |
 | A 版视频 14s 30fps | `captures/video/slice-a-lowpoly.mp4` |
 | B 版视频 14s 30fps | `captures/video/slice-b-billboard.mp4` |
+| C 版 6 张 960×540 | `captures/c/01-wide.png`、`02-walk.png`、`03-dialogue-calm.png`、`04-dialogue-smile.png`、`05-dialogue-angry.png`、`06-dialogue-sad.png` |
+| C 版视频 18.4s 30fps | `captures/video/slice-c-pixelstage.mp4`（15–20 秒要求内，含走路 + 四种表情切换） |
+| C 版「近似 Web 端」对照 | `captures/web/c-compat-wide.png`、`c-compat-dialogue.png`（gl_compatibility 渲染） |
 | 三屏并排（网页版 / A / B） | `captures/compare/compare-wide.jpg`、`compare-closeup.jpg` |
 | 网页版原图裁切（对比用） | `captures/compare/web-current-{classroom,dialogue}.jpg`（取自 `qa/shots/`，非新拍的） |
 | Web 导出受挫证据 | `captures/web/webgl2-missing-in-sandbox.png` |
@@ -112,7 +129,8 @@ godot-slice/
 | Vulkan / Forward+ | B 立牌 | **3.92 fps** | 255.3 ms | 少 44k 三角面与 SSS |
 | OpenGL / Compatibility | A 低模 | 2.94 fps | 340.6 ms | 无 SSAO/SSS/DOF/体积雾（引擎直接跳过），画面明显「平」 |
 | OpenGL / Compatibility | B 立牌 | 6.88 fps | 145.5 ms | 立牌在弱渲染器下反而更稳 |
-| Movie Maker（Vulkan） | A / B | 280 / 220 ms/帧 | — | 录制时按固定 30fps 计时，所以视频仍是流畅 30fps |
+| Vulkan / Forward+ | **C 像素分层** | **7.29 fps** | 137.2 ms | 全场只有 4 个贴片 + 1 个 Sprite3D，景深只作用于窗外那一层 |
+| Movie Maker（Vulkan） | A / B / C | 372 / 220 / 115 ms/帧 | — | 录制时按固定 30fps 计时，所以视频仍是流畅 30fps |
 
 - 场景负载：全场景 **47,486 三角面**（其中角色 44,164），约 260 个 MeshInstance，1 个方向光（4K 阴影）+ 2 个聚光 + 5 个点光，
   体积雾 96×96×64、SSAO、Glow、DOF 全开。
@@ -123,11 +141,11 @@ godot-slice/
 | 项 | 大小 |
 | --- | --- |
 | `godot-slice/assets/`（贴图 + 字体 + 复制的图集） | 4.2 MB（最大单体：木地板 836 KB、脸蛋贴图 452 KB） |
-| Web 导出 `index.pck` | 3.02 MB |
-| Web 导出 `index.wasm`（Godot 4.5 引擎） | 36.3 MB |
+| Web 导出 `index.pck`（A/B 版） | 3.02 MB |
+| Web 导出 `index.wasm`（Godot 4.5 引擎） | 36.3 / **38.1 MB**（C 版重导实测 38,057,390 B） |
 | Web 导出 `index.js` + 图标等 | 0.32 MB |
-| **Web 原始合计** | **≈ 40.4 MB** |
-| **gzip 后合计** | **≈ 11.9 MB**（wasm 8.83 + pck 2.98 + js 0.10） |
+| **Web 原始合计（C 版）** | **≈ 41.8 MB** |
+| **gzip 后合计（C 版）** | **≈ 12.8 MB**（wasm 9.32 + pck 3.44 + js 0.08） |
 | 桌面可执行（导出 Linux/Windows 时） | 引擎本体另算，pck 同上 3 MB 级 |
 
 结论：**Web 端「首包 ≤ 15 MB」只有在服务器开 gzip/brotli 时勉强成立**，而且这还是「一间教室 + 一个角色」的量；
@@ -201,6 +219,102 @@ godot-slice/
 
 ## 10. 版本与产物核对
 
-- Godot `4.5.stable`，Vulkan(Forward+) 与 OpenGL(Compatibility) 都实跑过；截图 960×540；视频 960×540 / 30fps / 14.0s。
+- Godot `4.5.stable`，Vulkan(Forward+) 与 OpenGL(Compatibility) 都实跑过；截图 960×540；A/B 视频 14.0s，C 视频 18.4s。
 - 截图与视频**全部由引擎实时渲染**（`get_viewport().get_texture()` 与 Movie Maker），没有用任何外部图冒充。
 - 对比图左侧取自仓库既有 `qa/shots/`（网页版真实截图），未修改原文件。
+
+---
+
+# 11. 方案 C：像素场景 + 拟真立绘（第二轮追加）
+
+> 用户看了 B 版截图后给的新方向：「Godot 像素构建人物和场景 + 弹框中用清晰的人物不同表情图片」。
+> 全部实现在 `c.tscn` + `scripts/c_root.gd` + 两个立绘 shader 里，**没有改动** `build/app`。
+
+## 11.1 怎么做的
+
+| 块 | 做法 | 关键参数 |
+| --- | --- | --- |
+| 场景 | `build/app/assets/scenes/` 的四层 PNG（480×270）各做一个 `QuadMesh`，按 z = floor 0 / mid −1.2 / far −2.4 / fore +1.2 摆放；尺寸按 `(CAM_D − z) / CAM_D` 补偿，使四层在屏幕上**逐像素对齐** | `CAM_D=13.6`、`PX=0.027`、fov 30° 时 480×270 → 960×540 正好 2× |
+| 像素保真 | 全部 `TEXTURE_FILTER_NEAREST` + alpha scissor；far 层 unshaded，其余 per-pixel + emission（0.58）托住原画明度 | 黑板边缘实测 **1 px 内完成过渡**（见 11.4） |
+| 相机 | **固定距离，只做 fov 30°→25.8° 变焦**，不做推拉 | 推拉会把每层的放大倍数改坏并露出底图外沿；变焦是全体等比放大，分层对齐不破 |
+| 光 | 暖色主光（SpotLight + 1024 窗格 `light_projector`）+ 冷补光（Omni）+ 角色暖色外沿 | 主光 1.75、补光 0.45、环境 0.30 |
+| 角色 | `char-fangluo-walk6-idle4-320x192.png` 做 `Sprite3D`（10×4 图集、四向 6 走 + 4 待机），32×48 世界尺寸不变 | `pixel_size = PX·(CAM_D−z)/CAM_D`，屏幕上恒为 64×96 px |
+| 轮廓光 | 同图放大 7.5% 的 ADD 混合副本（暖橙）垫在本体后面 | 因为 billboard 法线永远朝镜头，真 rim 光打不上（见 11.4） |
+| 影子 | 脚下一张压扁的软椭圆（`blob_shadow`），随步频轻微呼吸 | 相机是正投影视角，水平地面片在屏幕上投影为零，真 3D 阴影在这里无解 |
+| 对话 | CanvasLayer 95：340px 圆形柔边立绘（自写 canvas_item shader：圆形遮罩 + 柔边 + 贴边暖描边）+ 外圈暖光 + 848×134 深色对话条 + 金色名字 19px + 正文 23px | 立绘只出现在对话，**不进 3D 景深、不吃场景光**（按用户要求） |
+
+时间线 18 秒：全景（fov 30）→ 3.3–7.4s 向右走 3.55 m（6 帧循环，11 fps）→ 停在画面中央 → 8.5s 起四段对话，
+calm / smile / angry / sad 每段 2.5–3s。对话一开始角色整组隐藏——96px 高的像素小人站在 134px 高的对话框后面
+只会露出半个头，而对话主体本来就是立绘。
+
+## 11.2 与用户参考图（B 版那张对话图）的差距
+
+| 维度 | B 版参考（用户认可的图） | C 版 | 差多少 |
+| --- | --- | --- | --- |
+| 构图 | 居中大立绘 + 底部细长对话条 | 同构：340px 圆形立绘居中 + 848×134 对话条 | **基本复刻** |
+| 立绘质感 | 256 WebP 直接铺满圆角方卡 | 同源 256 WebP，圆形柔边 + 暖描边 | 同源，只多了圆形裁切 |
+| 背景虚化 | 整张 3D 教室按深度**连续**虚化 | 只有 far 层（窗外）虚化，中景/地面/前景都是清晰的像素 | **差一档**：像素分层的虚化只能「整层」发生，层内没有连续的光学过渡 |
+| 立绘与场景的关系 | 胸像卡摆在 3D 里，吃同一盏灯、同一份景深 | 立绘在 CanvasLayer，与场景**完全解耦** | 这是用户明确要的取舍：立绘清晰了，但也变成「贴纸」而不是「同处一室」 |
+| 人物体位 | 3D 立牌有体积、有投影 | 像素行走图只有 4 向换帧，没有转面 | 资产决定，非引擎问题 |
+| 光 | 暖侧逆光把立牌边缘打亮 | 暖色 ADD 外沿模拟，读起来像「描边」而不是「被打亮」 | 差一档（见 11.4） |
+
+一句话：**构图与立绘已经对齐参考图；差的是「背景虚化的连续性」和「立绘与场景的光的连通性」**——
+这两点恰好是 2D 像素分层这种做法的物理上限，不是参数没调好。
+
+## 11.3 Godot 里「像素场景接 3D 光」到底接到了什么（实测）
+
+1. **法线问题（最硬的一条）**：贴片和 billboard 的法线永远朝镜头，从侧后方来的光 `N·L ≤ 0`，**一个光子都打不上**。
+   所以「暖侧逆光」在这套结构里只能靠三样东西凑：① 主光改从相机一侧斜上打（造出方向感的亮面）；② 角色用暖色 ADD 副本做外沿；
+   ③ 让像素画自己烤在里面的光负责「明暗」。想要真正的侧逆光体积感，必须换成有厚度的网格模型（= 方案 A 的路线）。
+2. **染色幅度只有 15–25%**：环境 0.30 + emission 0.58 + 主光 1.75 时，中景地砖 RGB 从原画的 `(150,140,125)` 变成 `(147,136,117)`，
+   几乎 1:1 保真；主光加到 2.3 试过，地板整片发灰、像素画的层次被洗掉。**像素底图的实时光上限就在这里**。
+3. **`light_projector`（4.5 里已不叫 `light_cookie`）能投窗格，但抢不过画好的光**：1024 窗格 cookie 投在地砖上，
+   肉眼几乎只能看出「有一点点亮暗起伏」。因为地砖上的窗光已经画死在像素里了，实时投影是**叠在**它上面的第二层。
+4. **景深只能按层**：far(16.0)、fore(12.4) 可以虚，mid(14.8)/floor(13.6)/角色(13.5) 保持锐利。
+   实测黑板边缘 1 px 内完成过渡（锐），左侧近处课桌边缘过渡 8 px（糊）——「主画面像素不糊、背景柔化」这条是成立的。
+5. **辉光踩坑**：glow 阈值 1.02 时，地砖上一颗 4×4 的亮黄像素会被泛光糊成 30 px 的大黄斑（第一版截图里像是贴在角色胸口的污渍）。
+   把阈值抬到 1.15、只给窗外那层加 emission，才变成「窗户柔光」而没有杂斑。
+6. **前景层与角色的深度冲突**：`fore` 层里有几颗飘尘光点正好落在角色身高这一带，被前景虚化后糊成一团贴在胸口。
+   最后的解法是把角色挪到 `fore` 层之前（z=+1.35）并**关掉近景虚化**——代价是没有了前景 bokeh，收益是像素边缘全域锐利。
+
+## 11.4 Web 导出：仍然超，但 C 版是唯一「降级后还能看」的
+
+| 项 | C 版实测 |
+| --- | --- |
+| `index.wasm` | 38,057,390 B（gzip 9.32 MB） |
+| `index.pck` | 3,475,204 B（gzip 3.44 MB） |
+| `index.js` + 其余 | ≈ 0.32 MB |
+| **原始合计** | **≈ 41.8 MB** |
+| **gzip 合计** | **≈ 12.8 MB** |
+
+- 结论：**Web 导出仍然远超「首包 ≤ 15 MB」**（原始 41.8 MB 是红线的 2.8 倍）；只有服务端开 gzip/brotli、且把
+  `index.wasm` 单独做长缓存，才压到 12.8 MB 勉强入线。这不是内容多少的问题，是 **Godot 4.5 的 wasm 引擎本体就有 38 MB**。
+- 画面代价：Web 只能用 `gl_compatibility`，**DOF 直接不可用**（引擎会打印 `DoF blur is only available when using the Forward+ or Mobile renderers`），
+  Glow 也会明显减弱。对照图见 `captures/web/c-compat-wide.png` / `c-compat-dialogue.png`：
+  丢失的是「窗外那层虚化 + 窗户柔光」，**像素场景本体、构图、立绘、对话条全部不受影响**。
+- 所以对 C 版的判断是：**原生 Godot（桌面/Steam）效果最好；网页版不是不能做，但要接受「无景深、弱辉光」，且首包要 41.8 MB 或靠压缩进线**。
+  如果目标平台必须是一打开就玩的网页，**网页版仍建议沿用现在 `build/app` 的 Canvas 方案**（零下载、零 wasm）。
+
+## 11.5 四章迁移的大致工作量（C 版路线）
+
+| 块 | 现状 | 迁移要做的事 | 量级 |
+| --- | --- | --- | --- |
+| 场景 | 9 张底图 + 4 个布局变体（`build/app/assets/scenes/`），已是「远/中/地/前」四层结构 | 每张底图导一次四层 + 一个 4 行的时间线（本切片已把流程脚本化，可复制 `c_root.gd` 的分层函数） | **小**：每张底图 ≈ 半小时，9 张 ≈ 0.5 天 |
+| 角色 | 11 名 × 10 套动作，32×48 图集现成 | 只需 import + 一份「角色表」（id → 图集 + 立绘 4 表情），零建模 | **小**：本切片已跑通 |
+| 对话/立绘 | `busts5/` 20 张 256 WebP 现成，`build/app` 有一套 DOM 对话 | 重写成 Godot 的 Control + 数据驱动（剧情 JSON/资源），立绘按表情换图 | **中**：是 UI + 状态机重写，不是美术活 |
+| 走位 | 现在的网页版是「四向自由走动 + 脚点排序」 | C 版是固定机位 + 变焦，若要自由走动得改成「角色在世界里移动 + 相机跟随」，走位与脚点排序要重做 | **中–大**：这是本切片没做的部分 |
+| 剧情数据 | `build/app/js/chapter*.js` 纯数据 | 可直接转成 Godot 资源，代码不能复用 | **中** |
+| 存档 | localStorage | `user://`，模型要重定（REQUIREMENTS 的 P0 未拍板） | **小** |
+| 音频 | 尚无 | 两条 BGM + 音效系统 | **中** |
+| 验收 | `qa/` 191 张 + verification.json | 全部重拍（Godot 里可以脚本化出图，本切片的 `--mode=shots` 就是雏形） | **中** |
+
+按「章」估：**第一章（1–13 章故事日）用 C 版路线重做 ≈ 场景 3 张底图 × 四层 + 5 名角色 + 对话系统重写**；
+第二至四章主要是加场景与人物，边际成本会明显下降。真正的大头不是场景，是**对话/分支/存档/走位这套系统重写**。
+
+## 11.6 C 版已知缺口
+
+- 只有一个场景、一个角色、四张表情；没有分支、没有存档、没有音频。
+- 立绘只有 256px 源图，340px 显示已经是 1.33× 放大，近看会略软（不是引擎问题，是源图分辨率）。
+- 角色在对话开始时是「整组隐藏」，不是淡出；视频里表现为一次切换。
+- 变焦是写死的时间线（`_at()`），`--mode=live` 只是回放，不是可交互控制。
+- 没有真机 GPU 帧率：7.29 fps 是 lavapipe（CPU 光栅）的数，只用于横向比较。
