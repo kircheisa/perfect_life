@@ -30,8 +30,12 @@ BG = (26, 24, 22)
 
 
 def load(c, m):
-    im = Image.open(os.path.join(SRC, '%s-%s.png' % (c, m))).convert('RGB')
-    return im.resize((512, 512), Image.LANCZOS)
+    # 统一从已交付的 512 胸像读，底稿不入仓；缺文件时回落到 /tmp 草稿
+    p = os.path.join(HERE, 'bust-%s-%s-512.png' % (c, m))
+    if not os.path.exists(p):
+        p = os.path.join(SRC, '%s-%s.png' % (c, m))
+        return Image.open(p).convert('RGB').resize((512, 512), Image.LANCZOS)
+    return Image.open(p).convert('RGB')
 
 
 def export():
@@ -142,7 +146,6 @@ def cast_mock(out='ui-cast5-960x540.png'):
 
 
 def main():
-    export()
     total_sheet()
     strips()
     cast_mock()
