@@ -103,11 +103,9 @@ var UI = (function () {
     '吉他老师': 'wang', '老师': 'wang'
   };
 
-  var faceCv = null;
-  var faceCtx = null;
-  var faceBox = null;
-  var lastFace = null;
-  /* 半写实胸像只接这五人；其余角色继续用程序化／图集胸像 */
+  /* C 版圆形大立绘（design/C_STYLE_SPEC.md 1.3／1.6／1.7）
+     画布 328×328（960 显示坐标），圆心 (164,164)、半径 124、羽化 14、金环 2；
+     五人走 256 WebP，其他角色回退 64×64 像素胸像，几何与动效不变。 */
   var BUST5_FOR = { fangluo: 1, chuhanya: 1, suxiaoqing: 1, wenshuyao: 1, zhangwei: 1 };
   var BUST5_MOOD = {
     calm: 'calm', 'default': 'calm',
@@ -115,39 +113,150 @@ var UI = (function () {
     angry: 'angry',
     sad: 'sad', cry: 'sad'
   };
+  var PORTRAIT_SIZE = 328;
+  var PORTRAIT_C = 164;
+  var PORTRAIT_R = 124;
+  var PORTRAIT_FEATHER = 14;
+  var PORTRAIT_RING = 2;
+  var portraitBox = null;
+  var portraitLayers = [];
+  var portraitOff = null;
+  var portraitActive = 0;
+  var portraitTimer = null;
+  var lastFace = null;
+  var lastPortrait = null;
+
+  function initPortrait() {
+    portraitBox = el('portrait');
+    portraitLayers = [el('portrait-a'), el('portrait-b')];
+    portraitOff = document.createElement('canvas');
+    portraitOff.width = PORTRAIT_SIZE;
+    portraitOff.height = PORTRAIT_SIZE;
+  }
+
+  function paintPortrait(ctx, source) {
+    ctx.clearRect(0, 0, PORTRAIT_SIZE, PORTRAIT_SIZE);
+    /* 外发光 #FFD9A0：24 扩散、峰值 27%、14 模糊 */
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 217, 160, .27)';
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = 'rgba(255, 217, 160, .18)';
+    ctx.beginPath();
+    ctx.arc(PORTRAIT_C, PORTRAIT_C, PORTRAIT_R - 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    /* 整张 256 的内切圆，外圈 14px 用径向渐变羽化到 0 */
+    var off = portraitOff.getContext('2d');
+    off.clearRect(0, 0, PORTRAIT_SIZE, PORTRAIT_SIZE);
+    off.globalCompositeOperation = 'source-over';
+    off.imageSmoothingEnabled = !!source.smooth;
+    if ('imageSmoothingQuality' in off) off.imageSmoothingQuality = 'high';
+    var d = PORTRAIT_R * 2;
+    off.drawImage(source.img, PORTRAIT_C - PORTRAIT_R, PORTRAIT_C - PORTRAIT_R, d, d);
+    off.globalCompositeOperation = 'destination-in';
+    var mask = off.createRadialGradient(PORTRAIT_C, PORTRAIT_C, PORTRAIT_R - PORTRAIT_FEATHER, PORTRAIT_C, PORTRAIT_C, PORTRAIT_R);
+    mask.addColorStop(0, 'rgba(0,0,0,1)');
+    mask.addColorStop(0.5, 'rgba(0,0,0,.92)');
+    mask.addColorStop(1, 'rgba(0,0,0,0)');
+    off.fillStyle = mask;
+    off.fillRect(0, 0, PORTRAIT_SIZE, PORTRAIT_SIZE);
+    off.globalCompositeOperation = 'source-over';
+    ctx.drawImage(portraitOff, 0, 0);
+
+    /* 金环：2px、内缩 2px，只描一圈 */
+    ctx.beginPath();
+    ctx.arc(PORTRAIT_C, PORTRAIT_C, PORTRAIT_R - PORTRAIT_RING - 1, 0, Math.PI * 2);
+    ctx.lineWidth = PORTRAIT_RING;
+    ctx.strokeStyle = 'rgba(232, 195, 90, .46)';
+    ctx.stroke();
+  }
+
+  function hidePortrait() {
+    if (!portraitBox) return;
+    /* 只收起可见性，保留 lastPortrait：同一角色下一句不重播入场，换表情／换人才走 140／300ms */
+    portraitBox.classList.add('hidden');
+    portraitLayers.forEach(function (l) {
+      l.style.transition = 'none';
+      l.style.opacity = '0';
+    });
+  }
+
+  function showPortrait(source, sig, key, moodKey) {
+    if (!portraitBox) initPortrait();
+    portraitBox.classList.remove('hidden');
+    var mode = !lastPortrait ? 'enter' : (lastPortrait.key === key ? 'mood' : 'person');
+    var dur = mode === 'enter' ? 220 : (mode === 'mood' ? 140 : 300);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) dur = 60;
+
+    if (portraitTimer) { clearTimeout(portraitTimer); portraitTimer = null; }
+    /* 上一次过渡未结束时先收干净，避免往淡出层上画新图 */
+    portraitLayers.forEach(function (l, i) {
+      if (i !== portraitActive) l.style.opacity = '0';
+    });
+
+    var idx = 1 - portraitActive;
+    var layer = portraitLayers[idx];
+    var prev = portraitLayers[portraitActive];
+    paintPortrait(layer.getContext('2d'), source);
+
+    layer.style.transition = 'none';
+    layer.style.opacity = '0';
+    layer.style.transform = mode === 'enter' ? 'translateY(6px) scale(.94)'
+      : (mode === 'person' ? 'scale(.94)' : 'scale(1)');
+    void layer.offsetWidth;
+
+    layer.style.transition = 'opacity ' + dur + 'ms linear, transform ' + dur + 'ms ease-out';
+    layer.style.opacity = '1';
+    layer.style.transform = 'scale(1)';
+    if (mode === 'mood') {
+      layer.classList.remove('pulse');
+      void layer.offsetWidth;
+      layer.classList.add('pulse');
+    }
+
+    if (prev && prev !== layer) {
+      var pd = reduce ? 60 : (mode === 'person' ? 120 : dur);
+      prev.style.transition = 'opacity ' + pd + 'ms linear, transform ' + pd + 'ms ease-out';
+      prev.style.opacity = '0';
+      prev.style.transform = mode === 'person' ? 'scale(.96)' : 'scale(1)';
+    }
+
+    portraitActive = idx;
+    portraitTimer = setTimeout(function () {
+      portraitTimer = null;
+      prev.style.opacity = '0';
+      layer.style.transition = 'none';
+      layer.classList.remove('pulse');
+    }, dur + 200);
+    lastPortrait = { key: key, mood: moodKey, sig: sig };
+  }
 
   function setFace(who, mood) {
-    if (!faceCv) {
-      faceCv = el('dface');
-      faceCtx = faceCv.getContext('2d');
-      faceBox = el('dface-box');
-    }
+    if (!portraitBox) initPortrait();
+    var kind = dlg.dataset.kind;
     var key = NAME2KEY[who];
-    var m = BUST5_MOOD[mood || 'calm'] || 'calm';
+    var raw = mood || 'calm';
+    var m = BUST5_MOOD[raw] || 'calm';
     lastFace = { who: who, mood: mood };
-    faceCtx.clearRect(0, 0, 64, 64);
-    faceCv.classList.remove('photo');
-    if (faceBox) faceBox.classList.remove('photo');
 
-    var photo = key && BUST5_FOR[key] && window.SceneAssets && SceneAssets.bust5
+    /* 心声与旁白隐藏立绘（CV-08）；没有角色 key 也不显示 */
+    if (kind !== 'say' || !key) { hidePortrait(); return; }
+
+    var photo = BUST5_FOR[key] && window.SceneAssets && SceneAssets.bust5
       ? SceneAssets.bust5(key, m) : null;
-    if (photo) {
-      /* 照片卡：256×256 平滑缩到 64×64，保留暖灰底；1px 深色外框 + 1px 内侧高光 */
-      faceCtx.imageSmoothingEnabled = true;
-      if ('imageSmoothingQuality' in faceCtx) faceCtx.imageSmoothingQuality = 'high';
-      faceCtx.drawImage(photo, 0, 0, 64, 64);
-      faceCtx.lineWidth = 1;
-      faceCtx.strokeStyle = 'rgba(32,27,23,.88)';
-      faceCtx.strokeRect(0.5, 0.5, 63, 63);
-      faceCtx.strokeStyle = 'rgba(255,247,233,.6)';
-      faceCtx.strokeRect(1.5, 1.5, 61, 61);
-      faceCv.classList.add('photo');
-      if (faceBox) faceBox.classList.add('photo');
+    var source = photo ? { img: photo, smooth: true } : { img: PIX.bust(key, raw), smooth: false };
+    var sig = key + '|' + m + '|' + (photo ? 'photo' : 'pixel');
+    if (lastPortrait && lastPortrait.sig === sig) {
+      portraitBox.classList.remove('hidden');
+      var cur = portraitLayers[portraitActive];
+      cur.style.transition = 'none';
+      cur.style.transform = 'scale(1)';
+      cur.style.opacity = '1';
       return;
     }
-    if (!key) return;
-    faceCtx.imageSmoothingEnabled = false;
-    faceCtx.drawImage(PIX.bust(key, mood || 'calm'), 0, 0);
+    showPortrait(source, sig, key, m);
   }
 
   /* 胸像晚到时补画：只刷新当前说话人对应的 key/mood，避免换台词的竞态 */
@@ -244,6 +353,7 @@ var UI = (function () {
         window.removeEventListener('keydown', onKey, true);
         document.removeEventListener('pointerdown', onDown, true);
         dlg.classList.add('hidden');
+        hidePortrait();
         popModal();
         return true;
       }
@@ -356,6 +466,7 @@ var UI = (function () {
         choicesBox.classList.add('hidden');
         choicesBox.innerHTML = '';
         dlg.classList.add('hidden');
+        hidePortrait();
         popModal();
         resolve(idx);
       }

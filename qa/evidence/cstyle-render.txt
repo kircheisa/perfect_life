@@ -1,0 +1,23 @@
+# C 版立绘弹框渲染检查（对话界面）
+# 构建：本轮 C 版改动；Chrome 157.0.8103.38 headless；用 UI.say / UI.choose 直接渲染（不改剧情）；
+# 通过 CDP 把 prefers-reduced-motion 设为 no-preference 后读过渡时长，再逐项读 DOM 矩形。
+# 截图：qa/shots/CSTYLE-1366x768-<key>.png（五人＋回退）、CSTYLE-choices-<viewport>.png。
+
+=== 三视口对话（含立绘） ===
+844×390：对话条在画面内=true，立绘可见=true，文字裁切=false；圆 214,165–338,289
+390×844：对话条在画面内=true，立绘可见=true，文字裁切=false；圆 26,398–127,498
+
+=== 1366×768 ===
+方洛（calm）：立绘可见=true，圆 267,324–515,572；对话框 267,516 832×120；文字裁切=false；过渡=opacity 220ms linear, transform 220ms ease-out
+楚涵雅（smile）：立绘可见=true，圆 267,324–515,572；对话框 267,516 832×120；文字裁切=false；过渡=opacity 300ms linear, transform 300ms ease-out
+苏小晴（sad）：立绘可见=true，圆 267,324–515,572；对话框 267,516 832×120；文字裁切=false；过渡=opacity 300ms linear, transform 300ms ease-out
+温书瑶（angry）：立绘可见=true，圆 267,324–515,572；对话框 267,516 832×120；文字裁切=false；过渡=opacity 300ms linear, transform 300ms ease-out
+张伟（happy）：立绘可见=true，圆 267,324–515,572；对话框 267,516 832×120；文字裁切=false；过渡=opacity 300ms linear, transform 300ms ease-out
+回退 王建国：立绘可见=true，不透明层=["1","0"]
+换表情过渡=opacity 140ms linear, transform 140ms ease-out（期望 0.14s）；换人过渡=opacity 300ms linear, transform 300ms ease-out（期望 0.3s）
+心声立绘隐藏=true；旁白立绘隐藏=true
+1366×768 选项：左缘 531 / 立绘右缘 515，不重叠=true，选项在画面内=true，对话条在画面内=true，文字裁切=false
+844×390 选项：左缘 346 / 立绘右缘 338，不重叠=true，选项在画面内=true，对话条在画面内=true，文字裁切=false
+390×844 选项：左缘 133 / 立绘右缘 127，不重叠=true，选项在画面内=true，对话条在画面内=true，文字裁切=false
+未捕获异常：无
+HTTP ≥400：无

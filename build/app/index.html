@@ -38,13 +38,18 @@
 
     <div id="toast" class="hidden"></div>
 
+    <!-- C 版圆形大立绘：328×328 画布（248 直径 + 40 边距），底缘被对话条裁切 -->
+    <div id="portrait" class="hidden" aria-hidden="true">
+      <canvas class="portrait-layer" id="portrait-a" width="328" height="328"></canvas>
+      <canvas class="portrait-layer" id="portrait-b" width="328" height="328"></canvas>
+    </div>
+
     <div id="dialogue" class="hidden" data-kind="say">
       <div id="dlg-tools">
         <button id="btn-log" type="button" title="回看已读台词">回看</button>
         <button id="btn-fast" type="button" title="快进">快进</button>
         <button id="btn-skipread" type="button" title="已读台词自动跳过">已读跳过</button>
       </div>
-      <div id="dface-box"><canvas id="dface" width="64" height="64"></canvas></div>
       <div id="speaker"></div>
       <div class="dtext-col">
         <div id="dtext"></div>

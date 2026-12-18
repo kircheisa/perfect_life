@@ -259,156 +259,161 @@ body.touch #hintkey { display: none; }
   border: calc(1 * var(--u)) solid var(--system-dark);
 }
 
-/* ---------- 对话框（AD-72、AD-73、AD-74） ---------- */
+/* ---------- C 版立绘弹框（design/C_STYLE_SPEC.md；960 显示坐标 ÷2 写入 --u） ---------- */
 
+/* 圆形大立绘：画布 164u（328 显示），圆心 (94,167)、直径 124u（248 显示） */
+#portrait {
+  position: absolute;
+  left: calc(12 * var(--u));
+  top: calc(85 * var(--u));
+  width: calc(164 * var(--u));
+  height: calc(116 * var(--u)); /* 裁到对话条上沿 y=201，底缘被条压住 */
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.portrait-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(164 * var(--u));
+  height: calc(164 * var(--u));
+  opacity: 0;
+  transform-origin: 50% 50%;
+  image-rendering: auto;
+  will-change: opacity, transform;
+}
+
+@keyframes portraitPulse {
+  0% { transform: scale(1); }
+  55% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+.portrait-layer.pulse { animation: portraitPulse 180ms ease-out; }
+
+/* 对话条：深色 94%、金边 1u（显示 2px）、圆角 6u（显示 12px） */
 #dialogue {
   position: absolute;
-  left: calc(10 * var(--u));
-  right: calc(10 * var(--u));
-  bottom: calc(8 * var(--u));
-  height: calc(68 * var(--u));
-  color: var(--ink);
-  background: rgba(244, 241, 230, .96);
-  border: calc(2 * var(--u)) solid var(--uniform);
-  box-shadow:
-    inset calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--paper-hi),
-    inset 0 calc(-1 * var(--u)) 0 var(--paper-lo);
+  left: calc(32 * var(--u));
+  top: calc(201 * var(--u));
+  width: calc(416 * var(--u));
+  height: calc(60 * var(--u));
+  border-radius: calc(6 * var(--u));
+  color: #EEE7D8;
+  background: rgba(20, 17, 15, .94);
+  border: calc(1 * var(--u)) solid rgba(201, 162, 74, .47);
+  box-shadow: inset 0 calc(1 * var(--u)) 0 rgba(255, 226, 170, .14);
+  z-index: 30;
 }
 
 #dlg-tools {
   position: absolute;
-  right: calc(3 * var(--u));
-  top: calc(-9 * var(--u));
+  right: 0;
+  top: calc(-14 * var(--u));
   display: flex;
   gap: calc(2 * var(--u));
   z-index: 2;
 }
 
 #dlg-tools button {
-  padding: 0 calc(2 * var(--u));
+  padding: 0 calc(3 * var(--u));
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: calc(5.6 * var(--u));
-  line-height: calc(8 * var(--u));
-  color: #2f3a42;
-  background: rgba(244, 241, 230, .96);
-  border: calc(1 * var(--u)) solid var(--system-dark);
+  font-size: calc(6 * var(--u));
+  line-height: calc(11 * var(--u));
+  color: #E8C35A;
+  background: rgba(20, 17, 15, .92);
+  border: calc(1 * var(--u)) solid rgba(201, 162, 74, .5);
+  border-radius: calc(2 * var(--u));
   cursor: pointer;
 }
 
 #dlg-tools button.on {
-  color: #fff;
-  background: var(--uniform);
-  border-color: var(--uniform-dark);
+  color: #14110F;
+  background: #E8C35A;
+  border-color: #E8C35A;
 }
 
-#dface-box {
-  position: absolute;
-  left: calc(8 * var(--u));
-  bottom: calc(10 * var(--u));
-  width: calc(64 * var(--u));
-  height: calc(64 * var(--u));
-  background: #dfe6ec;
-  border: calc(1 * var(--u)) solid var(--system);
-}
-
-#dface {
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-
-/* 半写实五人胸像：平滑缩放，暖灰底直接当照片卡底，不抠图 */
-#dface.photo {
-  image-rendering: auto;
-}
-
-#dface-box.photo {
-  background: #ded4c8;
-  border-color: rgba(32, 27, 23, .88);
-}
-
-#dialogue[data-kind="inner"] #dface-box,
-#dialogue[data-kind="nar"] #dface-box { display: none; }
-
+/* 名字：金色 13u（显示 26px），基线下方 1u 金线；无底板 */
 #speaker {
   position: absolute;
-  left: calc(76 * var(--u));
-  top: calc(-12 * var(--u));
-  min-width: calc(84 * var(--u));
-  height: calc(18 * var(--u));
-  padding: 0 calc(3 * var(--u));
-  font-size: calc(8 * var(--u));
-  line-height: calc(18 * var(--u));
+  left: calc(140 * var(--u));
+  top: calc(9 * var(--u));
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: calc(13 * var(--u));
+  line-height: calc(15 * var(--u));
   font-weight: 700;
-  letter-spacing: .08em;
-  color: #fff;
-  background: var(--uniform);
-  border-top: calc(1 * var(--u)) solid var(--uniform-light);
-  border-bottom: calc(1 * var(--u)) solid var(--uniform-dark);
+  letter-spacing: .02em;
+  color: #E8C35A;
+  background: none;
+  border-bottom: calc(1 * var(--u)) solid rgba(232, 195, 90, .35);
+  padding: 0;
 }
 
-#dialogue[data-kind="inner"] #speaker { background: #8d8477; border-color: #6b6156; }
 #dialogue[data-kind="nar"] #speaker { display: none; }
 
+/* 正文：11u（显示 22px）、行高 15u；文字起点 140u = 立绘右缘 156u 再留 16u */
 .dtext-col {
-  position: relative;
-  height: 100%;
-  margin-left: calc(86 * var(--u));
-  padding: calc(7 * var(--u)) calc(4 * var(--u)) 0 0;
-}
-
-#dialogue[data-kind="inner"] .dtext-col { margin-left: calc(90 * var(--u)); }
-#dialogue[data-kind="nar"] .dtext-col { margin-left: calc(10 * var(--u)); padding-top: calc(9 * var(--u)); }
-
-#dialogue[data-kind="inner"] .dtext-col::before {
-  content: "";
   position: absolute;
-  left: calc(-4 * var(--u));
-  top: calc(7 * var(--u));
-  bottom: calc(8 * var(--u));
-  width: calc(2 * var(--u));
-  background: var(--inner);
+  left: calc(140 * var(--u));
+  top: calc(24 * var(--u));
+  width: calc(270 * var(--u));
+  height: calc(34 * var(--u));
+  margin: 0;
+  padding: 0;
 }
+
+#dialogue[data-kind="inner"] .dtext-col {
+  left: calc(142 * var(--u));
+  width: calc(268 * var(--u));
+  border-left: calc(1 * var(--u)) solid rgba(232, 195, 90, .55);
+  padding-left: calc(3 * var(--u));
+}
+
+#dialogue[data-kind="nar"] .dtext-col { left: calc(140 * var(--u)); }
 
 #dtext {
   white-space: pre-wrap;
   font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
-  font-size: calc(9 * var(--u));
-  line-height: 1.6;
-  letter-spacing: .02em;
+  font-size: calc(11 * var(--u));
+  line-height: calc(15 * var(--u));
+  letter-spacing: .01em;
+  color: #EEE7D8;
 }
 
 #dialogue[data-kind="inner"] #dtext {
-  color: var(--inner);
+  color: #B9AD9C;
   font-style: italic;
-  font-size: calc(8 * var(--u));
+  font-size: calc(11 * var(--u));
 }
 
-#dialogue[data-kind="nar"] #dtext { color: var(--nar); }
+#dialogue[data-kind="nar"] #dtext { color: #C9BFAE; }
 
+/* 继续指示：金色三角，常亮 */
 #dmore {
   position: absolute;
-  right: calc(2 * var(--u));
-  bottom: calc(1 * var(--u));
-  font-size: calc(5 * var(--u));
-  color: #9aa4ad;
-  animation: blink 1.1s steps(2, start) infinite;
+  right: calc(11 * var(--u));
+  bottom: calc(3 * var(--u));
+  font-size: calc(8 * var(--u));
+  line-height: 1;
+  color: #E8C35A;
 }
 
-@keyframes blink { 50% { opacity: .1; } }
-
-/* ---------- 选项四态（AD-76） ---------- */
+/* ---------- 选项：C 版同一套深色条 + 金边，避开左侧圆形立绘 ---------- */
 
 #choices {
   position: absolute;
-  right: calc(16 * var(--u));
-  bottom: calc(88 * var(--u));
+  left: calc(164 * var(--u));
+  right: calc(32 * var(--u));
+  bottom: calc(73 * var(--u));
   display: flex;
   flex-direction: column;
-  gap: calc(4 * var(--u));
-  width: calc(168 * var(--u));
-  max-height: 70%;
+  gap: calc(3 * var(--u));
+  width: auto;
+  max-height: calc(170 * var(--u));
   overflow-y: auto;
+  z-index: 50;
 }
 
 .choice {
@@ -417,42 +422,43 @@ body.touch #hintkey { display: none; }
   align-items: baseline;
   gap: calc(2 * var(--u));
   width: 100%;
-  min-height: calc(26 * var(--u));
-  padding: calc(2 * var(--u)) calc(4 * var(--u));
+  min-height: calc(24 * var(--u));
+  padding: calc(2 * var(--u)) calc(5 * var(--u));
   font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
   font-size: calc(9 * var(--u));
   line-height: 1.35;
   text-align: left;
-  color: var(--ink);
-  background: var(--paper);
-  border: calc(2 * var(--u)) solid var(--uniform);
-  box-shadow: inset calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--paper-hi);
+  color: #EEE7D8;
+  background: rgba(20, 17, 15, .94);
+  border: calc(1 * var(--u)) solid rgba(201, 162, 74, .55);
+  border-radius: calc(3 * var(--u));
+  box-shadow: inset 0 calc(1 * var(--u)) 0 rgba(255, 226, 170, .12);
   cursor: pointer;
 }
 
 .choice:hover, .choice:focus-visible {
-  color: #fff;
-  background: var(--scarf);
-  border-color: var(--scarf);
-  border-left-width: calc(4 * var(--u));
+  color: #14110F;
+  background: #E8C35A;
+  border-color: #E8C35A;
+  border-left-width: calc(2 * var(--u));
   outline: none;
 }
 
 .choice:active {
-  color: #eef2f6;
-  background: var(--uniform-mid);
-  border-color: var(--uniform-dark);
+  color: #14110F;
+  background: #C9A24A;
+  border-color: #C9A24A;
   transform: translateY(calc(2 * var(--u)));
 }
 
 .choice:hover .num, .choice:hover .note,
-.choice:focus-visible .num, .choice:focus-visible .note { color: #ffe3df; border-color: #f0b6b0; }
-.choice:active .num, .choice:active .note { color: #dbe6f2; border-color: #7fa0c8; }
+.choice:focus-visible .num, .choice:focus-visible .note { color: #4a3a12; border-color: #8a6b1f; }
+.choice:active .num, .choice:active .note { color: #4a3a12; border-color: #8a6b1f; }
 
 .choice.lock {
-  color: #66707a;
-  background: var(--system-light);
-  border-color: var(--system);
+  color: #6b6257;
+  background: rgba(20, 17, 15, .7);
+  border-color: rgba(201, 162, 74, .22);
   box-shadow: none;
   cursor: default;
   pointer-events: none;

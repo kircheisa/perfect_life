@@ -83,7 +83,9 @@ var Stage = (function () {
   function layout() {
     var vw = window.innerWidth;
     var vh = window.innerHeight;
-    var s = Math.max(1, Math.floor(Math.min(vw / PW, vh / PH)));
+    /* 桌面按整数倍放大保持像素网格；窄屏（手机竖屏）按比例缩到 1 以下，避免 480 宽被裁掉 */
+    var raw = Math.min(vw / PW, vh / PH);
+    var s = raw >= 1 ? Math.floor(raw) : Math.max(0.4, raw);
     app.style.width = (PW * s) + 'px';
     app.style.height = (PH * s) + 'px';
     app.style.setProperty('--u', s + 'px');
