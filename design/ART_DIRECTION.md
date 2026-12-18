@@ -912,14 +912,22 @@ w i i i w           w i i i w
 
 | 文件 | 内容 |
 | --- | --- |
-| `references/samples/bust-fangluo-calm-512.png` | 方洛 · 平静（藏青白双条纹运动服、红领巾、蓬松外翘黑发） |
-| `references/samples/bust-fangluo-smile-512.png` | 方洛 · 微笑 |
-| `references/samples/bust-chuhanya-calm-512.png` | 楚涵雅 · 平静（低马尾、粉花发夹、米白衬衫 + 卡其背心裙、左臂红袖章） |
-| `references/samples/bust-chuhanya-smile-512.png` | 楚涵雅 · 微笑 |
-| `references/samples/ui-dialogue-hd2d-960x540.png` | 960×540 对话界面 mock：像素教室 + 现有对话框 + 512 胸像 + 名字牌 |
-| `references/samples/compose_hd2d_ui.py` | 降采样与 mock 合成脚本（可复现） |
+| `references/samples/bust-{角色}-{表情}-512.png` | **五人 × 四表情 = 20 张** 512×512 胸像；角色 `fangluo/chuhanya/suxiaoqing/wenshuyao/zhangwei`，表情 `calm/smile/angry/sad` |
+| `references/samples/cast5-4moods-sheet.png` | 五人四表情总表（行列带中文标签），用于横向比对同一张脸 |
+| `references/samples/strip-{角色}-4moods.png` | 单人四表情条 ×5，交付给剧情线对表情用 |
+| `references/samples/ui-cast5-960x540.png` | 五人同框界面 mock：像素教室 + 五张 104px 胸像卡 + 对话框（苏小晴说话） |
+| `references/samples/ui-dialogue-hd2d-960x540.png` | 单人对话 mock（方洛，看 128 脸框里的实际效果） |
+| `references/samples/compose_hd2d_ui.py`、`compose_cast5.py` | 降采样、总表、mock 合成脚本（可复现） |
 
-mock 结论：胸像缩到 128 后五官仍可读，**可放进现有对话框**；但 studio 暖灰底与纸底明显分层，按 16.4 的第 1 或第 2 条收口后才算融合。像素背景与半写实角色并置不违和（窗口暖光与轮廓光同向），前提是角色不进景深模糊。
+**识别点核对**：方洛（蓬松外翘黑发 + 藏青白双条纹 + 红领巾）、楚涵雅（低马尾 + 粉花发夹 + 米白衬衫卡其背心裙 + 左臂红袖章）、苏小晴（齐耳外翘碎发 + 牛仔马甲 + 白背心）、温书瑶（黑长发 + 淡蓝丝带 + 米白棉布连衣裙）、张伟（寸头 + 圆脸双下巴 + 草绿印花 T + 小熊）均在位。
+
+**已知偏差**（未重出，等定）：
+
+1. 苏小晴肤色比设定的「小麦色」偏浅，四张一致地保守。若要更黑，整组 4 张重出。
+2. 温书瑶的淡蓝丝带做成了头顶蝴蝶结、发为披发，与 `CHARACTERS.md`「平时扎淡蓝丝带的马尾」不符。整组重出时提示词改为「high ponytail tied with a pale blue ribbon」。
+3. 方洛、张伟的生气眉压得很重（动画化处理），对八九岁受众偏凶；若嫌过，可单张重出。
+
+mock 结论：胸像缩到 104／128 后五官仍可读，**可放进现有对话框，`build/app` 无需改动**；studio 暖灰底与纸底仍分层，收口方案见 16.4。
 
 ### 16.6 未决
 
