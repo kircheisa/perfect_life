@@ -1,0 +1,18 @@
+# 五人半写实胸像渲染检查（对话界面）
+# 构建：本轮提交；Chrome 157.0.8103.38 headless；用 UI.say 直接渲染台词帧（不改剧情），
+# 逐项读 canvas 像素、class 与 DOM 矩形；截图见 qa/shots/BUST5-dialogue-*.png。
+# 说明：「胸像完整在视口内／不压名字正文」按 390×844、844×390 检查；
+# 1366×768 的胸像按既有设计上探到对话框上沿外 16px，属槽位原坐标，未改。
+
+加载：20 / 20 张 256×256 胸像就绪
+mood 映射：happy==smile true；cry==sad true；缺省==calm true；angry!=calm true
+照片卡：方洛 4 态 photo=true/true/true/true，不透明像素 4096
+回退：王建国 photo=false，box.photo=false，不透明像素 2859
+1366×768 方洛（calm）：photo=true，对话框 223,502 920×136，胸像 243,486 128×128，文字裁切=false
+1366×768 楚涵雅（smile）：photo=true，对话框 223,502 920×136，胸像 243,486 128×128，文字裁切=false
+1366×768 苏小晴（sad）：photo=true，对话框 223,502 920×136，胸像 243,486 128×128，文字裁切=false
+1366×768 温书瑶（angry）：photo=true，对话框 223,502 920×136，胸像 243,486 128×128，文字裁切=false
+1366×768 张伟（happy）：photo=true，对话框 223,502 920×136，胸像 243,486 128×128，文字裁切=false
+844×390 楚涵雅：photo=true，对话框在视口内=true，胸像完整在视口内=true，不压名字/正文=true，文字裁切=false，胸像 202,246 64×64
+390×844 苏小晴：photo=true，对话框在视口内=true，胸像完整在视口内=true，不压名字/正文=true，文字裁切=false，胸像 20,473 64×64
+未捕获异常：无

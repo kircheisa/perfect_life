@@ -317,6 +317,16 @@ body.touch #hintkey { display: none; }
   image-rendering: pixelated;
 }
 
+/* 半写实五人胸像：平滑缩放，暖灰底直接当照片卡底，不抠图 */
+#dface.photo {
+  image-rendering: auto;
+}
+
+#dface-box.photo {
+  background: #ded4c8;
+  border-color: rgba(32, 27, 23, .88);
+}
+
 #dialogue[data-kind="inner"] #dface-box,
 #dialogue[data-kind="nar"] #dface-box { display: none; }
 

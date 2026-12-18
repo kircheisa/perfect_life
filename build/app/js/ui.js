@@ -105,16 +105,58 @@ var UI = (function () {
 
   var faceCv = null;
   var faceCtx = null;
+  var faceBox = null;
+  var lastFace = null;
+  /* 半写实胸像只接这五人；其余角色继续用程序化／图集胸像 */
+  var BUST5_FOR = { fangluo: 1, chuhanya: 1, suxiaoqing: 1, wenshuyao: 1, zhangwei: 1 };
+  var BUST5_MOOD = {
+    calm: 'calm', 'default': 'calm',
+    smile: 'smile', happy: 'smile',
+    angry: 'angry',
+    sad: 'sad', cry: 'sad'
+  };
 
   function setFace(who, mood) {
     if (!faceCv) {
       faceCv = el('dface');
       faceCtx = faceCv.getContext('2d');
+      faceBox = el('dface-box');
     }
     var key = NAME2KEY[who];
+    var m = BUST5_MOOD[mood || 'calm'] || 'calm';
+    lastFace = { who: who, mood: mood };
     faceCtx.clearRect(0, 0, 64, 64);
+    faceCv.classList.remove('photo');
+    if (faceBox) faceBox.classList.remove('photo');
+
+    var photo = key && BUST5_FOR[key] && window.SceneAssets && SceneAssets.bust5
+      ? SceneAssets.bust5(key, m) : null;
+    if (photo) {
+      /* 照片卡：256×256 平滑缩到 64×64，保留暖灰底；1px 深色外框 + 1px 内侧高光 */
+      faceCtx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in faceCtx) faceCtx.imageSmoothingQuality = 'high';
+      faceCtx.drawImage(photo, 0, 0, 64, 64);
+      faceCtx.lineWidth = 1;
+      faceCtx.strokeStyle = 'rgba(32,27,23,.88)';
+      faceCtx.strokeRect(0.5, 0.5, 63, 63);
+      faceCtx.strokeStyle = 'rgba(255,247,233,.6)';
+      faceCtx.strokeRect(1.5, 1.5, 61, 61);
+      faceCv.classList.add('photo');
+      if (faceBox) faceBox.classList.add('photo');
+      return;
+    }
     if (!key) return;
+    faceCtx.imageSmoothingEnabled = false;
     faceCtx.drawImage(PIX.bust(key, mood || 'calm'), 0, 0);
+  }
+
+  /* 胸像晚到时补画：只刷新当前说话人对应的 key/mood，避免换台词的竞态 */
+  if (window.SceneAssets && SceneAssets.onBust5) {
+    SceneAssets.onBust5(function (key, mood) {
+      if (!lastFace || NAME2KEY[lastFace.who] !== key) return;
+      if ((BUST5_MOOD[lastFace.mood || 'calm'] || 'calm') !== mood) return;
+      setFace(lastFace.who, lastFace.mood);
+    });
   }
 
   /* 系统提示音统一交给 GameAudio 的 sfx 总线（程序化合成，无音频文件） */

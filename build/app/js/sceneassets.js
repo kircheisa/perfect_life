@@ -46,6 +46,12 @@ var SceneAssets = (function () {
     coatGreen: 'assets/ch4/char-ch4-coat-overlay-green-320x192.png',
     coatStone: 'assets/ch4/char-ch4-coat-overlay-stone-320x192.png'
   };
+  /* 半写实五人胸像（busts5-build）：20 张 256×256 无损 WebP，按 key/mood 单张加载。
+     暖灰底保留、不做抠图；其他角色仍走图集／程序化胸像。 */
+  var BUST5_KEYS = ['fangluo', 'chuhanya', 'suxiaoqing', 'wenshuyao', 'zhangwei'];
+  var BUST5_MOODS = ['calm', 'smile', 'angry', 'sad'];
+  var bust5 = {};
+  var bust5Listeners = [];
   /* 19.1／19.5：16 名角色各一张 320×192（四向 × 6 走 + 4 待机），按游戏 key 索引。
      19.6 修正版已覆盖 11 张旧图的左向列；baba／mama／wang／laodaye／classmate 为 19.5 新增。 */
   var CHAR = {
@@ -186,6 +192,25 @@ var SceneAssets = (function () {
         if (pending === 0) resolveReady();
       };
       img.src = WINTER_CHAR[key];
+    });
+    BUST5_KEYS.forEach(function (key) {
+      BUST5_MOODS.forEach(function (mood) {
+        var img = new Image();
+        pending++;
+        img.onload = function () {
+          bust5[key + '|' + mood] = img;
+          pending--;
+          bust5Listeners.slice().forEach(function (cb) {
+            try { cb(key, mood); } catch (e) { /* 单个回调失败不影响加载 */ }
+          });
+          if (pending === 0) resolveReady();
+        };
+        img.onerror = function () {
+          pending--;
+          if (pending === 0) resolveReady();
+        };
+        img.src = 'assets/busts5/bust-' + key + '-' + mood + '.webp';
+      });
     });
     if (pending === 0) resolveReady();
   }
@@ -406,6 +431,9 @@ var SceneAssets = (function () {
     winterMode: function () { return winterMode; },
     /* 通用冬季外套叠层（21.8）：只有 3 色，按角色在 pixel.js 的 COAT_FOR 里指派 */
     coat: function (name) { return sheets[name === 'navy' ? 'coatNavy' : (name === 'green' ? 'coatGreen' : 'coatStone')] || null; },
+    /* 半写实胸像：未加载或 404 时返回 null，由 ui.js 回退程序化胸像 */
+    bust5: function (key, mood) { return bust5[key + '|' + mood] || null; },
+    onBust5: function (cb) { if (typeof cb === 'function') bust5Listeners.push(cb); },
     /* 验收用：该前缀的四层冬季图是否全部就位（任一 404 即回落到程序化派生） */
     winterAsset: function (prefix) { return hasWinterAsset(prefix); },
     whenReady: function () { return readyPromise; }

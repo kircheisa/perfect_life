@@ -1,0 +1,756 @@
+{
+  "scheme": "bust-<key>-<mood>.<ext>",
+  "spec": {
+    "size": [
+      256,
+      256
+    ],
+    "align": "head_top_y=24, head_center_x=256 @512",
+    "scale": 0.5,
+    "background": "kept (no keying)",
+    "format": "webp-lossless"
+  },
+  "chars": [
+    "fangluo",
+    "chuhanya",
+    "suxiaoqing",
+    "wenshuyao",
+    "zhangwei"
+  ],
+  "moods": [
+    "calm",
+    "smile",
+    "angry",
+    "sad"
+  ],
+  "count": 20,
+  "total_bytes": 1151752,
+  "max_bytes": 64532,
+  "format_compare": {
+    "png_total": 1551598,
+    "webp_lossless_total": 1151752,
+    "chosen": "webp"
+  },
+  "items": [
+    {
+      "file": "bust-fangluo-calm.webp",
+      "key": "fangluo",
+      "mood": "calm",
+      "source_512": "samples/bust-fangluo-calm-512.png",
+      "corners": {
+        "TL": [
+          118,
+          101,
+          91
+        ],
+        "TR": [
+          253,
+          222,
+          172
+        ],
+        "BL": [
+          132,
+          113,
+          99
+        ],
+        "BR": [
+          118,
+          104,
+          100
+        ]
+      },
+      "shift_512": [
+        4,
+        24
+      ],
+      "head_top_src": 0,
+      "head_cx_src": 252,
+      "bytes": 56590,
+      "sha256_16": "ce34b7d8b3f64917"
+    },
+    {
+      "file": "bust-fangluo-smile.webp",
+      "key": "fangluo",
+      "mood": "smile",
+      "source_512": "samples/bust-fangluo-smile-512.png",
+      "corners": {
+        "TL": [
+          107,
+          93,
+          82
+        ],
+        "TR": [
+          136,
+          110,
+          89
+        ],
+        "BL": [
+          118,
+          103,
+          91
+        ],
+        "BR": [
+          128,
+          111,
+          101
+        ]
+      },
+      "shift_512": [
+        -6,
+        -7
+      ],
+      "head_top_src": 31,
+      "head_cx_src": 262,
+      "bytes": 59470,
+      "sha256_16": "4b61557a8c87c9e1"
+    },
+    {
+      "file": "bust-fangluo-angry.webp",
+      "key": "fangluo",
+      "mood": "angry",
+      "source_512": "samples/bust-fangluo-angry-512.png",
+      "corners": {
+        "TL": [
+          86,
+          74,
+          65
+        ],
+        "TR": [
+          172,
+          129,
+          90
+        ],
+        "BL": [
+          88,
+          78,
+          70
+        ],
+        "BR": [
+          108,
+          93,
+          82
+        ]
+      },
+      "shift_512": [
+        -4,
+        3
+      ],
+      "head_top_src": 21,
+      "head_cx_src": 260,
+      "bytes": 62980,
+      "sha256_16": "b65c2654df637fa2"
+    },
+    {
+      "file": "bust-fangluo-sad.webp",
+      "key": "fangluo",
+      "mood": "sad",
+      "source_512": "samples/bust-fangluo-sad-512.png",
+      "corners": {
+        "TL": [
+          109,
+          95,
+          84
+        ],
+        "TR": [
+          246,
+          212,
+          156
+        ],
+        "BL": [
+          121,
+          104,
+          89
+        ],
+        "BR": [
+          109,
+          98,
+          90
+        ]
+      },
+      "shift_512": [
+        -18,
+        24
+      ],
+      "head_top_src": 0,
+      "head_cx_src": 274,
+      "bytes": 54980,
+      "sha256_16": "e27b37b4cdd2c322"
+    },
+    {
+      "file": "bust-chuhanya-calm.webp",
+      "key": "chuhanya",
+      "mood": "calm",
+      "source_512": "samples/bust-chuhanya-calm-512.png",
+      "corners": {
+        "TL": [
+          128,
+          112,
+          100
+        ],
+        "TR": [
+          226,
+          188,
+          145
+        ],
+        "BL": [
+          138,
+          122,
+          109
+        ],
+        "BR": [
+          139,
+          124,
+          116
+        ]
+      },
+      "shift_512": [
+        -7,
+        -11
+      ],
+      "head_top_src": 35,
+      "head_cx_src": 263,
+      "bytes": 58458,
+      "sha256_16": "bbf8d4c4c7aeebbf"
+    },
+    {
+      "file": "bust-chuhanya-smile.webp",
+      "key": "chuhanya",
+      "mood": "smile",
+      "source_512": "samples/bust-chuhanya-smile-512.png",
+      "corners": {
+        "TL": [
+          125,
+          111,
+          100
+        ],
+        "TR": [
+          194,
+          158,
+          126
+        ],
+        "BL": [
+          144,
+          127,
+          117
+        ],
+        "BR": [
+          151,
+          134,
+          127
+        ]
+      },
+      "shift_512": [
+        -4,
+        -14
+      ],
+      "head_top_src": 38,
+      "head_cx_src": 260,
+      "bytes": 56396,
+      "sha256_16": "9f556b01e0546493"
+    },
+    {
+      "file": "bust-chuhanya-angry.webp",
+      "key": "chuhanya",
+      "mood": "angry",
+      "source_512": "samples/bust-chuhanya-angry-512.png",
+      "corners": {
+        "TL": [
+          101,
+          89,
+          78
+        ],
+        "TR": [
+          216,
+          174,
+          129
+        ],
+        "BL": [
+          103,
+          92,
+          83
+        ],
+        "BR": [
+          108,
+          98,
+          89
+        ]
+      },
+      "shift_512": [
+        -20,
+        24
+      ],
+      "head_top_src": 0,
+      "head_cx_src": 276,
+      "bytes": 56398,
+      "sha256_16": "86dba2234f723928"
+    },
+    {
+      "file": "bust-chuhanya-sad.webp",
+      "key": "chuhanya",
+      "mood": "sad",
+      "source_512": "samples/bust-chuhanya-sad-512.png",
+      "corners": {
+        "TL": [
+          98,
+          88,
+          78
+        ],
+        "TR": [
+          210,
+          175,
+          135
+        ],
+        "BL": [
+          109,
+          97,
+          84
+        ],
+        "BR": [
+          99,
+          94,
+          89
+        ]
+      },
+      "shift_512": [
+        -20,
+        -3
+      ],
+      "head_top_src": 27,
+      "head_cx_src": 276,
+      "bytes": 60422,
+      "sha256_16": "38f730014416de5d"
+    },
+    {
+      "file": "bust-suxiaoqing-calm.webp",
+      "key": "suxiaoqing",
+      "mood": "calm",
+      "source_512": "samples/bust-suxiaoqing-calm-512.png",
+      "corners": {
+        "TL": [
+          108,
+          94,
+          83
+        ],
+        "TR": [
+          180,
+          142,
+          105
+        ],
+        "BL": [
+          111,
+          97,
+          88
+        ],
+        "BR": [
+          112,
+          99,
+          91
+        ]
+      },
+      "shift_512": [
+        -14,
+        24
+      ],
+      "head_top_src": 0,
+      "head_cx_src": 270,
+      "bytes": 61862,
+      "sha256_16": "de572bacdbae7146"
+    },
+    {
+      "file": "bust-suxiaoqing-smile.webp",
+      "key": "suxiaoqing",
+      "mood": "smile",
+      "source_512": "samples/bust-suxiaoqing-smile-512.png",
+      "corners": {
+        "TL": [
+          97,
+          83,
+          71
+        ],
+        "TR": [
+          133,
+          103,
+          78
+        ],
+        "BL": [
+          126,
+          108,
+          94
+        ],
+        "BR": [
+          154,
+          124,
+          102
+        ]
+      },
+      "shift_512": [
+        3,
+        -5
+      ],
+      "head_top_src": 29,
+      "head_cx_src": 253,
+      "bytes": 60800,
+      "sha256_16": "aa5b55481c48e191"
+    },
+    {
+      "file": "bust-suxiaoqing-angry.webp",
+      "key": "suxiaoqing",
+      "mood": "angry",
+      "source_512": "samples/bust-suxiaoqing-angry-512.png",
+      "corners": {
+        "TL": [
+          118,
+          104,
+          95
+        ],
+        "TR": [
+          161,
+          131,
+          107
+        ],
+        "BL": [
+          128,
+          114,
+          105
+        ],
+        "BR": [
+          146,
+          128,
+          116
+        ]
+      },
+      "shift_512": [
+        -2,
+        3
+      ],
+      "head_top_src": 21,
+      "head_cx_src": 258,
+      "bytes": 64532,
+      "sha256_16": "fe3f2a91f5ea58ce"
+    },
+    {
+      "file": "bust-suxiaoqing-sad.webp",
+      "key": "suxiaoqing",
+      "mood": "sad",
+      "source_512": "samples/bust-suxiaoqing-sad-512.png",
+      "corners": {
+        "TL": [
+          121,
+          104,
+          94
+        ],
+        "TR": [
+          174,
+          139,
+          111
+        ],
+        "BL": [
+          135,
+          118,
+          108
+        ],
+        "BR": [
+          149,
+          130,
+          117
+        ]
+      },
+      "shift_512": [
+        -2,
+        5
+      ],
+      "head_top_src": 19,
+      "head_cx_src": 258,
+      "bytes": 64234,
+      "sha256_16": "0fa1775611fc8718"
+    },
+    {
+      "file": "bust-wenshuyao-calm.webp",
+      "key": "wenshuyao",
+      "mood": "calm",
+      "source_512": "samples/bust-wenshuyao-calm-512.png",
+      "corners": {
+        "TL": [
+          135,
+          121,
+          110
+        ],
+        "TR": [
+          138,
+          124,
+          114
+        ],
+        "BL": [
+          137,
+          123,
+          114
+        ],
+        "BR": [
+          139,
+          125,
+          116
+        ]
+      },
+      "shift_512": [
+        0,
+        -4
+      ],
+      "head_top_src": 28,
+      "head_cx_src": 256,
+      "bytes": 51158,
+      "sha256_16": "41468807e94c1847"
+    },
+    {
+      "file": "bust-wenshuyao-smile.webp",
+      "key": "wenshuyao",
+      "mood": "smile",
+      "source_512": "samples/bust-wenshuyao-smile-512.png",
+      "corners": {
+        "TL": [
+          135,
+          121,
+          107
+        ],
+        "TR": [
+          140,
+          125,
+          110
+        ],
+        "BL": [
+          136,
+          122,
+          108
+        ],
+        "BR": [
+          141,
+          127,
+          114
+        ]
+      },
+      "shift_512": [
+        0,
+        -3
+      ],
+      "head_top_src": 27,
+      "head_cx_src": 256,
+      "bytes": 54336,
+      "sha256_16": "f71cf177e3899c96"
+    },
+    {
+      "file": "bust-wenshuyao-angry.webp",
+      "key": "wenshuyao",
+      "mood": "angry",
+      "source_512": "samples/bust-wenshuyao-angry-512.png",
+      "corners": {
+        "TL": [
+          135,
+          119,
+          105
+        ],
+        "TR": [
+          140,
+          122,
+          108
+        ],
+        "BL": [
+          138,
+          122,
+          109
+        ],
+        "BR": [
+          142,
+          126,
+          113
+        ]
+      },
+      "shift_512": [
+        0,
+        0
+      ],
+      "head_top_src": 24,
+      "head_cx_src": 256,
+      "bytes": 53816,
+      "sha256_16": "284455d568d7f09a"
+    },
+    {
+      "file": "bust-wenshuyao-sad.webp",
+      "key": "wenshuyao",
+      "mood": "sad",
+      "source_512": "samples/bust-wenshuyao-sad-512.png",
+      "corners": {
+        "TL": [
+          130,
+          114,
+          101
+        ],
+        "TR": [
+          135,
+          118,
+          104
+        ],
+        "BL": [
+          133,
+          117,
+          105
+        ],
+        "BR": [
+          138,
+          121,
+          110
+        ]
+      },
+      "shift_512": [
+        0,
+        -2
+      ],
+      "head_top_src": 26,
+      "head_cx_src": 256,
+      "bytes": 55442,
+      "sha256_16": "9393a9568bd2809d"
+    },
+    {
+      "file": "bust-zhangwei-calm.webp",
+      "key": "zhangwei",
+      "mood": "calm",
+      "source_512": "samples/bust-zhangwei-calm-512.png",
+      "corners": {
+        "TL": [
+          103,
+          91,
+          81
+        ],
+        "TR": [
+          180,
+          145,
+          108
+        ],
+        "BL": [
+          116,
+          104,
+          93
+        ],
+        "BR": [
+          153,
+          139,
+          108
+        ]
+      },
+      "shift_512": [
+        -9,
+        -20
+      ],
+      "head_top_src": 44,
+      "head_cx_src": 265,
+      "bytes": 56022,
+      "sha256_16": "308b564bdb099c24"
+    },
+    {
+      "file": "bust-zhangwei-smile.webp",
+      "key": "zhangwei",
+      "mood": "smile",
+      "source_512": "samples/bust-zhangwei-smile-512.png",
+      "corners": {
+        "TL": [
+          115,
+          101,
+          91
+        ],
+        "TR": [
+          174,
+          138,
+          107
+        ],
+        "BL": [
+          140,
+          123,
+          111
+        ],
+        "BR": [
+          147,
+          129,
+          117
+        ]
+      },
+      "shift_512": [
+        -8,
+        -26
+      ],
+      "head_top_src": 50,
+      "head_cx_src": 264,
+      "bytes": 49968,
+      "sha256_16": "eef6a8c283ca15d8"
+    },
+    {
+      "file": "bust-zhangwei-angry.webp",
+      "key": "zhangwei",
+      "mood": "angry",
+      "source_512": "samples/bust-zhangwei-angry-512.png",
+      "corners": {
+        "TL": [
+          99,
+          85,
+          75
+        ],
+        "TR": [
+          216,
+          173,
+          127
+        ],
+        "BL": [
+          115,
+          100,
+          89
+        ],
+        "BR": [
+          122,
+          105,
+          94
+        ]
+      },
+      "shift_512": [
+        -18,
+        -9
+      ],
+      "head_top_src": 33,
+      "head_cx_src": 274,
+      "bytes": 59270,
+      "sha256_16": "464026572a8e3932"
+    },
+    {
+      "file": "bust-zhangwei-sad.webp",
+      "key": "zhangwei",
+      "mood": "sad",
+      "source_512": "samples/bust-zhangwei-sad-512.png",
+      "corners": {
+        "TL": [
+          112,
+          99,
+          90
+        ],
+        "TR": [
+          190,
+          154,
+          117
+        ],
+        "BL": [
+          113,
+          100,
+          91
+        ],
+        "BR": [
+          124,
+          110,
+          101
+        ]
+      },
+      "shift_512": [
+        -20,
+        24
+      ],
+      "head_top_src": 0,
+      "head_cx_src": 276,
+      "bytes": 54618,
+      "sha256_16": "62033c2392e44fa9"
+    }
+  ]
+}
